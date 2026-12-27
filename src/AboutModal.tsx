@@ -25,8 +25,8 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
         <p className="modal-lead">
           {pickText(
             lang,
-            'ලංකා ධම්ම සිතියම DhammaAtlas පද්ධතියේ මූලාශ්‍ර-ප්‍රමුඛ භූගෝලීය අංගයයි. සෑම ස්ථාන සඳහනකටම සෘජු මූලාශ්‍රයක් ඇති අතර අභිලේඛන, වංසකථා, චාරිත්‍ර සහ ජනප්‍රවාද කිසිවිටෙක එකට මිශ්‍ර නොකරයි.',
-            'Lanka Dhamma Atlas is the spatial and historical geography explorer of the DhammaAtlas ecosystem. Every claim carries a direct primary receipt, strictly separating epigraphy, classical chronicles, living rituals, and local folklore.',
+            'ලංකා සිතියම ශ්‍රී ලංකාවේ ඓතිහාසික, පුරාවිද්‍යාත්මක සහ සංස්කෘතික ස්ථාන සඳහා වූ මූලාශ්‍ර-ප්‍රමුඛ භූගෝලීය සිතියමයි. සෑම ස්ථාන සඳහනකටම සෘජු මූලාශ්‍රයක් ඇති අතර අභිලේඛන, වංසකථා, චාරිත්‍ර සහ ජනප්‍රවාද කිසිවිටෙක එකට මිශ්‍ර නොකරයි.',
+            'Lanka Atlas is a standalone, citation-first historical geography and heritage atlas of Sri Lanka. Every claim carries a direct primary receipt, strictly separating epigraphy, classical chronicles, living rituals, and local folklore.',
           )}
         </p>
 

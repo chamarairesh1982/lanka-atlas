@@ -1,4 +1,4 @@
-name: Verify, Test & Deploy Lanka Dhamma Atlas
+name: Verify, Test & Deploy Lanka Atlas
 
 on:
   push:

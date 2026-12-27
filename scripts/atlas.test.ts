@@ -11,7 +11,7 @@ import {
   getRouteCoordinates,
 } from '../src/data.ts';
 
-describe('Lanka Dhamma Atlas data integrity & filtering', () => {
+describe('Lanka Atlas data integrity & filtering', () => {
   it('loads all 25 Sri Lankan districts with reconciled temple & Aranya totals', () => {
     assert.equal(ATLAS_DISTRICTS.length, 25);
     const temples = ATLAS_DISTRICTS.reduce((sum, d) => sum + d.temple_directory_rows, 0);

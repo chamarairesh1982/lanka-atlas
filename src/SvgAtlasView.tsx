@@ -90,7 +90,7 @@ export function SvgAtlasView({
       : '';
 
   return (
-    <div className="svg-stage" role="region" aria-label="2D Sri Lanka Dhamma Atlas">
+    <div className="svg-stage" role="region" aria-label="2D Sri Lanka Atlas">
       <svg viewBox="0 0 560 760" className="lanka-svg">
         <defs>
           <radialGradient id="oceanGlow" cx="50%" cy="48%" r="55%">

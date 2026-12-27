@@ -1,9 +1,9 @@
 {
-  "name": "lanka-dhamma-atlas",
+  "name": "lanka-atlas",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Citation-first bilingual Sri Lanka Dhamma & Historical Geography Atlas for the DhammaAtlas ecosystem.",
+  "description": "Citation-first bilingual Sri Lanka historical geography, heritage, and chronicle atlas.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

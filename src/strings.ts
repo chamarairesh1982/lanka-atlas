@@ -2,9 +2,9 @@ import type { CoordPrecision, EraId, EvidenceTier, Lang, SiteCategory } from './
 
 export const UI_STRINGS = {
   si: {
-    brandTitle: 'ලංකා ධම්ම සිතියම',
-    brandSub: 'Lanka Dhamma Atlas · මූලාශ්‍ර-ප්‍රමුඛ ඓතිහාසික සිතියම',
-    portalLink: 'DhammaAtlas',
+    brandTitle: 'ලංකා සිතියම',
+    brandSub: 'Lanka Atlas · මූලාශ්‍ර-ප්‍රමුඛ ඓතිහාසික සිතියම',
+    portalLink: 'Lanka Atlas',
     searchPlaceholder: 'ස්ථානය, දිස්ත්‍රික්කය හෝ මූලාශ්‍රය සොයන්න… (/)',
     viewMap: 'සිතියම',
     viewSvg: '2D සිතියම',
@@ -27,8 +27,8 @@ export const UI_STRINGS = {
     selectPromptBody:
       'සෑම ස්ථාන සටහනකම අභිලේඛන/පුරාවිද්‍යා සාක්ෂි, වංසකථා වාර්තා, ජීවමාන චාරිත්‍ර සහ ජනප්‍රවාද වෙන වෙනම දැක්වේ. වම්පසින් ගමන් මාර්ගයක් හෝ සිතියමේ ස්ථානයක් තෝරන්න.',
     evidenceReceipts: 'සාක්ෂි සහ මූලාශ්‍ර',
-    dhammaConcepts: 'සම්බන්ධ ධම්ම සංකල්ප (Tipiṭaka Cosmos)',
-    crossLinks: 'DhammaAtlas සබැඳි',
+    dhammaConcepts: 'සම්බන්ධ සංකල්ප (Tipiṭaka Cosmos)',
+    crossLinks: 'වෙනත් මූලාශ්‍ර සබැඳි',
     openMahavamsa: 'මහාවංස ජාලයේ බලන්න',
     openTipitaka: 'ත්‍රිපිටක සංකල්පය',
     districtLabel: 'දිස්ත්‍රික්කය',
@@ -51,9 +51,9 @@ export const UI_STRINGS = {
     openExternal: 'මූලාශ්‍රය',
   },
   en: {
-    brandTitle: 'Lanka Dhamma Atlas',
-    brandSub: 'ලංකා ධම්ම සිතියම · Citation-First Spatial & Chronicle Atlas',
-    portalLink: 'DhammaAtlas',
+    brandTitle: 'Lanka Atlas',
+    brandSub: 'ලංකා සිතියම · Citation-First Historical & Heritage Atlas',
+    portalLink: 'Lanka Atlas',
     searchPlaceholder: 'Search site, district, or source… (/)',
     viewMap: 'Map',
     viewSvg: '2D Atlas',
@@ -76,8 +76,8 @@ export const UI_STRINGS = {
     selectPromptBody:
       'Every record keeps epigraphic/archaeological evidence, classical chronicles, living rituals, and local folklore strictly separated. Click any marker or launch a sacred route.',
     evidenceReceipts: 'Evidence & Primary Receipts',
-    dhammaConcepts: 'Linked Dhamma Concepts (Tipiṭaka Cosmos)',
-    crossLinks: 'DhammaAtlas Cross-Links',
+    dhammaConcepts: 'Linked Concepts (Tipiṭaka Cosmos)',
+    crossLinks: 'Related Research Links',
     openMahavamsa: 'View in Mahāvaṃsa Graph',
     openTipitaka: 'Tipiṭaka Concept',
     districtLabel: 'District',
