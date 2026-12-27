@@ -1,0 +1,219 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const dataDir = path.join(rootDir, 'data');
+
+const SRI_LANKA_BOUNDS = {
+  minLat: 5.85,
+  maxLat: 9.90,
+  minLng: 79.50,
+  maxLng: 82.00,
+};
+
+const VALID_TIERS = new Set(['epigraphy', 'chronicle', 'ritual', 'folklore']);
+const VALID_PRECISION = new Set(['exact', 'complex', 'approximate_zone']);
+const VALID_ERAS = new Set([
+  'chronicle_visits',
+  'early_anuradhapura',
+  'classic_kingdoms',
+  'medieval_to_living',
+]);
+const VALID_CATEGORIES = new Set([
+  'sacred_site',
+  'capital',
+  'monument',
+  'inscription',
+  'forest_monastery',
+]);
+
+function sha256File(filePath) {
+  const buf = fs.readFileSync(filePath);
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
+
+function readJson(name) {
+  const filePath = path.join(dataDir, name);
+  return {
+    filePath,
+    sha256: sha256File(filePath),
+    data: JSON.parse(fs.readFileSync(filePath, 'utf8')),
+  };
+}
+
+const errors = [];
+function fail(msg) {
+  errors.push(msg);
+}
+
+const sitesFile = readJson('atlas-sites.json');
+const routesFile = readJson('atlas-routes.json');
+const districtsFile = readJson('districts-summary.json');
+
+const { sites } = sitesFile.data;
+const { routes } = routesFile.data;
+const { districts, reconciliation } = districtsFile.data;
+
+if (!Array.isArray(districts) || districts.length !== 25) {
+  fail(`Expected exactly 25 districts, got ${districts?.length}`);
+}
+
+const districtIds = new Set();
+let totalTemples = 0;
+let totalAranyas = 0;
+for (const d of districts) {
+  if (!/^[a-z0-9_]+$/.test(d.id)) fail(`Invalid district id: ${d.id}`);
+  if (districtIds.has(d.id)) fail(`Duplicate district id: ${d.id}`);
+  districtIds.add(d.id);
+  if (!d.name_si || !d.name_en || !d.province_si || !d.province_en) {
+    fail(`Missing bilingual names for district ${d.id}`);
+  }
+  if (
+    d.lat < SRI_LANKA_BOUNDS.minLat ||
+    d.lat > SRI_LANKA_BOUNDS.maxLat ||
+    d.lng < SRI_LANKA_BOUNDS.minLng ||
+    d.lng > SRI_LANKA_BOUNDS.maxLng
+  ) {
+    fail(`District ${d.id} centroid outside Sri Lanka bounds`);
+  }
+  totalTemples += d.temple_directory_rows;
+  totalAranyas += d.aranya_rows;
+}
+
+if (totalTemples !== reconciliation.directory_district_rows_total) {
+  fail(
+    `District temple rows sum (${totalTemples}) != reconciliation total (${reconciliation.directory_district_rows_total})`,
+  );
+}
+if (totalAranyas !== reconciliation.directory_aranya_rows_total) {
+  fail(
+    `District aranya rows sum (${totalAranyas}) != reconciliation total (${reconciliation.directory_aranya_rows_total})`,
+  );
+}
+
+const siteIds = new Set();
+let totalClaims = 0;
+let totalCitations = 0;
+let mahavamsaLinkedCount = 0;
+let ontologyLinkedCount = 0;
+const tierCounts = { epigraphy: 0, chronicle: 0, ritual: 0, folklore: 0 };
+
+for (const s of sites) {
+  if (!/^[a-z0-9_]+$/.test(s.id)) fail(`Invalid site id: ${s.id}`);
+  if (siteIds.has(s.id)) fail(`Duplicate site id: ${s.id}`);
+  siteIds.add(s.id);
+
+  if (!s.name_si?.trim() || !s.name_en?.trim()) fail(`Missing bilingual name on ${s.id}`);
+  if (!s.summary_si?.trim() || !s.summary_en?.trim()) fail(`Missing bilingual summary on ${s.id}`);
+  if (!districtIds.has(s.district_id)) fail(`Unknown district_id '${s.district_id}' on ${s.id}`);
+  if (!VALID_CATEGORIES.has(s.category)) fail(`Invalid category '${s.category}' on ${s.id}`);
+  if (!VALID_PRECISION.has(s.coord_precision)) {
+    fail(`Invalid coord_precision '${s.coord_precision}' on ${s.id}`);
+  }
+  if (!VALID_TIERS.has(s.primary_tier)) fail(`Invalid primary_tier '${s.primary_tier}' on ${s.id}`);
+  if (!Array.isArray(s.eras) || s.eras.length === 0) fail(`Missing eras on ${s.id}`);
+  for (const era of s.eras) {
+    if (!VALID_ERAS.has(era)) fail(`Invalid era '${era}' on ${s.id}`);
+  }
+  if (
+    typeof s.lat !== 'number' ||
+    typeof s.lng !== 'number' ||
+    s.lat < SRI_LANKA_BOUNDS.minLat ||
+    s.lat > SRI_LANKA_BOUNDS.maxLat ||
+    s.lng < SRI_LANKA_BOUNDS.minLng ||
+    s.lng > SRI_LANKA_BOUNDS.maxLng
+  ) {
+    fail(`Coordinates out of Sri Lanka bounds on ${s.id}: (${s.lat}, ${s.lng})`);
+  }
+  if (!Array.isArray(s.claims) || s.claims.length === 0) {
+    fail(`Site ${s.id} must have at least one cited evidence claim`);
+  } else {
+    for (const c of s.claims) {
+      totalClaims++;
+      if (!VALID_TIERS.has(c.tier)) fail(`Invalid claim tier '${c.tier}' on ${s.id}`);
+      else tierCounts[c.tier]++;
+      if (!c.text_si?.trim() || !c.text_en?.trim()) fail(`Missing bilingual claim text on ${s.id}`);
+      if (!Array.isArray(c.citations) || c.citations.length === 0) {
+        fail(`Uncited claim on ${s.id}: ${c.text_en}`);
+      }
+      for (const cit of c.citations) {
+        totalCitations++;
+        if (!cit.work?.trim() || !cit.locator?.trim() || !/^https?:\/\//.test(cit.url || '')) {
+          fail(`Malformed citation on ${s.id}: ${JSON.stringify(cit)}`);
+        }
+      }
+    }
+  }
+  if (s.mahavamsa_id) mahavamsaLinkedCount++;
+  if (Array.isArray(s.ontology_concepts) && s.ontology_concepts.length > 0) {
+    ontologyLinkedCount++;
+  }
+}
+
+const routeIds = new Set();
+let totalRouteStops = 0;
+for (const r of routes) {
+  if (!/^[a-z0-9_]+$/.test(r.id)) fail(`Invalid route id: ${r.id}`);
+  if (routeIds.has(r.id)) fail(`Duplicate route id: ${r.id}`);
+  routeIds.add(r.id);
+  if (!r.name_si?.trim() || !r.name_en?.trim()) fail(`Missing bilingual name on route ${r.id}`);
+  if (!VALID_ERAS.has(r.era)) fail(`Invalid era on route ${r.id}`);
+  if (!VALID_TIERS.has(r.evidence_tier)) fail(`Invalid evidence_tier on route ${r.id}`);
+  if (!Array.isArray(r.stops) || r.stops.length < 2) {
+    fail(`Route ${r.id} must have at least 2 stops`);
+  }
+  for (const stop of r.stops) {
+    totalRouteStops++;
+    if (!siteIds.has(stop.site_id)) {
+      fail(`Route ${r.id} references unknown site_id '${stop.site_id}'`);
+    }
+    if (!stop.step_si?.trim() || !stop.step_en?.trim()) {
+      fail(`Missing bilingual step label on route ${r.id} stop ${stop.site_id}`);
+    }
+    if (!stop.citation?.url || !/^https?:\/\//.test(stop.citation.url)) {
+      fail(`Missing valid citation URL on route ${r.id} stop ${stop.site_id}`);
+    }
+  }
+}
+
+if (errors.length > 0) {
+  console.error('❌ Atlas verification FAILED:');
+  for (const err of errors) console.error('  -', err);
+  process.exit(1);
+}
+
+const manifest = {
+  schema_version: 1,
+  verified: true,
+  counts: {
+    sites: sites.length,
+    routes: routes.length,
+    route_stops: totalRouteStops,
+    districts: districts.length,
+    evidence_claims: totalClaims,
+    primary_citations: totalCitations,
+    mahavamsa_linked_sites: mahavamsaLinkedCount,
+    ontology_linked_sites: ontologyLinkedCount,
+    temple_directory_rows: totalTemples,
+    aranya_directory_rows: totalAranyas,
+    claims_by_tier: tierCounts,
+  },
+  files: {
+    'atlas-sites.json': sitesFile.sha256,
+    'atlas-routes.json': routesFile.sha256,
+    'districts-summary.json': districtsFile.sha256,
+  },
+};
+
+fs.writeFileSync(
+  path.join(dataDir, 'manifest.json'),
+  JSON.stringify(manifest, null, 2) + '\n',
+  'utf8',
+);
+
+console.log(
+  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} cited claims (${totalCitations} citations), ${districts.length} districts (${totalTemples} temple rows, ${totalAranyas} aranyas).`,
+);

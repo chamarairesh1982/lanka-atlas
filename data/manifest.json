@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "counts": {
+    "sites": 32,
+    "routes": 4,
+    "route_stops": 20,
+    "districts": 25,
+    "evidence_claims": 45,
+    "primary_citations": 49,
+    "mahavamsa_linked_sites": 17,
+    "ontology_linked_sites": 32,
+    "temple_directory_rows": 12377,
+    "aranya_directory_rows": 617,
+    "claims_by_tier": {
+      "epigraphy": 14,
+      "chronicle": 23,
+      "ritual": 6,
+      "folklore": 2
+    }
+  },
+  "files": {
+    "atlas-sites.json": "13bb17e75b93332a9fb2228740631ee62c004773957d9a1ad60b0900113526cb",
+    "atlas-routes.json": "0f351a45c60f1e4c128c4a89f4fc5f9269b6c52990243dd25c64579af5708b17",
+    "districts-summary.json": "a46f84bec8d3efb91fc6722c9bb6ffdf26736d116bb4ea7abd8579f10174d15c"
+  }
+}

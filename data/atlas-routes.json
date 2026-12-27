@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "route_three_visits",
+      "name_si": "වංසකථාවේ ලංකාගමන තුන",
+      "name_en": "Three Chronicle Visits to Laṅkā",
+      "era": "chronicle_visits",
+      "evidence_tier": "chronicle",
+      "color": "#e8c87a",
+      "summary_si": "මහාවංසයේ පළමු පරිච්ඡේදයේ එන මහියංගණය, නාගදීපය, කැලණිය, සමනොළ, දීඝවාපිය සහ අනුරාධපුර ස්ථාන සම්බන්ධ කරන වංසකථා මාර්ගයයි. මෙය වංසකථා ආඛ්‍යානය මිස පුරාවිද්‍යාත්මක කාල නිර්ණයක් නොවේ.",
+      "summary_en": "Chronicle sequence from Mahāvaṃsa Chapter I linking Mahiyaṅgaṇa, Nāgadīpa, Kalyāṇi, Sumanakūṭa, Dīghavāpi, and Anurādhapura. Represents chronicle narrative, not archaeological dating.",
+      "stops": [
+        {
+          "site_id": "lk_mahiyangana",
+          "step_si": "පළමු ලංකාගමනය — මහියංගණය (මහානාගවන උයන)",
+          "step_en": "First visit — Mahiyaṅgaṇa (Mahānāgavana grove)",
+          "note_si": "බුද්ධත්වයෙන් නවවැනි මාසයේ යක්ෂයන් දමනය සහ සුමන දෙවිඳුන්ට කේශ ධාතු ප්‍රදානය වංසකථාව දක්වයි.",
+          "note_en": "Chronicle places the first visit in the ninth month after Awakening, linked to hair-relic veneration.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.19–36",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        },
+        {
+          "site_id": "lk_nagadipa",
+          "step_si": "දෙවැනි ලංකාගමනය — නාගදීපය",
+          "step_en": "Second visit — Nāgadīpa",
+          "note_si": "චූළෝදර හා මහෝදර නා රජුන් අතර මැණික් පළඟ පිළිබඳ ආරවුල සංසිඳවීම.",
+          "note_en": "Settlement of the gem-throne dispute between Cūḷodara and Mahodara.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.44–70",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        },
+        {
+          "site_id": "lk_kelaniya",
+          "step_si": "තුන්වැනි ලංකාගමනය — කැලණිය",
+          "step_en": "Third visit — Kalyāṇi (Kelaniya)",
+          "note_si": "මණිඅක්ඛික නා රජුගේ ආරාධනාවෙන් රත්න මණ්ඩපයේ වැඩ හිඳ ධර්ම දේශනා කිරීම.",
+          "note_en": "Invitation of Maṇiakkhika and discourse at the jewel pavilion.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.71–76",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        },
+        {
+          "site_id": "lk_sri_pada",
+          "step_si": "සුමනකූටය (ශ්‍රී පාදස්ථානය)",
+          "step_en": "Sumanakūṭa (Sri Pada)",
+          "note_si": "කඳු මුදුනේ සිරිපා සලකුණ තබා පර්වත පාමුල විවේක ගැනීමේ සම්ප්‍රදාය.",
+          "note_en": "Chronicle account of the footprint impression on the summit and rest at the mountain foot.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.77–78",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        },
+        {
+          "site_id": "lk_dighavapi",
+          "step_si": "දීඝවාපිය",
+          "step_en": "Dīghavāpi",
+          "note_si": "දීඝවාපි චෛත්‍ය ස්ථානයේ සමාධියට සමවැදීම.",
+          "note_en": "Meditation at the site later associated with the Dīghavāpi stūpa.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.78–79",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        },
+        {
+          "site_id": "lk_mahavihara",
+          "step_si": "අනුරාධපුර මහාමේඝවනය",
+          "step_en": "Mahāmeghavana, Anurādhapura",
+          "note_si": "මහාබෝධි, මහාථූප සහ ථූපාරාම ස්ථාන සමාධියෙන් පරිභෝග කළ බවට වංසකථා වාර්තාව.",
+          "note_en": "Chronicle links the visit to the future sites of the Mahābodhi, Mahāthūpa, and Thūpārāma.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.80–83",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route_mahinda_mission",
+      "name_si": "මහින්දාගමනය හා මහාවිහාර පිහිටුවීම",
+      "name_en": "Arrival of Mahinda & Mahāvihāra Founding",
+      "era": "early_anuradhapura",
+      "evidence_tier": "chronicle",
+      "color": "#58c4b8",
+      "summary_si": "මිස්සක පර්වතයේ දේවානම්පියතිස්ස රජු හමුවීමේ සිට මහාමේඝවනය පූජා කිරීම සහ ථූපාරාම ධාතු නිධානය දක්වා ශාසන ප්‍රතිෂ්ඨාපන මාර්ගය.",
+      "summary_en": "Chronicle route of the establishment of the Sāsana from Missakapabbata (Mihintale) to the royal gift of Mahāmeghavana and the Thūpārāma relic enshrinement.",
+      "stops": [
+        {
+          "site_id": "lk_mihintale",
+          "step_si": "මිස්සක පර්වතයේ හමුවීම (මිහින්තලය)",
+          "step_en": "Meeting at Missakapabbata (Mihintale)",
+          "note_si": "මිහිඳු හිමියන් දේවානම්පියතිස්ස රජු හමුවී චූළහත්ථිපදෝපම සූත්‍රය දේශනා කිරීම.",
+          "note_en": "Mahinda Thera meets King Devānampiya Tissa and delivers the Cūḷahatthipadopama Sutta.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 13–14",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv14.html"
+          }
+        },
+        {
+          "site_id": "lk_anuradhapura",
+          "step_si": "අනුරාධපුර රාජකීය නගරය",
+          "step_en": "Royal City of Anurādhapura",
+          "note_si": "රජ මාලිගය හා නන්දන උයනේ ධර්ම දේශනා.",
+          "note_en": "Discourses in the royal precinct and Nandana garden.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 15.1–20",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv15.html"
+          }
+        },
+        {
+          "site_id": "lk_mahavihara",
+          "step_si": "මහාමේඝවන පූජාව",
+          "step_en": "Donation of Mahāmeghavana",
+          "note_si": "සංඝයා උදෙසා මහාමේඝවන උයන පූජා කර මහාවිහාරය ඇරඹීම.",
+          "note_en": "Formal gift of the Mahāmeghavana park establishing the Mahāvihāra.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 15.21–35",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv15.html"
+          }
+        },
+        {
+          "site_id": "lk_thuparama",
+          "step_si": "ථූපාරාම දකුණු අකු ධාතු නිධානය",
+          "step_en": "Thūpārāma Collarbone Relic Enshrinement",
+          "note_si": "මංගල ඇතා පිටින් වැඩමවා ලංකාවේ පළමු රාජකීය චෛත්‍යය ලෙස ථූපාරාමය පිහිටුවීම.",
+          "note_en": "Enshrinement of the right collarbone relic at Thūpārāma.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 17.1–65",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv17.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route_bodhi_voyage",
+      "name_si": "සංඝමිත්තා තෙරණිය හා ශ්‍රී මහා බෝධි ගමන",
+      "name_en": "Sanghamittā & the Sacred Bodhi Sapling Route",
+      "era": "early_anuradhapura",
+      "evidence_tier": "chronicle",
+      "color": "#7fd48b",
+      "summary_si": "දඹකොළ පටුනේ සිට අනුරාධපුර මහාමේඝවනය දක්වා බෝධි ශාඛාව වැඩමවීම සහ අෂ්ටඵල/දෙතිස්ඵල බෝධි ව්‍යාප්තිය (මහාවංසය XIX).",
+      "summary_en": "Arrival of the southern Bodhi branch at Jambukola (Dambakola Patuna), procession to Anurādhapura, and planting of daughter saplings across the island (Mahāvaṃsa XIX).",
+      "stops": [
+        {
+          "site_id": "lk_dambakola_patuna",
+          "step_si": "ජම්බුකෝල පට්ටනය (දඹකොළ පටුන)",
+          "step_en": "Jambukola Landing (Dambakola Patuna)",
+          "note_si": "සංඝමිත්තා තෙරණිය සමඟ බෝධි ශාඛාව උතුරු වරායෙන් පිළිගැනීම.",
+          "note_en": "Reception of Sanghamittā Therī and the Bodhi branch on the northern coast.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 19.23–37",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
+          }
+        },
+        {
+          "site_id": "lk_sri_maha_bodhi",
+          "step_si": "මහාමේඝවනයේ ජය ශ්‍රී මහා බෝධි රෝපණය",
+          "step_en": "Planting at Mahāmeghavana, Anurādhapura",
+          "note_si": "දේවානම්පියතිස්ස රජුගේ ප්‍රධානත්වයෙන් මහාමේඝවනයේ දකුණු ශාඛාව රෝපණය කිරීම.",
+          "note_en": "Ceremonial planting of the Bodhi branch in Anurādhapura.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 19.38–60",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
+          }
+        },
+        {
+          "site_id": "lk_mihintale",
+          "step_si": "චේතියගිරි (මිහින්තලය) අෂ්ටඵල බෝධිය",
+          "step_en": "Cetiyagiri (Mihintale) Sapling",
+          "note_si": "මුල් බෝධි ඵලයෙන් හටගත් පැළ රෝපණය කළ ස්ථාන අතර චේතියගිරිය සඳහන් වේ.",
+          "note_en": "Cetiyagiri is listed among the sites receiving an early sapling.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 19.61–62",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
+          }
+        },
+        {
+          "site_id": "lk_kataragama",
+          "step_si": "කාජරගාම (කතරගම) අෂ්ටඵල බෝධිය",
+          "step_en": "Kājaragāma (Kataragama) Sapling",
+          "note_si": "කාජරගාමයේ ක්ෂත්‍රියන් උත්සවයට සහභාගී වී අෂ්ටඵල බෝධි පැළයක් රෝපණය කිරීම.",
+          "note_en": "Nobles of Kājaragāma attend the planting and receive a sapling for southern Laṅkā.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 19.54, 62",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route_relic_and_canon",
+      "name_si": "ධාතු සම්ප්‍රදාය හා ත්‍රිපිටක සංරක්ෂණ මාර්ගය",
+      "name_en": "Relics, Canon Writing & Royal Capitals",
+      "era": "classic_kingdoms",
+      "evidence_tier": "epigraphy",
+      "color": "#e08e79",
+      "summary_si": "රුහුණු මාගම, සේරුවිල සහ අනුරාධපුර මහාථූපය හරහා මාතලේ අලුවිහාරයේ ත්‍රිපිටක ග්‍රන්ථාරූඪයත්, අභයගිරියේ සිට මහනුවර දළදා මාලිගාව දක්වා දළදා වන්දනා සම්ප්‍රදායත් යා කරයි.",
+      "summary_en": "Connects Māgama, Seruwila, and Anurādhapura's Great Stūpa with the writing of the Tipiṭaka at Aluvihāra, Faxian's 5th-century Abhayagiri Tooth Relic festival, and Kandy's living Daladā Māligāwa.",
+      "stops": [
+        {
+          "site_id": "lk_magama",
+          "step_si": "මාගම (රුහුණු රාජධානිය)",
+          "step_en": "Māgama (Ruhuna Capital)",
+          "note_si": "කාකවණ්ණතිස්ස රජු හා දුටුගැමුණු කුමරුගේ රුහුණු මධ්‍යස්ථානය.",
+          "note_en": "Southern royal centre of Kākavaṇṇatissa and Duṭṭhagāmaṇi.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 22.1–25",
+            "url": "https://buddhadust.net/resources/pdf/geiger/mahavamsa.pdf#page=218"
+          }
+        },
+        {
+          "site_id": "lk_seruwila",
+          "step_si": "සේරුවිල මංගල චෛත්‍යය (ලලාට ධාතුව)",
+          "step_en": "Seruwila (Forehead-Bone Relic)",
+          "note_si": "ධාතුවංසය සේරු විල හා මහාවාලුකා ගඟ ආශ්‍රිතව ලලාට ධාතු නිධානය දක්වයි.",
+          "note_en": "Dhātuvaṃsa places the forehead-bone relic stūpa south of the Mahāvāluka river near Seru lake.",
+          "citation": {
+            "work": "Dhātuvaṃsa (GRETIL)",
+            "locator": "Pāli text",
+            "url": "https://gretil.sub.uni-goettingen.de/gretil/2_pali/3_chron/dhatuvau.htm"
+          }
+        },
+        {
+          "site_id": "lk_ruwanwelisaya",
+          "step_si": "අනුරාධපුර මහාථූපය (රුවන්වැලිසෑය)",
+          "step_en": "Mahāthūpa / Ruwanwelisaya",
+          "note_si": "දුටුගැමුණු රජුගේ මහාථූප නිර්මාණය සහ XXXI පරිච්ඡේදයේ ධාතු නිධානය.",
+          "note_en": "Great Stūpa built by Duṭṭhagāmaṇi and relic enshrinement (Mahāvaṃsa XXXI).",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 31",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv31.html"
+          }
+        },
+        {
+          "site_id": "lk_aluvihara",
+          "step_si": "මාතලේ අලුවිහාරය — ත්‍රිපිටක ග්‍රන්ථාරූඪය",
+          "step_en": "Aluvihāra — Writing Down the Tipiṭaka",
+          "note_si": "වට්ටගාමිණී අභය රජ සමයේ මුඛ පරම්පරාගත පාලි ත්‍රිපිටකය පුස්කොළ පොත්වල ලියා තැබීම.",
+          "note_en": "Commitments of the orally transmitted Pāli Canon and commentaries to palm-leaf books.",
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 33.100–101",
+            "url": "https://mahavamsa.org/mahavamsa/original-version/33-ten-kings/"
+          }
+        },
+        {
+          "site_id": "lk_abhayagiri",
+          "step_si": "අභයගිරිය — 5 වැනි සියවසේ ෆාහියන් වාර්තාව",
+          "step_en": "Abhayagiri — Faxian's 5th-Century Witness",
+          "note_si": "ෆාහියන් හිමියන් අභයගිරියට දළදාව වැඩමවන වාර්ෂික උත්සවය ඇසින් දුටු සාක්ෂියක් ලෙස වාර්තා කරයි.",
+          "note_en": "Faxian records the annual Tooth Relic procession to Abhayagiri in the early 5th century CE.",
+          "citation": {
+            "work": "Faxian (Legge trans.)",
+            "locator": "Ch. XXXVIII",
+            "url": "https://www.gutenberg.org/cache/epub/2124/pg2124-images.html"
+          }
+        },
+        {
+          "site_id": "lk_dalada_maligawa",
+          "step_si": "මහනුවර ශ්‍රී දළදා මාලිගාව",
+          "step_en": "Sri Daladā Māligāwa, Kandy",
+          "note_si": "වර්තමාන දළදා තේවාව සහ බදාදා නානුමුර චාරිත්‍ර පවත්වන ජීවමාන පූජාස්ථානය.",
+          "note_en": "Living ritual sanctuary maintaining daily Tooth Relic thevava and weekly Nanumura services.",
+          "citation": {
+            "work": "Sri Daladā Māligāwa Official",
+            "locator": "Weekly Service",
+            "url": "https://sridaladamaligawa.lk/weekly-service/"
+          }
+        }
+      ]
+    }
+  ]
+}
