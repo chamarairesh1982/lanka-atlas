@@ -14,18 +14,35 @@ import {
   Trees,
 } from 'lucide-react';
 import {
-  ARANYA_DIRECTORY,
   ATLAS_DISTRICTS,
   ATLAS_MANIFEST,
   ATLAS_ROUTES,
   ATLAS_SITES,
   DISTRICT_BY_ID,
   DISTRICT_RECONCILIATION,
-  EVIDENCE_LAB,
   SITE_BY_ID,
   filterSites,
 } from './data';
-import type { AtlasSite, EraId, EvidenceTier, Lang, SacredRoute, Theme, ViewMode } from './types';
+import {
+  loadAranyaDirectory,
+  loadDistrictsGeoJSON,
+  loadEvidenceLab,
+  loadRegionalProfiles,
+} from './lazyData';
+import type {
+  AranyaDirectoryData,
+  AranyaEntry,
+  AtlasSite,
+  DistrictsGeoJSON,
+  EraId,
+  EvidenceLabData,
+  EvidenceTier,
+  Lang,
+  RegionalProfilesData,
+  SacredRoute,
+  Theme,
+  ViewMode,
+} from './types';
 import { ERA_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
 import { MapView } from './MapView';
 import { SvgAtlasView } from './SvgAtlasView';
@@ -38,6 +55,7 @@ import { AboutModal } from './AboutModal';
 
 const ERA_ORDER: EraId[] = [
   'all',
+  'prehistory',
   'chronicle_visits',
   'early_anuradhapura',
   'classic_kingdoms',
@@ -52,43 +70,135 @@ const TIER_ORDER: Array<EvidenceTier | 'all'> = [
   'folklore',
 ];
 
-function getInitialLang(): Lang {
-  const params = new URLSearchParams(window.location.search);
-  const q = params.get('lang');
-  if (q === 'en' || q === 'si') return q;
-  return 'si';
+const ROUTE_BY_ID = new Map(ATLAS_ROUTES.map((r) => [r.id, r]));
+
+function readInitialUrlState() {
+  const p = new URLSearchParams(window.location.search);
+  const lang: Lang = p.get('lang') === 'en' ? 'en' : 'si';
+  const viewParam = p.get('view');
+  const viewMode: ViewMode = viewParam === 'svg' || viewParam === 'list' ? viewParam : 'map';
+  const eraParam = p.get('era') as EraId | null;
+  const era: EraId = eraParam && ERA_ORDER.includes(eraParam) ? eraParam : 'all';
+  const tierParam = p.get('tier') as EvidenceTier | 'all' | null;
+  const tier: EvidenceTier | 'all' =
+    tierParam && TIER_ORDER.includes(tierParam) ? tierParam : 'all';
+  const districtParam = p.get('district');
+  const districtId = districtParam && DISTRICT_BY_ID.has(districtParam) ? districtParam : 'all';
+  const routeParam = p.get('route');
+  const activeRoute = routeParam ? ROUTE_BY_ID.get(routeParam) ?? null : null;
+  const rawStop = Number.parseInt(p.get('stop') ?? '0', 10);
+  const routeStopIdx =
+    activeRoute && Number.isFinite(rawStop)
+      ? Math.max(0, Math.min(activeRoute.stops.length - 1, rawStop))
+      : 0;
+  const siteParam = p.get('site');
+  const selectedSite = activeRoute
+    ? SITE_BY_ID.get(activeRoute.stops[routeStopIdx]?.site_id ?? '') ?? null
+    : siteParam
+      ? SITE_BY_ID.get(siteParam) ?? null
+      : null;
+  const showLab = p.get('lab') === '1' && !selectedSite;
+  const showDistricts = districtId !== 'all' || p.get('districts') === '1';
+
+  return {
+    lang,
+    viewMode,
+    era,
+    tier,
+    districtId,
+    activeRoute,
+    routeStopIdx,
+    selectedSite,
+    showLab,
+    showDistricts,
+  };
 }
 
 export function App() {
-  const [lang, setLang] = useState<Lang>(getInitialLang);
+  const initial = useMemo(readInitialUrlState, []);
+
+  const [lang, setLang] = useState<Lang>(initial.lang);
   const [theme, setTheme] = useState<Theme>('light');
-  const [viewMode, setViewMode] = useState<ViewMode>('map');
+  const [viewMode, setViewMode] = useState<ViewMode>(initial.viewMode);
   const [query, setQuery] = useState('');
-  const [era, setEra] = useState<EraId>('all');
-  const [tier, setTier] = useState<EvidenceTier | 'all'>('all');
-  const [districtId, setDistrictId] = useState<string | 'all'>('all');
+  const [era, setEra] = useState<EraId>(initial.era);
+  const [tier, setTier] = useState<EvidenceTier | 'all'>(initial.tier);
+  const [districtId, setDistrictId] = useState<string | 'all'>(initial.districtId);
   const [onlySolosmasthana, setOnlySolosmasthana] = useState(false);
 
-  const [selectedSite, setSelectedSite] = useState<AtlasSite | null>(null);
-  const [activeRoute, setActiveRoute] = useState<SacredRoute | null>(null);
-  const [routeStopIdx, setRouteStopIdx] = useState(0);
+  const [selectedSite, setSelectedSite] = useState<AtlasSite | null>(initial.selectedSite);
+  const [activeRoute, setActiveRoute] = useState<SacredRoute | null>(initial.activeRoute);
+  const [routeStopIdx, setRouteStopIdx] = useState(initial.routeStopIdx);
   const [isRoutePlaying, setIsRoutePlaying] = useState(false);
+  const [focusCoord, setFocusCoord] = useState<{ lat: number; lng: number; label: string } | null>(
+    null,
+  );
 
   const [showFilters, setShowFilters] = useState(false);
   const [showJourneys, setShowJourneys] = useState(false);
-  const [showDistricts, setShowDistricts] = useState(false);
+  const [showDistricts, setShowDistricts] = useState(initial.showDistricts);
   const [showAranya, setShowAranya] = useState(false);
-  const [showLab, setShowLab] = useState(false);
+  const [showLab, setShowLab] = useState(initial.showLab);
   const [showAbout, setShowAbout] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
+
+  // Lazy-loaded shards
+  const [districtsGeo, setDistrictsGeo] = useState<DistrictsGeoJSON | null>(null);
+  const [aranyaDir, setAranyaDir] = useState<AranyaDirectoryData | null>(null);
+  const [regionalProfiles, setRegionalProfiles] = useState<RegionalProfilesData | null>(null);
+  const [evidenceLab, setEvidenceLab] = useState<EvidenceLabData | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const t = UI_STRINGS[lang];
 
+  // Sync theme & lang attributes on <html>
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
   }, [theme, lang]);
+
+  // Bidirectional URL deep-link synchronization (clean, shareable links)
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (lang !== 'si') p.set('lang', lang);
+    if (viewMode !== 'map') p.set('view', viewMode);
+    if (era !== 'all') p.set('era', era);
+    if (tier !== 'all') p.set('tier', tier);
+    if (districtId !== 'all') p.set('district', districtId);
+    if (activeRoute) {
+      p.set('route', activeRoute.id);
+      if (routeStopIdx > 0) p.set('stop', String(routeStopIdx));
+    } else if (selectedSite) {
+      p.set('site', selectedSite.id);
+    }
+    if (showLab) p.set('lab', '1');
+    const qs = p.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
+    if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [lang, viewMode, era, tier, districtId, activeRoute, routeStopIdx, selectedSite, showLab]);
+
+  // Lazy-load GeoJSON polygons when Districts mode or 2D SVG Plate is activated
+  useEffect(() => {
+    if ((showDistricts || viewMode === 'svg') && !districtsGeo) {
+      loadDistrictsGeoJSON().then(setDistrictsGeo).catch(() => {});
+    }
+  }, [showDistricts, viewMode, districtsGeo]);
+
+  // Lazy-load 617 Araññas + 61 Regional Profiles when Living Directory opens
+  useEffect(() => {
+    if (!showAranya) return;
+    if (!aranyaDir) loadAranyaDirectory().then(setAranyaDir).catch(() => {});
+    if (!regionalProfiles) loadRegionalProfiles().then(setRegionalProfiles).catch(() => {});
+  }, [showAranya, aranyaDir, regionalProfiles]);
+
+  // Lazy-load Evidence Lab when toggled
+  useEffect(() => {
+    if (showLab && !evidenceLab) {
+      loadEvidenceLab().then(setEvidenceLab).catch(() => {});
+    }
+  }, [showLab, evidenceLab]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -207,6 +317,12 @@ export function App() {
     setSelectedSite(site);
   }, []);
 
+  const handleFocusAranyaCoord = useCallback((entry: AranyaEntry) => {
+    if (typeof entry.lat !== 'number' || typeof entry.lng !== 'number') return;
+    setViewMode('map');
+    setFocusCoord({ lat: entry.lat, lng: entry.lng, label: entry.name });
+  }, []);
+
   const handleFallbackToSvg = useCallback(() => {
     setViewMode('svg');
   }, []);
@@ -214,12 +330,18 @@ export function App() {
   const showSearchResults = searchFocused && query.trim().length > 0;
 
   return (
-    <div className={`atlas-viewport${hasRightSheet ? ' has-sheet' : ''}`}>
+    <div
+      className={`atlas-viewport${hasRightSheet ? ' has-sheet' : ''}${
+        showLab ? ' has-wide-sheet' : ''
+      }`}
+    >
       {/* Full-Bleed Primary Atlas Surface */}
       <main id="atlas-main" className="canvas-layer">
         {viewMode === 'map' && (
           <MapView
             sites={filteredSites}
+            districtsGeo={districtsGeo}
+            focusCoord={focusCoord}
             selectedSite={selectedSite}
             selectedDistrictId={districtId}
             activeRoute={activeRoute}
@@ -236,6 +358,7 @@ export function App() {
         {viewMode === 'svg' && (
           <SvgAtlasView
             sites={filteredSites}
+            districtsGeo={districtsGeo}
             selectedSite={selectedSite}
             selectedDistrictId={districtId}
             activeRoute={activeRoute}
@@ -320,6 +443,44 @@ export function App() {
             <SlidersHorizontal size={13} />
             <span>{t.filtersBtn}</span>
             {hasActiveFacet && <span className="filter-badge-dot" />}
+          </button>
+        </div>
+
+        <div className="explorer-strip" role="toolbar" aria-label={t.routesTitle}>
+          <button
+            type="button"
+            className={`explorer-pill${showJourneys || Boolean(activeRoute) ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowJourneys((v) => !v);
+              setShowFilters(false);
+            }}
+          >
+            <RouteIcon size={13} />
+            <span>{t.journeysBtn}</span>
+          </button>
+          <button
+            type="button"
+            className={`explorer-pill${showDistricts ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowDistricts((v) => !v);
+              setShowAranya(false);
+              setShowFilters(false);
+            }}
+          >
+            <Layers size={13} />
+            <span>{t.districtsToggle}</span>
+          </button>
+          <button
+            type="button"
+            className={`explorer-pill${showAranya ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowAranya((v) => !v);
+              setShowDistricts(false);
+              setShowFilters(false);
+            }}
+          >
+            <Trees size={13} />
+            <span>{t.aranyaBtn}</span>
           </button>
         </div>
 
@@ -480,7 +641,7 @@ export function App() {
         </div>
       </div>
 
-      {/* Left Drawers: 25 Districts OR 617 Arañña Directory */}
+      {/* Left Drawers: 25 Districts OR Living Directory (617 Araññas + 61 Profiles) */}
       {showDistricts && !showAranya && (
         <DistrictPanel
           districts={ATLAS_DISTRICTS}
@@ -494,10 +655,12 @@ export function App() {
 
       {showAranya && (
         <AranyaDrawer
-          directory={ARANYA_DIRECTORY}
+          directory={aranyaDir}
+          profiles={regionalProfiles}
           districts={ATLAS_DISTRICTS}
           initialDistrictId={districtId}
           lang={lang}
+          onFocusCoordinate={handleFocusAranyaCoord}
           onClose={() => setShowAranya(false)}
         />
       )}
@@ -505,7 +668,7 @@ export function App() {
       {/* Right Archival Sheet: Evidence Lab OR Site Monograph */}
       {showLab ? (
         <EvidenceLabDrawer
-          lab={EVIDENCE_LAB}
+          lab={evidenceLab}
           lang={lang}
           onLocateSite={handleLocateFromLab}
           onClose={() => setShowLab(false)}
@@ -571,39 +734,6 @@ export function App() {
                 {pickText(lang, ERA_LABELS[eraId].si, ERA_LABELS[eraId].en)}
               </button>
             ))}
-            <span className="dock-divider" aria-hidden="true" />
-            <button
-              type="button"
-              className={`dock-action${showJourneys ? ' is-active' : ''}`}
-              onClick={() => setShowJourneys((v) => !v)}
-            >
-              <RouteIcon size={13} />
-              <span>{t.journeysBtn}</span>
-            </button>
-            <button
-              type="button"
-              className={`dock-action${showDistricts ? ' is-active' : ''}`}
-              onClick={() => {
-                setShowDistricts((v) => !v);
-                setShowAranya(false);
-                setShowFilters(false);
-              }}
-            >
-              <Layers size={13} />
-              <span>{t.districtsToggle}</span>
-            </button>
-            <button
-              type="button"
-              className={`dock-action${showAranya ? ' is-active' : ''}`}
-              onClick={() => {
-                setShowAranya((v) => !v);
-                setShowDistricts(false);
-                setShowFilters(false);
-              }}
-            >
-              <Trees size={13} />
-              <span>{t.aranyaBtn}</span>
-            </button>
           </nav>
         )}
       </div>

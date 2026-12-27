@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-24",
+  "source_url": "https://punyabhoomi.lk/directory/",
+  "note_si": "ප්‍රදේශීය විහාර 61ක ප්‍රකාශිත සටහන් අනුව සැකසූ මාතෘකා (දහම් පාසල්, පෙරහර, කඨින, ධාතු, භාවනා) සහ නේවාසික සඳහන් දර්ශකයයි. එක් එක් වාර්තාව එහි ප්‍රකාශන දිනයට පමණක් අදාළය.",
+  "note_en": "Index of 61 published regional temple profiles with topic tags (Daham Pasala, Perahera, Kathina, Relics, Meditation) and resident notes, each scoped strictly to its publication date.",
+  "count": 61,
+  "profiles": [
+    {
+      "id": "rp_01",
+      "name": "ශ්‍රී සුදර්ශනාරාමය – විතාරන්දෙණිය",
+      "url": "https://punyabhoomi.lk/temple/srisudarshanaramaya-vitarandeniya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_02",
+      "name": "ශ්‍රී සාලරුක්ඛාරාම විහාරය – පුහුදිවුල",
+      "url": "https://punyabhoomi.lk/temple/srisalarukkharamaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_03",
+      "name": "ශ්‍රී පන්ථාරාමය – රන්න",
+      "url": "https://punyabhoomi.lk/temple/sripantharamaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": "සාමණේරයන් 2 (මුළු පිරිස නොදක්වයි)"
+    },
+    {
+      "id": "rp_04",
+      "name": "ශ්‍රී නිග්‍රෝධාරාමය – මැදවච්චිය",
+      "url": "https://punyabhoomi.lk/temple/srinigrodharamaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_05",
+      "name": "ශ්‍රී නන්දාරාම පුරාණ විහාරය – ඉහළ බෙලිගල්ල",
+      "url": "https://punyabhoomi.lk/temple/srinandaramapuranaviharaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_06",
+      "name": "ශ්‍රී අභිනවාරාමය – තලාතුඔය",
+      "url": "https://punyabhoomi.lk/temple/sriabhinawaramaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [],
+      "resident_note": "2"
+    },
+    {
+      "id": "rp_07",
+      "name": "සිත්තම් ගල්ලෙන රජමහා විහාරය – රම්මල – වරාපිටිය",
+      "url": "https://punyabhoomi.lk/temple/siththamgallenaviharaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [
+        "පෙරහර"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_08",
+      "name": "සිරි විජයාරාමය – බෙලිඅත්ත",
+      "url": "https://punyabhoomi.lk/temple/siriwijayaramaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_09",
+      "name": "සිරි සුනන්ද මහා විහාරය – බෙලිඅත්ත",
+      "url": "https://punyabhoomi.lk/temple/sirisunandamahaviharaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_10",
+      "name": "පුණ්‍යවර්ධනාරාමය – අඟුණකොළපැලැස්ස.",
+      "url": "https://punyabhoomi.lk/temple/punyawardhanaramaya-org-lk/",
+      "published_date": "2023-05-26",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_11",
+      "name": "ප්‍රදීපාරාම කන්දේ විහාරය – පලාපත්වල",
+      "url": "https://punyabhoomi.lk/temple/pradeeparamakandeviharaya-org-lk/",
+      "published_date": "2023-05-25",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_12",
+      "name": "පන්ථාරාම මහා විහාරය – බෙලි අත්ත",
+      "url": "https://punyabhoomi.lk/temple/pantharamamahaviharaya-org-lk/",
+      "published_date": "2023-05-25",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_13",
+      "name": "පංචථුපාරාමය",
+      "url": "https://punyabhoomi.lk/temple/panchathuparamaya-org-lk/",
+      "published_date": "2023-05-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_14",
+      "name": "අරවින්දය දහම් සෙනසුන",
+      "url": "https://punyabhoomi.lk/temple/aravindayadahamsenasuna-org-lk/",
+      "published_date": "2023-05-21",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_15",
+      "name": "කසාගල රජමහා විහාරය – හකුරුවෙල",
+      "url": "https://punyabhoomi.lk/temple/mahaviharayakasagala-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_16",
+      "name": "ශ්‍රී රුවන්බෝධිමහ පිරිවෙන් විහාරය – කුරුණෑගල",
+      "url": "https://punyabhoomi.lk/temple/kotakandaviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_17",
+      "name": "කපුගම්පොත පුරාණ මහා විහාරය – වීරකැටිය",
+      "url": "https://punyabhoomi.lk/temple/kapugampothaviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_18",
+      "name": "ජයසුන්දර පුරාණ විහාරය – කදුරුපොකුණ (තංගල්ල)",
+      "url": "https://punyabhoomi.lk/temple/jayasundarapuranaviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_19",
+      "name": "ජයසිංහාරාමය – තංගල්ල",
+      "url": "https://punyabhoomi.lk/temple/jayasinharamaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_20",
+      "name": "ශ්‍රී විජය බෞද්ධ මධ්‍යස්ථානය – බෙලිඅත්ත",
+      "url": "https://punyabhoomi.lk/temple/hathbodhiyapansala-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_21",
+      "name": "හකුරුවෙල පුරාණ විහාරය – හකුරුවෙල",
+      "url": "https://punyabhoomi.lk/temple/hakuruwelapuranaviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_22",
+      "name": "ශ්‍රී ධර්මගිරි ගිරුවාසෑ විහාරය – මැදමුලන",
+      "url": "https://punyabhoomi.lk/temple/giruwaseviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_23",
+      "name": "බෝධිරුක්ඛාරාමය –  ගලහ",
+      "url": "https://punyabhoomi.lk/temple/bodhirukkharamayaammalanmana-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [],
+      "resident_note": "1"
+    },
+    {
+      "id": "rp_24",
+      "name": "බන්ඩාරලෙන් පුරාණ විහාරය – ගෝණදෙනිය",
+      "url": "https://punyabhoomi.lk/temple/bandaralenpuranaviharaya-org-lk/",
+      "published_date": "2023-05-17",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_25",
+      "name": "කොග්ගලුආර ශ්‍රී මහා විහාරය – බෝලාන",
+      "url": "https://punyabhoomi.lk/temple/koggaluarasrimahaviharaya-org-lk/",
+      "published_date": "2023-02-28",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_26",
+      "name": "බැමිණියන්විල ශ්‍රී බෝධිරුක්ඛාරාමය – බැමිණියන්විල",
+      "url": "https://punyabhoomi.lk/temple/sribodhirukkharamaya-baminiyanwila-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_27",
+      "name": "ගල්ගොඩ කන්ද  මිණිකිරුළ පුරාණ රජමහා විහාරය – දංකැටිය",
+      "url": "https://punyabhoomi.lk/temple/minikirulapuranaviharaya-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_28",
+      "name": "ශ්‍රී පුර්වාරාමය – වීරකැටිය",
+      "url": "https://punyabhoomi.lk/temple/sripurwaramaya-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_29",
+      "name": "ශ්‍රී සුභද්‍රාරාමය – කැටියපේ",
+      "url": "https://punyabhoomi.lk/temple/srisubadraramaya-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": "5 සඳහන්ය. විහාරාධිපති ඇතුළත්ද යන්න ගණනට බලපායි"
+    },
+    {
+      "id": "rp_30",
+      "name": "කීර්ති ශ්‍රී තේජෝවරාරාම රජමහා විහාරය – පල්ලාවෙල",
+      "url": "https://punyabhoomi.lk/temple/keerthisrithejowararamaya-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_31",
+      "name": "ශ්‍රී විජයසුන්දරාරාම පිරිවෙන – හොරපාවිට",
+      "url": "https://punyabhoomi.lk/temple/sriwijayasundararamapirivena-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_32",
+      "name": "ශ්‍රී අත්ථදස්ස්‍යාරාමය – දේවාලේගම",
+      "url": "https://punyabhoomi.lk/temple/dewalegamapansala-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_33",
+      "name": "ශ්‍රී අරියවංශාරාමය – කැන්දයාය වත්ත",
+      "url": "https://punyabhoomi.lk/temple/sriariyawansharamaya-org-lk/",
+      "published_date": "2023-02-25",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_34",
+      "name": "ගුරුගොඩ විහාරය – හාතිගමුව",
+      "url": "https://punyabhoomi.lk/temple/gurugodaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_35",
+      "name": "ශ්‍රී බෝධිරාජරාම විහාරය – වේරගල",
+      "url": "https://punyabhoomi.lk/temple/sribodhirajaramaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_36",
+      "name": "නුගවෙල පුරාණ විහාරය – මහරච්චිමුල්ල",
+      "url": "https://punyabhoomi.lk/temple/nugawelapuranaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_37",
+      "name": "පුරාණ පොත්ගුල් රාජමහා විහාරය – අටුපොත්දෙණිය",
+      "url": "https://punyabhoomi.lk/temple/atupothdeniyarajamahaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_38",
+      "name": "ශ්‍රී සුමංගලාරාමය – දෙමටපිටිය",
+      "url": "https://punyabhoomi.lk/temple/srisumangalaramaya-dematapitiya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_39",
+      "name": "ශ්‍රී රත්නගිරි රාජමහා විහාරය – නල්ලදරන්කට්ටුව",
+      "url": "https://punyabhoomi.lk/temple/srirathanagirirajamahaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_40",
+      "name": "ශ්‍රි පුෂ්පාරාමය – සේරුකැලේ",
+      "url": "https://punyabhoomi.lk/temple/sripushparamaya-serukele-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": "1"
+    },
+    {
+      "id": "rp_41",
+      "name": "ශ්‍රී සුමංගලාරාම මහ විහාරය – තම්මැන්නා ඇලවක",
+      "url": "https://punyabhoomi.lk/temple/srisumangalaramapuranaviharaya-org-lk/",
+      "published_date": "2023-02-24",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_42",
+      "name": "සිරිපවර ගංගාතිලක විහාරය – කඩවත්ගම",
+      "url": "https://punyabhoomi.lk/temple/siripawaragangathilakaviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [
+        "කඨින",
+        "භාවනා",
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_43",
+      "name": "ශ්‍රී සම්බෝධි විහාරය – මානින්ගමුව",
+      "url": "https://punyabhoomi.lk/temple/srisambodhiviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": "ස්ථිර නේවාසික හිමිනමක් නැති බව කියයි"
+    },
+    {
+      "id": "rp_44",
+      "name": "ශ්‍රි රංමුතු මහා විහාරස්ථානය – නවෝදාගම",
+      "url": "https://punyabhoomi.lk/temple/sriranmuthumahaviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": "2"
+    },
+    {
+      "id": "rp_45",
+      "name": "ශ්‍රී බෝධිමළු පුරාණ විහාරය – තෝඩාමඩුව",
+      "url": "https://punyabhoomi.lk/temple/sribodhimalupuranaviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_46",
+      "name": "සිරි සීලවංශ බෝධිමළු විහාරය – කුට්ටිකුලම",
+      "url": "https://punyabhoomi.lk/temple/siriseelawanshabodimaluviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_47",
+      "name": "ශ්‍රී  බිම්බාරාම රජ මහා විහාරය – පඩිකෙටුවැව",
+      "url": "https://punyabhoomi.lk/temple/sribimbaramaviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": "80"
+    },
+    {
+      "id": "rp_48",
+      "name": "ශ‍්‍රී බෝධිදෘමාරාම පොත්ගුල් විහාරය – කෙහෙල්බද්දර",
+      "url": "https://punyabhoomi.lk/temple/sribodhidrumaramaviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_49",
+      "name": "ශ්‍රී ආර්යසිංහාරාමය – අලවල",
+      "url": "https://punyabhoomi.lk/temple/sriaryasinharamaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_50",
+      "name": "පාරමිතා ශ‍්‍රී මහා බෝධිමළු විහාරය – ගොතටුව",
+      "url": "https://punyabhoomi.lk/temple/paramithasribodhimaluviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [
+        "පෙරහර",
+        "ධාතු"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_51",
+      "name": "ශ‍්‍රි බෝධිමලූ විහාරය – මයිලගස්වැව",
+      "url": "https://punyabhoomi.lk/temple/sribodhimaluviharaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": "5"
+    },
+    {
+      "id": "rp_52",
+      "name": "ශ්‍රී සාල වනෝද්‍යාරාමය – බෝගස් වැව ii",
+      "url": "https://punyabhoomi.lk/temple/srisalaaranyasenasanaya-org-lk/",
+      "published_date": "2023-02-22",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_53",
+      "name": "ශ්‍රි සද්ධර්මජෝතිකාරාමය – ලුනුඅටුලෑව",
+      "url": "https://punyabhoomi.lk/temple/jothikaramaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_54",
+      "name": "පුරාණ රජමහ විහාරය – ඊතල්විද්දවැව",
+      "url": "https://punyabhoomi.lk/temple/italwiddawewarajamahaviharaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_55",
+      "name": "ගෝනුමැරියාව වේරගම විහාරය",
+      "url": "https://punyabhoomi.lk/temple/gonumeriyawaweragamaviharaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_56",
+      "name": "පාරිලෙය්‍ය වන අරණ",
+      "url": "https://punyabhoomi.lk/temple/parileyyawanaarana-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_57",
+      "name": "ශ්‍රි චන්ද්‍රසේකරාරාමය – සිංහාරගම",
+      "url": "https://punyabhoomi.lk/temple/srichandrasekararamaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_58",
+      "name": "ශ්‍රි නාමල් විහාරය – නාවක්කුලම",
+      "url": "https://punyabhoomi.lk/temple/srinamalviharaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": "1"
+    },
+    {
+      "id": "rp_59",
+      "name": "ශ්‍රී බෝධිරුක්ඛාරාමය – කෝන්ගොල්ලෑව",
+      "url": "https://punyabhoomi.lk/temple/bodhirukkharamaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    },
+    {
+      "id": "rp_60",
+      "name": "ශ්‍රී සුගතවර්ධනාරාම විහාරය – මොරගොඩ",
+      "url": "https://punyabhoomi.lk/temple/srisugathawardhanaramaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [],
+      "resident_note": null
+    },
+    {
+      "id": "rp_61",
+      "name": "ශ්‍රි බෝධිරුක්ඛාරාමය – ගලෙන්බිදුනුවැව",
+      "url": "https://punyabhoomi.lk/temple/sribodhirukkharamaya-org-lk/",
+      "published_date": "2023-02-21",
+      "topics": [
+        "දහම් පාසල්"
+      ],
+      "resident_note": null
+    }
+  ]
+}

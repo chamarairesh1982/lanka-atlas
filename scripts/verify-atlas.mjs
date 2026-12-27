@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
+const publicDataDir = path.join(rootDir, 'public', 'data');
 
 const SRI_LANKA_BOUNDS = {
   minLat: 5.85,
@@ -17,6 +18,7 @@ const SRI_LANKA_BOUNDS = {
 const VALID_TIERS = new Set(['epigraphy', 'chronicle', 'ritual', 'folklore']);
 const VALID_PRECISION = new Set(['exact', 'complex', 'approximate_zone']);
 const VALID_ERAS = new Set([
+  'prehistory',
   'chronicle_visits',
   'early_anuradhapura',
   'classic_kingdoms',
@@ -28,6 +30,8 @@ const VALID_CATEGORIES = new Set([
   'monument',
   'inscription',
   'forest_monastery',
+  'prehistory',
+  'hydraulic',
 ]);
 
 function sha256File(filePath) {
@@ -54,6 +58,7 @@ const routesFile = readJson('atlas-routes.json');
 const districtsFile = readJson('districts-summary.json');
 const geoFile = readJson('sri-lanka-districts.geo.json');
 const aranyaFile = readJson('aranya-directory.json');
+const profilesFile = readJson('regional-profiles.json');
 const labFile = readJson('evidence-lab.json');
 
 const { sites } = sitesFile.data;
@@ -61,6 +66,7 @@ const { routes } = routesFile.data;
 const { districts, reconciliation } = districtsFile.data;
 const { features: geoFeatures } = geoFile.data;
 const { entries: aranyaEntries } = aranyaFile.data;
+const { profiles } = profilesFile.data;
 const { audits: labAudits } = labFile.data;
 
 if (!Array.isArray(districts) || districts.length !== 25) {
@@ -96,7 +102,6 @@ if (totalAranyas !== reconciliation.directory_aranya_rows_total) {
   fail(`District aranya rows sum (${totalAranyas}) != reconciliation total (${reconciliation.directory_aranya_rows_total})`);
 }
 
-// Validate 25-district GeoJSON boundaries
 if (!Array.isArray(geoFeatures) || geoFeatures.length !== 25) {
   fail(`Expected 25 GeoJSON district features, got ${geoFeatures?.length}`);
 } else {
@@ -107,13 +112,34 @@ if (!Array.isArray(geoFeatures) || geoFeatures.length !== 25) {
   }
 }
 
-// Validate 617 Aranya Senasana entries
+let geocodedAranyas = 0;
 if (!Array.isArray(aranyaEntries) || aranyaEntries.length !== totalAranyas) {
   fail(`Aranya directory count (${aranyaEntries?.length}) != expected (${totalAranyas})`);
 } else {
   for (const a of aranyaEntries) {
     if (!districtIds.has(a.district_id)) fail(`Aranya ${a.id} has unknown district_id ${a.district_id}`);
     if (!a.name?.trim()) fail(`Aranya ${a.id} missing name`);
+    if (typeof a.lat === 'number' && typeof a.lng === 'number') {
+      geocodedAranyas++;
+      if (
+        a.lat < SRI_LANKA_BOUNDS.minLat ||
+        a.lat > SRI_LANKA_BOUNDS.maxLat ||
+        a.lng < SRI_LANKA_BOUNDS.minLng ||
+        a.lng > SRI_LANKA_BOUNDS.maxLng
+      ) {
+        fail(`Aranya ${a.id} coordinates out of Sri Lanka bounds`);
+      }
+    }
+  }
+}
+
+if (!Array.isArray(profiles) || profiles.length !== 61) {
+  fail(`Expected 61 regional profiles, got ${profiles?.length}`);
+} else {
+  for (const p of profiles) {
+    if (!p.name?.trim() || !/^https?:\/\//.test(p.url || '')) {
+      fail(`Malformed regional profile ${p.id}`);
+    }
   }
 }
 
@@ -190,7 +216,6 @@ for (const r of routes) {
   }
 }
 
-// Validate Evidence Lab audits
 if (!Array.isArray(labAudits) || labAudits.length === 0) {
   fail('Evidence Lab must have at least one comparative audit');
 } else {
@@ -210,8 +235,20 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+// Mirror lazy-loaded shards cleanly into public/data/ for on-demand fetching (zero drift)
+fs.mkdirSync(publicDataDir, { recursive: true });
+const LAZY_SHARDS = [
+  'sri-lanka-districts.geo.json',
+  'aranya-directory.json',
+  'regional-profiles.json',
+  'evidence-lab.json',
+];
+for (const shard of LAZY_SHARDS) {
+  fs.copyFileSync(path.join(dataDir, shard), path.join(publicDataDir, shard));
+}
+
 const manifest = {
-  schema_version: 2,
+  schema_version: 3,
   verified: true,
   counts: {
     sites: sites.length,
@@ -222,10 +259,12 @@ const manifest = {
     evidence_claims: totalClaims,
     primary_citations: totalCitations,
     evidence_lab_audits: labAudits.length,
+    regional_profiles: profiles.length,
     mahavamsa_linked_sites: mahavamsaLinkedCount,
     ontology_linked_sites: ontologyLinkedCount,
     temple_directory_rows: totalTemples,
     aranya_directory_rows: aranyaEntries.length,
+    aranya_geocoded_rows: geocodedAranyas,
     claims_by_tier: tierCounts,
   },
   files: {
@@ -234,6 +273,7 @@ const manifest = {
     'districts-summary.json': districtsFile.sha256,
     'sri-lanka-districts.geo.json': geoFile.sha256,
     'aranya-directory.json': aranyaFile.sha256,
+    'regional-profiles.json': profilesFile.sha256,
     'evidence-lab.json': labFile.sha256,
   },
 };
@@ -245,5 +285,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} claims (${totalCitations} citations), ${labAudits.length} lab audits, ${districts.length} GeoJSON districts (${totalTemples} temple rows, ${aranyaEntries.length} aranyas).`,
+  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} claims (${totalCitations} citations), ${labAudits.length} lab audits, ${profiles.length} regional profiles, ${districts.length} GeoJSON districts (${totalTemples} temple rows, ${aranyaEntries.length} aranyas [${geocodedAranyas} geocoded]).`,
 );

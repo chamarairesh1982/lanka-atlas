@@ -1,6 +1,7 @@
-import { ArrowUpRight, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, Link2, PenLine, X } from 'lucide-react';
 import type { AtlasSite, Lang } from './types';
-import { DISTRICT_BY_ID } from './data';
+import { DISTRICT_BY_ID, buildContributeIssueUrl } from './data';
 import {
   CATEGORY_LABELS,
   CONCEPT_LABELS,
@@ -17,11 +18,23 @@ interface SiteInspectorProps {
 }
 
 export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
+  const [copied, setCopied] = useState(false);
+
   if (!site) return null;
 
   const t = UI_STRINGS[lang];
   const district = DISTRICT_BY_ID.get(site.district_id);
   const primaryMeta = TIER_META[site.primary_tier];
+
+  const handleCopyShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Fallback ignored in restricted clipboard contexts
+    }
+  };
 
   return (
     <aside className="monograph-sheet" aria-label={pickText(lang, site.name_si, site.name_en)}>
@@ -35,15 +48,26 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
             {pickText(lang, CATEGORY_LABELS[site.category].si, CATEGORY_LABELS[site.category].en)}
             {site.solosmasthana && <span className="solos-tag">· {t.solosmasthanaBadge}</span>}
           </span>
-          <button
-            type="button"
-            className="monograph-close"
-            onClick={onClose}
-            aria-label={t.closePanel}
-            title={t.closePanel}
-          >
-            <X size={17} />
-          </button>
+          <div className="monograph-top-actions">
+            <button
+              type="button"
+              className="monograph-close"
+              onClick={handleCopyShare}
+              aria-label={copied ? t.copiedLink : t.shareLink}
+              title={copied ? t.copiedLink : t.shareLink}
+            >
+              {copied ? <Check size={15} /> : <Link2 size={15} />}
+            </button>
+            <button
+              type="button"
+              className="monograph-close"
+              onClick={onClose}
+              aria-label={t.closePanel}
+              title={t.closePanel}
+            >
+              <X size={17} />
+            </button>
+          </div>
         </div>
 
         <h2 className="monograph-title">{pickText(lang, site.name_si, site.name_en)}</h2>
@@ -145,9 +169,8 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
           </section>
         )}
 
-        {site.mahavamsa_id && (
-          <section className="monograph-footer-block">
-            <h3 className="ledger-heading">{t.crossLinks}</h3>
+        <section className="monograph-footer-block monograph-links-col">
+          {site.mahavamsa_id && (
             <a
               href={`https://chamarairesh1982.github.io/mahavamsa-graph/#${encodeURIComponent(site.mahavamsa_id)}`}
               target="_blank"
@@ -157,8 +180,18 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
               <span>{t.openMahavamsa}</span>
               <ArrowUpRight size={14} />
             </a>
-          </section>
-        )}
+          )}
+          <a
+            href={buildContributeIssueUrl(site)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contribute-link-row"
+          >
+            <PenLine size={13} />
+            <span>{t.contributeBtn}</span>
+            <ArrowUpRight size={13} />
+          </a>
+        </section>
       </div>
     </aside>
   );

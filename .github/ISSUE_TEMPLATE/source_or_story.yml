@@ -1,0 +1,47 @@
+name: Contribute Source, Correction, or Village Story
+description: Submit a primary-source citation, coordinate verification, or structured local oral history note for Lanka Atlas.
+title: "[Source/Story] "
+labels: ["source-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Evidence Policy:** Keep primary inscriptions, chronicles, living rituals, and village oral memory separate. Never mix narrator wording with researcher interpretation.
+  - type: input
+    id: site_id
+    attributes:
+      label: Site / Place (ID, District, Village, Specific Landmark)
+      placeholder: "e.g., lk_aluvihara or Kurunegala / Atupothdeniya Purana Pothgul Vihara"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_tier
+    attributes:
+      label: Evidence Tier
+      options:
+        - Epigraphy / Archaeology (dated stone inscription or excavation)
+        - Classical Chronicle / Travelogue (Mahavamsa, Culavamsa, Faxian, etc.)
+        - Living Ritual / Pilgrimage
+        - Local Folklore / Village Memory
+        - Coordinate / Map Correction
+    validations:
+      required: true
+  - type: textarea
+    id: narrator_or_quote
+    attributes:
+      label: Recorded Statement / Primary Finding (keep exact wording separate from interpretation)
+      description: For village stories, quote the narrator's memory briefly; for inscriptions/chronicles, summarize the exact passage.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Primary Source, Speaker & Date
+      description: Book/chapter/verse, inscription ID (IAHS/Siddham), URL, or consented narrator code + date recorded.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison / Alternate Versions (optional)
+      description: Note any variant versions, nearby villages, or whether multiple accounts trace back to a single printed book.

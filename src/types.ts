@@ -9,10 +9,13 @@ export type SiteCategory =
   | 'capital'
   | 'monument'
   | 'inscription'
-  | 'forest_monastery';
+  | 'forest_monastery'
+  | 'prehistory'
+  | 'hydraulic';
 
 export type EraId =
   | 'all'
+  | 'prehistory'
   | 'chronicle_visits'
   | 'early_anuradhapura'
   | 'classic_kingdoms'
@@ -130,6 +133,9 @@ export interface AranyaEntry {
   district_id: string;
   ds: string;
   balamandala: string;
+  lat?: number;
+  lng?: number;
+  coord_source?: string;
 }
 
 export interface AranyaDirectoryData {
@@ -140,7 +146,27 @@ export interface AranyaDirectoryData {
   note_si: string;
   note_en: string;
   count: number;
+  geocoded_count?: number;
   entries: AranyaEntry[];
+}
+
+export interface RegionalProfile {
+  id: string;
+  name: string;
+  url: string;
+  published_date: string;
+  topics: string[];
+  resident_note: string | null;
+}
+
+export interface RegionalProfilesData {
+  schema_version: number;
+  snapshot_date: string;
+  source_url: string;
+  note_si: string;
+  note_en: string;
+  count: number;
+  profiles: RegionalProfile[];
 }
 
 export interface DistrictGeoFeature {
@@ -179,10 +205,12 @@ export interface AtlasManifest {
     evidence_claims: number;
     primary_citations: number;
     evidence_lab_audits: number;
+    regional_profiles: number;
     mahavamsa_linked_sites: number;
     ontology_linked_sites: number;
     temple_directory_rows: number;
     aranya_directory_rows: number;
+    aranya_geocoded_rows: number;
     claims_by_tier: Record<EvidenceTier, number>;
   };
   files: Record<string, string>;

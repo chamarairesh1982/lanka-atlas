@@ -2,16 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Maximize2 } from 'lucide-react';
-import type { AtlasSite, Lang, SacredRoute, Theme } from './types';
-import {
-  ANURADHAPURA_PRECINCT_IDS,
-  DISTRICTS_GEOJSON,
-  getRouteCoordinates,
-} from './data';
+import type { AtlasSite, DistrictsGeoJSON, Lang, SacredRoute, Theme } from './types';
+import { ANURADHAPURA_PRECINCT_IDS, getRouteCoordinates } from './data';
 import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
 
 interface MapViewProps {
   sites: AtlasSite[];
+  districtsGeo: DistrictsGeoJSON | null;
+  focusCoord: { lat: number; lng: number; label: string } | null;
   selectedSite: AtlasSite | null;
   selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
@@ -124,6 +122,8 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
 
 export function MapView({
   sites,
+  districtsGeo,
+  focusCoord,
   selectedSite,
   selectedDistrictId,
   activeRoute,
@@ -214,11 +214,11 @@ export function MapView({
     };
 
     cleanup();
-    if (!showDistricts) return;
+    if (!showDistricts || !districtsGeo) return;
 
     map.addSource(srcId, {
       type: 'geojson',
-      data: DISTRICTS_GEOJSON as unknown as GeoJSON.GeoJSON,
+      data: districtsGeo as unknown as GeoJSON.GeoJSON,
     });
 
     map.addLayer({
@@ -288,7 +288,7 @@ export function MapView({
       map.off('mouseleave', fillId, onLeave);
       cleanup();
     };
-  }, [showDistricts, selectedDistrictId, theme, mapReady, onSelectDistrict]);
+  }, [showDistricts, districtsGeo, selectedDistrictId, theme, mapReady, onSelectDistrict]);
 
   // Render route polyline layer
   useEffect(() => {
@@ -378,9 +378,7 @@ export function MapView({
       clusterEl.type = 'button';
       clusterEl.className = 'precinct-cluster-pin';
       clusterEl.setAttribute('aria-label', t.precinctBadge(precinctSites.length));
-      clusterEl.innerHTML = `<span class="precinct-count">${precinctSites.length}</span><span class="precinct-label">${t.precinctBadge(
-        precinctSites.length,
-      )}</span>`;
+      clusterEl.innerHTML = `<span class="precinct-count">${precinctSites.length}</span><span class="precinct-label">${t.precinctName}</span>`;
       clusterEl.addEventListener('click', (e) => {
         e.stopPropagation();
         map.flyTo({
@@ -479,6 +477,18 @@ export function MapView({
       });
     }
   }, [selectedSite]);
+
+  // Fly to a geocoded Aranya coordinate when clicked in the directory
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusCoord) return;
+    map.flyTo({
+      center: [focusCoord.lng, focusCoord.lat],
+      zoom: 12.2,
+      duration: 850,
+      essential: true,
+    });
+  }, [focusCoord]);
 
   const handleResetView = useCallback(() => {
     const map = mapRef.current;

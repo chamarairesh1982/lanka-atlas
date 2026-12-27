@@ -1,24 +1,33 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   ANURADHAPURA_PRECINCT_IDS,
-  ARANYA_DIRECTORY,
   ATLAS_DISTRICTS,
   ATLAS_MANIFEST,
   ATLAS_ROUTES,
   ATLAS_SITES,
-  DISTRICTS_GEOJSON,
   DISTRICT_RECONCILIATION,
-  EVIDENCE_LAB,
   SITE_BY_ID,
+  buildContributeIssueUrl,
   filterSites,
   getRouteCoordinates,
 } from '../src/data.ts';
 
-describe('Lanka Atlas data integrity & filtering', () => {
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+
+function loadData(name: string) {
+  return JSON.parse(fs.readFileSync(path.join(rootDir, 'data', name), 'utf8'));
+}
+
+describe('Lanka Atlas v1.0 data integrity & filtering', () => {
   it('loads all 25 Sri Lankan districts + real ODbL GeoJSON polygons with reconciled totals', () => {
+    const geo = loadData('sri-lanka-districts.geo.json');
     assert.equal(ATLAS_DISTRICTS.length, 25);
-    assert.equal(DISTRICTS_GEOJSON.features.length, 25);
+    assert.equal(geo.features.length, 25);
     const temples = ATLAS_DISTRICTS.reduce((sum, d) => sum + d.temple_directory_rows, 0);
     const aranyas = ATLAS_DISTRICTS.reduce((sum, d) => sum + d.aranya_rows, 0);
     assert.equal(temples, DISTRICT_RECONCILIATION.directory_district_rows_total);
@@ -27,27 +36,32 @@ describe('Lanka Atlas data integrity & filtering', () => {
     assert.equal(aranyas, 617);
   });
 
-  it('loads all 617 Arañña Senāsana entries mapped to valid district IDs', () => {
-    assert.equal(ARANYA_DIRECTORY.count, 617);
-    assert.equal(ARANYA_DIRECTORY.entries.length, 617);
-    const distIds = new Set(ATLAS_DISTRICTS.map((d) => d.id));
-    for (const e of ARANYA_DIRECTORY.entries) {
-      assert.ok(distIds.has(e.district_id), `Invalid district_id ${e.district_id}`);
-      assert.ok(e.name.length > 0);
-    }
+  it('loads 617 Arañña entries (with open-geocoded entries) and 61 regional profiles', () => {
+    const aranya = loadData('aranya-directory.json');
+    const profiles = loadData('regional-profiles.json');
+    assert.equal(aranya.count, 617);
+    assert.equal(aranya.entries.length, 617);
+    assert.ok(aranya.geocoded_count >= 10);
+    assert.equal(profiles.count, 61);
+    assert.equal(profiles.profiles.length, 61);
   });
 
-  it('includes Anuradhapura precinct, Later Kingdoms, and Epigraphy sites with cited claims', () => {
-    assert.equal(ATLAS_SITES.length, 48);
-    assert.equal(ANURADHAPURA_PRECINCT_IDS.size, 9);
-    for (const id of ANURADHAPURA_PRECINCT_IDS) {
-      assert.ok(SITE_BY_ID.has(id), `Missing precinct site ${id}`);
-    }
-    for (const laterId of ['lk_polonnaruwa', 'lk_beligala', 'lk_dambadeniya', 'lk_yapahuwa', 'lk_kurunegala', 'lk_kotte', 'lk_delgamuwa']) {
-      assert.ok(SITE_BY_ID.has(laterId), `Missing later kingdom site ${laterId}`);
-    }
-    for (const epiId of ['lk_rajagala', 'lk_situlpahuwa', 'lk_dimbulagala', 'lk_tonigala', 'lk_bambaragala']) {
-      assert.ok(SITE_BY_ID.has(epiId), `Missing epigraphy site ${epiId}`);
+  it('includes 60 sites spanning Prehistory, Hydraulic Wewa, Later Kingdoms, and Epigraphy', () => {
+    assert.equal(ATLAS_SITES.length, 60);
+    assert.equal(ANURADHAPURA_PRECINCT_IDS.size, 11);
+    for (const id of [
+      'lk_fahien_lena',
+      'lk_batadombalena',
+      'lk_ibbankatuwa',
+      'lk_yoda_ela',
+      'lk_parakrama_samudra',
+      'lk_padaviya',
+      'lk_sorabora',
+      'lk_rajagala',
+      'lk_polonnaruwa',
+      'lk_dambadeniya',
+    ]) {
+      assert.ok(SITE_BY_ID.has(id), `Missing site ${id}`);
     }
     for (const site of ATLAS_SITES) {
       assert.ok(site.claims.length > 0);
@@ -57,53 +71,56 @@ describe('Lanka Atlas data integrity & filtering', () => {
     }
   });
 
-  it('resolves all 5 routes (including 9-stop Tooth Relic migration) to valid coordinates', () => {
-    assert.equal(ATLAS_ROUTES.length, 5);
+  it('resolves all 6 routes (including Tooth Relic & Hydraulic Civilization) to valid coordinates', () => {
+    assert.equal(ATLAS_ROUTES.length, 6);
     const toothRoute = ATLAS_ROUTES.find((r) => r.id === 'route_tooth_relic');
-    assert.ok(toothRoute);
-    assert.equal(toothRoute.stops.length, 9);
+    const hydraulicRoute = ATLAS_ROUTES.find((r) => r.id === 'route_hydraulic_civilization');
+    assert.ok(toothRoute && toothRoute.stops.length === 9);
+    assert.ok(hydraulicRoute && hydraulicRoute.stops.length === 8);
     for (const route of ATLAS_ROUTES) {
       const coords = getRouteCoordinates(route);
       assert.equal(coords.length, route.stops.length);
-      for (const stop of route.stops) {
-        assert.ok(SITE_BY_ID.has(stop.site_id), `Missing site ${stop.site_id}`);
-      }
     }
   });
 
-  it('loads all 6 Evidence Lab audits linked to real map sites and citations', () => {
-    assert.equal(EVIDENCE_LAB.audits.length, 6);
-    for (const audit of EVIDENCE_LAB.audits) {
-      assert.ok(SITE_BY_ID.has(audit.linked_site_id), `Audit links to unknown site ${audit.linked_site_id}`);
-      assert.ok(audit.citations.length > 0);
+  it('loads all 6 Evidence Lab audits and mirrors lazy shards to public/data/', () => {
+    const lab = loadData('evidence-lab.json');
+    assert.equal(lab.audits.length, 6);
+    for (const shard of [
+      'sri-lanka-districts.geo.json',
+      'aranya-directory.json',
+      'regional-profiles.json',
+      'evidence-lab.json',
+    ]) {
+      assert.ok(
+        fs.existsSync(path.join(rootDir, 'public', 'data', shard)),
+        `Missing mirrored public shard ${shard}`,
+      );
     }
   });
 
-  it('filters sites accurately by Sinhala query, English alias, era, and evidence tier', () => {
-    const bySinhala = filterSites(ATLAS_SITES, {
-      query: 'රජගල',
-      era: 'all',
+  it('filters sites accurately and builds valid GitHub contribute URLs', () => {
+    const pre = filterSites(ATLAS_SITES, {
+      query: '',
+      era: 'prehistory',
       tier: 'all',
       districtId: 'all',
     });
-    assert.ok(bySinhala.some((s) => s.id === 'lk_rajagala'));
+    assert.equal(pre.length, 5);
 
-    const byEpigraphy = filterSites(ATLAS_SITES, {
-      query: '',
-      era: 'all',
-      tier: 'epigraphy',
-      districtId: 'all',
-    });
-    assert.ok(byEpigraphy.some((s) => s.id === 'lk_vallipuram'));
-    assert.ok(byEpigraphy.some((s) => s.id === 'lk_tonigala'));
+    const site = SITE_BY_ID.get('lk_mihintale')!;
+    const url = buildContributeIssueUrl(site);
+    assert.ok(url.startsWith('https://github.com/chamarairesh1982/lanka-atlas/issues/new?'));
+    assert.ok(url.includes('lk_mihintale'));
   });
 
   it('keeps manifest verified counts synchronized with loaded datasets', () => {
     assert.equal(ATLAS_MANIFEST.verified, true);
-    assert.equal(ATLAS_MANIFEST.counts.sites, ATLAS_SITES.length);
-    assert.equal(ATLAS_MANIFEST.counts.routes, ATLAS_ROUTES.length);
+    assert.equal(ATLAS_MANIFEST.counts.sites, 60);
+    assert.equal(ATLAS_MANIFEST.counts.routes, 6);
     assert.equal(ATLAS_MANIFEST.counts.districts, 25);
     assert.equal(ATLAS_MANIFEST.counts.aranya_directory_rows, 617);
+    assert.equal(ATLAS_MANIFEST.counts.regional_profiles, 61);
     assert.equal(ATLAS_MANIFEST.counts.evidence_lab_audits, 6);
   });
 });

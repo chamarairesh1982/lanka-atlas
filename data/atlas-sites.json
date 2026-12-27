@@ -1396,6 +1396,328 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lk_fahien_lena",
+      "name_si": "ෆාහියන් ලෙන (පාහියන්ගල)",
+      "name_en": "Fa-Hien Lena Cave (Pahiyangala)",
+      "aliases": ["Pahiyangala", "Fa Hien Cave", "පාහියන්ගල"],
+      "district_id": "kalutara",
+      "category": "prehistory",
+      "lat": 6.6472,
+      "lng": 80.2219,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["prehistory"],
+      "summary_si": "වසර 38,000–48,000 පැරණි දකුණු ආසියාවේ පැරණිතම නූතන මානව (Homo sapiens) හා වැසි වනාන්තර දඩයම් අවශේෂ හමුවූ ප්‍රාග්-ඓතිහාසික ලෙනයි.",
+      "summary_en": "Pleistocene rainforest cave shelter yielding the earliest securely dated Homo sapiens fossils (~38,000–48,000 BP) and microlith/bone-tool technology in South Asia.",
+      "ontology_concepts": ["anicca"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "සිරාන් දැරණියගල ඇතුළු පුරාවිද්‍යා කැණීම් මගින් විජය කතාවට වසර දහස් ගණනකට පෙර සිට ශ්‍රී ලංකාවේ පැවති ප්‍රාග්-ඓතිහාසික මිනිස් ජනාවාස රේඩියෝ-කාබන් දින නියම කර ඇත.",
+          "text_en": "Radiocarbon-dated excavations (Deraniyagala; Wedage et al.) document continuous Late Pleistocene human occupation tens of millennia before historical chronicles.",
+          "citations": [
+            { "work": "S. U. Deraniyagala", "locator": "Prehistory of Sri Lanka", "url": "https://lankalibrary.com/geo/dera2.html" },
+            { "work": "Nature Communications (2019)", "locator": "Wedage et al., Fa-Hien Lena", "url": "https://doi.org/10.1038/s41467-019-08623-1" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_batadombalena",
+      "name_si": "බටදොඹලෙන (කුරුවිට)",
+      "name_en": "Batadombalena Cave (Kuruwita)",
+      "aliases": ["Batadomba Lena", "Balangoda Man", "බටදොඹලෙන"],
+      "district_id": "ratnapura",
+      "category": "prehistory",
+      "lat": 6.7833,
+      "lng": 80.2000,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["prehistory"],
+      "summary_si": "වසර 36,000ක් පැරණි බලංගොඩ මානව අවශේෂ සහ ජ්‍යාමිතික ක්ෂුද්‍ර ශිලා මෙවලම් හමුවූ කුරුවිට ප්‍රාග්-ඓතිහාසික ලෙනයි.",
+      "summary_en": "Key Pleistocene excavation site near Kuruwita preserving ~36,000 BP anatomically modern human remains ('Balangoda Man') and geometric microliths.",
+      "ontology_concepts": ["anicca"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "බටදොඹලෙන ස්තරායිත කැණීම්වලින් දින නියම කළ ශිලා මෙවලම් සහ ශාක-සත්ත්ව ආහාර අවශේෂ මුල්කාලීන ලංකා වැසියන් පිළිබඳ භෞතික සාක්ෂි සපයයි.",
+          "text_en": "Stratified excavations document Late Pleistocene geometric microliths, marine shell beads, and rainforest subsistence.",
+          "citations": [
+            { "work": "S. U. Deraniyagala", "locator": "Prehistory of Sri Lanka", "url": "https://lankalibrary.com/geo/dera2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_belilena",
+      "name_si": "කිතුල්ගල බෙලිලෙන",
+      "name_en": "Kitulgala Belilena Cave",
+      "aliases": ["Belilena", "Kitulgala", "බෙලිලෙන"],
+      "district_id": "kegalle",
+      "category": "prehistory",
+      "lat": 6.9894,
+      "lng": 80.4222,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["prehistory"],
+      "summary_si": "වසර 30,000කට වඩා පැරණි ප්‍රාග්-ඓතිහාසික ජනාවාස, වෙරළබඩ සිප්පි කටු හුවමාරු සහ ලුණු භාවිත සාක්ෂි හමුවූ ලෙනයි.",
+      "summary_en": "Prehistoric cave complex dating back >30,000 BP, preserving early evidence of coastal-to-inland shell transport and Mesolithic burials.",
+      "ontology_concepts": ["anicca"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "කිතුල්ගල බෙලිලෙන කැණීම් දිවයිනේ මධ්‍යම කඳුකර පාමුල ප්‍රාග්-ඓතිහාසික මිනිස් ජාල හා හුවමාරු සනාථ කරයි.",
+          "text_en": "Excavations reveal long-distance transport of marine shells into the wet-zone foothills during the Late Pleistocene.",
+          "citations": [
+            { "work": "S. U. Deraniyagala", "locator": "Prehistory of Sri Lanka", "url": "https://lankalibrary.com/geo/dera2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_ibbankatuwa",
+      "name_si": "ඉබ්බන්කටුව මහශිලා සුසාන භූමිය",
+      "name_en": "Ibbankatuwa Megalithic Burial Site",
+      "aliases": ["Ibbankatuwa", "Megalithic Tombs", "ඉබ්බන්කටුව"],
+      "district_id": "matale",
+      "category": "prehistory",
+      "lat": 7.8261,
+      "lng": 80.6083,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["prehistory", "early_anuradhapura"],
+      "summary_si": "ක්‍රි.පූ. 700–400 පූර්ව ඓතිහාසික යකඩ යුගයට අයත් ශිලා මංජුසා සුසාන, කළු-රතු මැටි බඳුන් සහ වීදුරු පබළු හමුවූ කැණීම් භූමියයි.",
+      "summary_en": "Early Iron Age megalithic cist burial complex (~700–400 BCE) near Dambulla yielding Black-and-Red Ware pottery, carnelian beads, and protohistoric graffiti marks.",
+      "ontology_concepts": ["anicca"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "මධ්‍යම සංස්කෘතික අරමුදල හා ජර්මානු KAVA කැණීම් ඉබ්බන්කටුව ක්‍රි.පූ. 7–4 සියවස්වල සංවිධානාත්මක යකඩ යුගයේ ජනාවාසයක් ලෙස දින නියම කර ඇත.",
+          "text_en": "Joint CCF / KAVA excavations dated the megalithic cist cemetery and adjacent settlement to ~700–400 BCE.",
+          "citations": [
+            { "work": "Central Cultural Fund", "locator": "Ibbankatuwa Megalithic Site", "url": "https://ccf.gov.lk/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_pomparippu",
+      "name_si": "පොම්පරිප්පු ප්‍රාග්-ඓතිහාසික භරණි සුසානය",
+      "name_en": "Pomparippu Protohistoric Urn Cemetery",
+      "aliases": ["Pomparippu", "Wilpattu Urn Burials", "පොම්පරිප්පු"],
+      "district_id": "puttalam",
+      "category": "prehistory",
+      "lat": 8.3083,
+      "lng": 79.8833,
+      "coord_precision": "approximate_zone",
+      "primary_tier": "epigraphy",
+      "eras": ["prehistory"],
+      "summary_si": "වයඹදිග කලාපයේ මුල් යකඩ යුගයේ මැටි භරණි සුසාන, තඹ හා යකඩ ආයුධ හමුවූ පූර්ව ඓතිහාසික කැණීම් භූමියයි.",
+      "summary_en": "Northwestern Early Iron Age urn-burial cemetery containing terracotta funerary urns, iron implements, and Black-and-Red Ware.",
+      "ontology_concepts": ["anicca"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "පොම්පරිප්පු කැණීම් වයඹ වෙරළ තීරයේ මුල් යකඩ යුගයේ සංස්කෘතික හා වෙළෙඳ සබඳතා පෙන්වයි.",
+          "text_en": "Excavations document Early Iron Age urn-burial traditions along the northwestern dry-zone coast.",
+          "citations": [
+            { "work": "S. U. Deraniyagala", "locator": "Protohistoric Iron Age", "url": "https://lankalibrary.com/geo/dera2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_basawakkulama",
+      "name_si": "අභය වැව (බසවක්කුලම)",
+      "name_en": "Abhaya Wewa (Basawakkulama Tank)",
+      "aliases": ["Abhaya Wewa", "Basawakkulama", "අභය වැව"],
+      "district_id": "anuradhapura",
+      "category": "hydraulic",
+      "lat": 8.3528,
+      "lng": 80.3878,
+      "coord_precision": "exact",
+      "primary_tier": "chronicle",
+      "eras": ["early_anuradhapura", "classic_kingdoms"],
+      "summary_si": "පණ්ඩුකාභය රජු විසින් අනුරාධපුර නගර සැලසුම සමඟ ඉදිකළ බව මහාවංසය දක්වන පැරණිතම නාගරික ජලාශයයි.",
+      "summary_en": "Oldest chronicle-dated urban reservoir in Anurādhapura, attributed to King Paṇḍukābhaya in Mahāvaṃsa X and still holding water today.",
+      "ontology_concepts": ["dana", "karuna"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "මහාවංසය X.84–88 පණ්ඩුකාභය රජු අනුරාධපුරයේ අභය වැව කරවීම වාර්තා කරයි.",
+          "text_en": "Mahāvaṃsa 10.84–88 attributes the construction of Abhayavāpi to King Paṇḍukābhaya.",
+          "citations": [
+            { "work": "Mahāvaṃsa", "locator": "Ch. 10.84–88", "url": "https://vipassana.org/resources/mahavamsa/mhv10.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_tissa_wewa",
+      "name_si": "තිසා වැව (අනුරාධපුරය)",
+      "name_en": "Tissa Wewa Reservoir",
+      "aliases": ["Tissa Wewa", "Tissavapi", "තිසා වැව"],
+      "district_id": "anuradhapura",
+      "category": "hydraulic",
+      "lat": 8.3389,
+      "lng": 80.3844,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["early_anuradhapura", "classic_kingdoms", "medieval_to_living"],
+      "summary_si": "දේවානම්පියතිස්ස රජු කරවූ සහ පසුව යෝධ ඇළ හරහා කලාවැවෙන් ජලය සැපයුණු අනුරාධපුර රාජකීය උද්‍යාන හා මහාවිහාර ජල ප්‍රභවයයි.",
+      "summary_en": "Major Anurādhapura reservoir attributed to King Devānampiya Tissa, later linked to Kalāwewa via the 87 km Jaya Ganga (Yoda Ela) gravity canal.",
+      "ontology_concepts": ["dana", "karuna"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "මහාවංසය XX පරිච්ඡේදය දේවානම්පියතිස්ස රජු තිස්සවාපී ජලාශය ඉදිකිරීම වාර්තා කරයි.",
+          "text_en": "Mahāvaṃsa Ch. XX attributes Tissavāpi to King Devānampiya Tissa, feeding the royal pleasure gardens and Mahāvihāra.",
+          "citations": [
+            { "work": "Mahāvaṃsa", "locator": "Ch. 20", "url": "https://vipassana.org/resources/mahavamsa/mhv20.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_yoda_ela",
+      "name_si": "යෝධ ඇළ (ජය ගඟ)",
+      "name_en": "Jaya Ganga / Yoda Ela Canal",
+      "aliases": ["Jaya Ganga", "Yoda Ela", "ජය ගඟ"],
+      "district_id": "anuradhapura",
+      "category": "hydraulic",
+      "lat": 8.1800,
+      "lng": 80.4550,
+      "coord_precision": "approximate_zone",
+      "primary_tier": "epigraphy",
+      "eras": ["classic_kingdoms", "medieval_to_living"],
+      "summary_si": "කලාවැවේ සිට අනුරාධපුර තිසා වැව දක්වා කිලෝමීටර් 87ක් පුරා කිලෝමීටරයකට සෙන්ටිමීටර් 10ක පමණ සියුම් බෑවුමකින් ජලය ගෙන යන 5 වැනි සියවසේ වාරි ඉංජිනේරු විශ්මයයි.",
+      "summary_en": "5th-century gravity contour canal (87 km, gradient ~10 cm/km in its first 27 km) built under King Dhātusena linking Kalāwewa to Anurādhapura's Tissa Wewa while feeding dozens of village tanks.",
+      "ontology_concepts": ["panna", "karuna"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XXXVIII පරිච්ඡේදය ධාතුසේන රජුගේ කලාවැව හා ජය ගඟ ඇළ පද්ධතිය වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. XXXVIII records King Dhātusena's Kalāwewa–Jaya Ganga inter-basin canal network.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 38", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        },
+        {
+          "tier": "epigraphy",
+          "text_si": "පුරාණ ඇළ බැම්ම, මිනුම් බෑවුම සහ එල්ලංගා ගම් වැව් පද්ධතිය භෞතික වාරි පුරාවිද්‍යාව මගින් තහවුරු වී ඇත.",
+          "text_en": "Hydrological surveys verify the single-bund contour engineering supplying village cascade tanks along its route.",
+          "citations": [
+            { "work": "UNESCO World Heritage", "locator": "Anuradhapura Hydraulic System", "url": "https://whc.unesco.org/en/list/200/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_parakrama_samudra",
+      "name_si": "පරාක්‍රම සමුද්‍රය",
+      "name_en": "Parākrama Samudra Reservoir",
+      "aliases": ["Sea of Parakrama", "Parakrama Samudraya", "පරාක්‍රම සමුද්‍රය"],
+      "district_id": "polonnaruwa",
+      "category": "hydraulic",
+      "lat": 7.9167,
+      "lng": 80.9833,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "පළමුවැනි පරාක්‍රමබාහු රජු විසින් පැරණි වැව් පහක් ඒකාබද්ධ කර නිර්මාණය කළ 12 වැනි සියවසේ මහා ජලාශයයි.",
+      "summary_en": "12th-century mega-reservoir uniting five earlier tanks under King Parākramabāhu I, anchoring the Polonnaruwa kingdom's agrarian and monastic economy.",
+      "ontology_concepts": ["dana", "karuna", "panna"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය LXVIII පරිච්ඡේදය 'මිනිසාට ප්‍රයෝජනයක් නොගෙන එකම වැසි බිඳුවක්වත් මුහුදට නොයැවිය යුතුය' යන පරාක්‍රමබාහු I රජුගේ ප්‍රතිපත්තිය හා පරාක්‍රම සමුද්‍ර නිර්මාණය විස්තර කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. LXVIII documents Parākramabāhu I's hydraulic policy and the consolidation of the Sea of Parākrama.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 68", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" },
+            { "work": "UNESCO World Heritage", "locator": "Site 201: Polonnaruwa", "url": "https://whc.unesco.org/en/list/201/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_padaviya",
+      "name_si": "පදවිය වැව හා ශිලා ලිපිය",
+      "name_en": "Padaviya Tank & Pillar Inscription",
+      "aliases": ["Padavapi", "Padaviya", "පදවිය වැව"],
+      "district_id": "anuradhapura",
+      "category": "hydraulic",
+      "lat": 8.8200,
+      "lng": 80.7600,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["classic_kingdoms", "medieval_to_living"],
+      "summary_si": "දෙවැනි මොග්ගල්ලාන රජුට ආරෝපිත සහ පළමුවැනි පරාක්‍රමබාහු රජුගේ ප්‍රතිසංස්කරණ ටැම් ලිපිය පිහිටි උතුරු-නැගෙනහිර මහා ජලාශයයි.",
+      "summary_en": "Monumental northern dry-zone reservoir bearing King Parākramabāhu I's stone pillar inscription on its bund recording its 12th-century restoration.",
+      "ontology_concepts": ["dana", "karuna"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "පදවිය වැව් බැම්ම මත පිහිටි පරාක්‍රමබාහු I ටැම් ලිපිය වැව ප්‍රතිසංස්කරණය කළ බවට සෘජු ශිලා ලේඛන සාක්ෂියකි.",
+          "text_en": "A stone pillar inscription erected on the bund directly records Parākramabāhu I's restoration of the reservoir.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Padaviya records", "url": "https://db.inscriptions.lk/search?q=Padaviya" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_kantalai",
+      "name_si": "කන්තලේ වැව (ගංගාතළා වැව)",
+      "name_en": "Kantalai Tank (Gaṅgātaḷāka)",
+      "aliases": ["Kantalai", "Gangatala", "කන්තලේ වැව"],
+      "district_id": "trincomalee",
+      "category": "hydraulic",
+      "lat": 8.3667,
+      "lng": 80.9833,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["classic_kingdoms", "medieval_to_living"],
+      "summary_si": "දෙවැනි අග්ගබෝධි රජු (ක්‍රි.ව. 7 වැනි සියවස) ඉදිකළ හා පසුව නිශ්ශංකමල්ල රජු ප්‍රතිසංස්කරණය කළ නැගෙනහිර ප්‍රධාන ජලාශයයි.",
+      "summary_en": "7th-century CE reservoir (Gaṅgātaḷāka) attributed to King Aggabodhi II in Cūḷavaṃsa XLII, sustaining eastern plains agriculture and monasteries.",
+      "ontology_concepts": ["dana"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XLII.67 දෙවැනි අග්ගබෝධි රජු ගංගාතළා වැව (කන්තලේ) ඉදිකිරීම වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa 42.67 records King Aggabodhi II constructing the Gaṅgātaḷāka tank.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 42.67", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_sorabora",
+      "name_si": "සොරබොර වැව (ගල් සොරොව්ව)",
+      "name_en": "Sorabora Wewa (Rock-Cut Sluice)",
+      "aliases": ["Sorabora", "Mahiyangana Tank", "සොරබොර වැව"],
+      "district_id": "badulla",
+      "category": "hydraulic",
+      "lat": 7.3264,
+      "lng": 81.0333,
+      "coord_precision": "exact",
+      "primary_tier": "folklore",
+      "eras": ["early_anuradhapura", "medieval_to_living"],
+      "summary_si": "ස්වාභාවික පර්වතයක් හාරා නිමැවූ අද්විතීය ගල් සොරොව්ව සඳහා සුප්‍රකට හා බුලතා යෝධයා පිළිබඳ ජනප්‍රවාදය හා බැඳුණු මහියංගණ ජලාශයයි.",
+      "summary_en": "Ancient Mahiyangana reservoir famed for its unique sluice carved straight through solid granite bedrock, linked in folk memory to the giant Bulatha under King Duṭṭhagāmaṇi.",
+      "ontology_concepts": ["dana", "karuna"],
+      "claims": [
+        {
+          "tier": "folklore",
+          "text_si": "දුටුගැමුණු රජ සමයේ බුලතා නම් යෝධයා සොරබොර වැව හා ගල් සොරොව්ව ඉදිකළ බව ඌව ජනප්‍රවාදයේ එයි; එහි නිශ්චිත කාල නිර්ණය සඳහා සමකාලීන ලිපියක් හමු වී නැත.",
+          "text_en": "Uva folklore attributes the rock-cut sluice and bund to Bulatha during Duṭṭhagāmaṇi's era; no contemporary inscription fixes its exact date.",
+          "citations": [
+            { "work": "Sri Lanka Irrigation Heritage", "locator": "Sorabora Wewa", "url": "https://www.srilanka.travel/" }
+          ]
+        }
+      ]
     }
   ]
 }

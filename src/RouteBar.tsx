@@ -1,4 +1,14 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Link2,
+  Pause,
+  Play,
+  X,
+} from 'lucide-react';
 import type { Lang, SacredRoute } from './types';
 import { UI_STRINGS, pickText } from './strings';
 
@@ -25,9 +35,20 @@ export function RouteBar({
   onTogglePlay,
   onClose,
 }: RouteBarProps) {
+  const [copied, setCopied] = useState(false);
   const t = UI_STRINGS[lang];
   const stop = route.stops[stopIndex];
   if (!stop) return null;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
 
   return (
     <div
@@ -68,6 +89,15 @@ export function RouteBar({
             aria-label={t.nextStop}
           >
             <ChevronRight size={14} />
+          </button>
+          <button
+            type="button"
+            className="monograph-close"
+            onClick={handleCopy}
+            aria-label={copied ? t.copiedLink : t.shareLink}
+            title={copied ? t.copiedLink : t.shareLink}
+          >
+            {copied ? <Check size={14} /> : <Link2 size={14} />}
           </button>
           <button
             type="button"

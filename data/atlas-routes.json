@@ -372,6 +372,82 @@
           "citation": { "work": "Sri Daladā Māligāwa Official", "locator": "Weekly Service", "url": "https://sridaladamaligawa.lk/weekly-service/" }
         }
       ]
+    },
+    {
+      "id": "route_hydraulic_civilization",
+      "name_si": "පුරාණ වාරි ශිෂ්ටාචාර අක්ෂය (වැවයි දාගැබයි)",
+      "name_en": "Ancient Hydraulic Civilization Axis (Wewa & Canal)",
+      "era": "classic_kingdoms",
+      "evidence_tier": "epigraphy",
+      "color": "#2f7a8c",
+      "summary_si": "කලාවැවේ සිට යෝධ ඇළ (ජය ගඟ) ඔස්සේ අනුරාධපුර වැව් පද්ධතියත්, පදවිය, කන්තලේ, මින්නේරිය සහ පරාක්‍රම සමුද්‍රය හරහා සොරබොර වැව දක්වා ශ්‍රී ලංකාවේ වාරි ඉංජිනේරු උරුමය යා කරයි.",
+      "summary_en": "Connects Sri Lanka's classic dry-zone hydraulic engineering from Kalāwewa and the 87 km Jaya Ganga contour canal through Anurādhapura, Padaviya, Kantalai, Minneriya, Parākrama Samudra, and Sorabora.",
+      "stops": [
+        {
+          "site_id": "lk_kala_wewa",
+          "step_si": "කලාවැව — ධාතුසේන රජුගේ මහා ජලාශය",
+          "step_en": "Kalāwewa — King Dhātusena's Source Reservoir",
+          "note_si": "රජරට අන්තර්-ද්‍රෝණි ජල පද්ධතියේ ප්‍රධාන ජල ප්‍රභවය.",
+          "note_en": "Primary headwater reservoir feeding the 5th-century inter-basin canal.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 38.45", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_yoda_ela",
+          "step_si": "යෝධ ඇළ (ජය ගඟ — කි.මී. 87)",
+          "step_en": "Jaya Ganga / Yoda Ela Contour Canal (87 km)",
+          "note_si": "සියුම් ගුරුත්ව බෑවුමකින් ගම් වැව් පෝෂණය කරමින් අනුරාධපුරයට ජලය ගෙන යාම.",
+          "note_en": "Contour canal maintaining ~10 cm/km gradient while feeding cascade village tanks.",
+          "citation": { "work": "UNESCO World Heritage", "locator": "Site 200 Hydraulic System", "url": "https://whc.unesco.org/en/list/200/" }
+        },
+        {
+          "site_id": "lk_tissa_wewa",
+          "step_si": "තිසා වැව හා අභය වැව (අනුරාධපුරය)",
+          "step_en": "Tissa Wewa, Anurādhapura",
+          "note_si": "රාජකීය උයන් සහ මහාවිහාර නාගරික ජල පද්ධතියේ අවසාන ගමනාන්තය.",
+          "note_en": "Terminal urban reservoir supplying Anurādhapura's gardens and monastic precincts.",
+          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 20", "url": "https://vipassana.org/resources/mahavamsa/mhv20.html" }
+        },
+        {
+          "site_id": "lk_padaviya",
+          "step_si": "පදවිය වැව (පරාක්‍රමබාහු I ටැම් ලිපිය)",
+          "step_en": "Padaviya Tank & Bund Pillar Inscription",
+          "note_si": "වැව් බැම්මේ ශිලා ලිපියෙන් ප්‍රතිසංස්කරණය තහවුරු කෙරෙන උතුරු මහා ජලාශය.",
+          "note_en": "Northern mega-tank with a 12th-century restoration pillar on the bund.",
+          "citation": { "work": "IAHS Epigraphy", "locator": "Padaviya records", "url": "https://db.inscriptions.lk/search?q=Padaviya" }
+        },
+        {
+          "site_id": "lk_kantalai",
+          "step_si": "කන්තලේ වැව (දෙවැනි අග්ගබෝධි)",
+          "step_en": "Kantalai Tank (Gaṅgātaḷāka)",
+          "note_si": "7 වැනි සියවසේ නැගෙනහිර තැනිතලා ජල සැපයුම් කේන්ද්‍රය.",
+          "note_en": "7th-century eastern dry-zone reservoir.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 42.67", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_minneriya",
+          "step_si": "මින්නේරිය වැව (මහසෙන් රජු)",
+          "step_en": "Minneriya Reservoir (King Mahāsena)",
+          "note_si": "4 වැනි සියවසේ මණිහීර වැව.",
+          "note_en": "4th-century dry-zone hydraulic milestone attributed to Mahāsena.",
+          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 37.47", "url": "https://buddhadust.net/resources/pdf/geiger/mahavamsa.pdf" }
+        },
+        {
+          "site_id": "lk_parakrama_samudra",
+          "step_si": "පරාක්‍රම සමුද්‍රය (පොළොන්නරුව)",
+          "step_en": "Parākrama Samudra, Polonnaruwa",
+          "note_si": "වැව් පහක් ඒකාබද්ධ කළ 12 වැනි සියවසේ මහා සමුද්‍රය.",
+          "note_en": "12th-century consolidation of five reservoirs under Parākramabāhu I.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 68", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_sorabora",
+          "step_si": "සොරබොර වැව (ගල් සොරොව්ව)",
+          "step_en": "Sorabora Wewa (Granite Rock Sluice)",
+          "note_si": "ස්වාභාවික ගල හාරා සෑදූ සොරොව්ව සහ ඌව ජනප්‍රවාදය.",
+          "note_en": "Unique granite-cut sluice reservoir near Mahiyangana.",
+          "citation": { "work": "Sri Lanka Irrigation Heritage", "locator": "Sorabora Wewa", "url": "https://www.srilanka.travel/" }
+        }
+      ]
     }
   ]
 }

@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import type { AtlasSite, DistrictGeoFeature, Lang, SacredRoute } from './types';
-import { ANURADHAPURA_PRECINCT_IDS, DISTRICTS_GEOJSON, SITE_BY_ID } from './data';
+import type { AtlasSite, DistrictGeoFeature, DistrictsGeoJSON, Lang, SacredRoute } from './types';
+import { ANURADHAPURA_PRECINCT_IDS, SITE_BY_ID } from './data';
 import { SHORT_MAP_LABELS, TIER_META, pickText } from './strings';
 
 interface SvgAtlasViewProps {
   sites: AtlasSite[];
+  districtsGeo: DistrictsGeoJSON | null;
   selectedSite: AtlasSite | null;
   selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
@@ -71,6 +72,7 @@ const SVG_LABEL_PLACEMENT: Record<
 
 export function SvgAtlasView({
   sites,
+  districtsGeo,
   selectedSite,
   selectedDistrictId,
   activeRoute,
@@ -82,12 +84,12 @@ export function SvgAtlasView({
 }: SvgAtlasViewProps) {
   const districtPaths = useMemo(
     () =>
-      DISTRICTS_GEOJSON.features.map((f) => ({
+      (districtsGeo?.features ?? []).map((f) => ({
         id: f.properties.id,
         props: f.properties,
         d: featureToSvgPath(f),
       })),
-    [],
+    [districtsGeo],
   );
 
   const routePoints = activeRoute

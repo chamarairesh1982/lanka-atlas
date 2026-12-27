@@ -1,31 +1,23 @@
 import sitesRaw from '../data/atlas-sites.json';
 import routesRaw from '../data/atlas-routes.json';
 import districtsRaw from '../data/districts-summary.json';
-import districtsGeoRaw from '../data/sri-lanka-districts.geo.json';
-import aranyaRaw from '../data/aranya-directory.json';
-import labRaw from '../data/evidence-lab.json';
 import manifestRaw from '../data/manifest.json';
 import type {
-  AranyaDirectoryData,
   AtlasManifest,
   AtlasSite,
   DistrictReconciliation,
   DistrictSummary,
-  DistrictsGeoJSON,
   EraId,
-  EvidenceLabData,
   EvidenceTier,
   SacredRoute,
 } from './types';
 
+// Core lightweight datasets bundled upfront (~28 KB gzipped); heavy optional datasets load on-demand via lazyData.ts
 export const ATLAS_SITES: AtlasSite[] = sitesRaw.sites as AtlasSite[];
 export const ATLAS_ROUTES: SacredRoute[] = routesRaw.routes as SacredRoute[];
 export const ATLAS_DISTRICTS: DistrictSummary[] = districtsRaw.districts as DistrictSummary[];
 export const DISTRICT_RECONCILIATION: DistrictReconciliation =
   districtsRaw.reconciliation as DistrictReconciliation;
-export const DISTRICTS_GEOJSON: DistrictsGeoJSON = districtsGeoRaw as unknown as DistrictsGeoJSON;
-export const ARANYA_DIRECTORY: AranyaDirectoryData = aranyaRaw as AranyaDirectoryData;
-export const EVIDENCE_LAB: EvidenceLabData = labRaw as EvidenceLabData;
 export const ATLAS_MANIFEST: AtlasManifest = manifestRaw as AtlasManifest;
 
 export const SITE_BY_ID = new Map<string, AtlasSite>(ATLAS_SITES.map((s) => [s.id, s]));
@@ -44,6 +36,8 @@ export const ANURADHAPURA_PRECINCT_IDS = new Set([
   'lk_mahavihara',
   'lk_lovamahapaya',
   'lk_mirisavetiya',
+  'lk_basawakkulama',
+  'lk_tissa_wewa',
 ]);
 
 export interface FilterCriteria {
@@ -95,4 +89,17 @@ export function getRouteCoordinates(route: SacredRoute): [number, number][] {
     .map((stop) => SITE_BY_ID.get(stop.site_id))
     .filter((s): s is AtlasSite => Boolean(s))
     .map((s) => [s.lng, s.lat]);
+}
+
+export function buildContributeIssueUrl(site?: AtlasSite): string {
+  const base = 'https://github.com/chamarairesh1982/lanka-atlas/issues/new';
+  const params = new URLSearchParams();
+  params.set('template', 'source_or_story.yml');
+  if (site) {
+    params.set('title', `[Source/Story] ${site.name_en} (${site.id})`);
+    params.set('site_id', `${site.id} — ${site.name_si} / ${site.name_en}`);
+  } else {
+    params.set('title', '[Source/Story] New Sri Lankan site or village record');
+  }
+  return `${base}?${params.toString()}`;
 }

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "intro_si": "මෙම විමසුම් ස්තරය ශ්‍රී ලංකාවේ බෞද්ධ භූගෝලය පිළිබඳ විවිධ මත හා නූතන යෝජනා, ශිලා ලේඛන, සම්භාව්‍ය වංසකථා සහ ප්‍රාථමික පාඨ සමඟ සන්සන්දනය කරයි. සෑම ප්‍රකාශයක්ම එහි මූලාශ්‍ර ස්තරයට පමණක් ආරෝපණය කරයි.",
+  "intro_en": "This optional research lens compares Sri Lankan historical geography claims and modern site proposals side-by-side against dated epigraphy, classical chronicles, and primary texts—keeping every source strictly attributed without polemics.",
+  "audits": [
+    {
+      "id": "audit_lumbini_toponym",
+      "title_si": "ලුම්බිණි නාමය — තෙල්දෙණිය / දෙනියාය / රණාල එදිරිව රුමින්දෙයි ස්තම්භය",
+      "title_en": "Lumbinī Toponym Audit — Sri Lankan Estates vs. Rummindei Pillar",
+      "linked_site_id": "lk_bambaragala",
+      "proposal_si": "නූතන ලේඛන කිහිපයක් (2009–2012) තෙල්දෙණිය / බඹරගල කලාපය සිද්ධත්ථ උපන් ස්ථානය ලෙස යෝජනා කරන අතර, මාතර (දෙනියාය) හා කොළඹ (රණාල) ප්‍රදේශවල 'Lumbini' නමැති වතු නාම ද හමුවේ.",
+      "proposal_en": "Modern 2009–2012 proposals identify Teldeniya/Bambaragala as the birthplace, while modern GeoNames and gazettes record 'Lumbini' estate names in Matara (Deniyaya) and Colombo (Ranala).",
+      "epigraphy_si": "නේපාලයේ රුමින්දෙයි අශෝක ස්තම්භ ලිපියේ (ක්‍රි.පූ. 3 වැනි සියවස) 'hida' (මෙහි) සහ 'jāte' (උපන්) යන පද ශාක්‍යමුනි නාමය සමඟ එයි. රණාල Lumbini Estate වාර්තාව 1974 රජයේ ගැසට් පත්‍රයක ඉඩම් නමකි; බඹරගල පූර්ව බ්‍රාහ්මී ලිපි සංඝයාට ලෙන් පූජා කිරීම සඳහන් කරන මුත් උපත සඳහන් නොකරයි.",
+      "epigraphy_en": "The 3rd-c. BCE Rummindei Ashokan pillar directly links 'hida' (here) and 'jāte' (born) to Śākyamuni. Sri Lankan records show a 1974 Gazette estate name in Ranala and Brāhmī cave-donation inscriptions at Bambaragala with no birthplace reference.",
+      "chronicle_si": "චූළවංසය 49.9–11 හි පාලි පෙළ *lumbinījātaṃ* යන්න සිද්ධත්ථ කුමරු සඳහා යොදන නමුත් එය ලංකාවේ කිසිදු භූමියකට පිහිටීමක් නොදෙයි.",
+      "chronicle_en": "Cūḷavaṃsa 49.9–11 uses the epithet 'lumbinījātaṃ' for Prince Siddhattha as a literary simile without assigning Lumbinī to any Sri Lankan plot.",
+      "confirm_criteria_si": "ශ්‍රී ලංකා උපකල්පනයට ශක්තිමත් සාක්ෂියක් වීමට, මෙරට නිශ්චිත භූමියකට සම්බන්ධ, දින නියම කළ හැකි පැරණි ශිලා ලේඛනයක ශාක්‍යමුනි උපත එම ස්ථානයට සම්බන්ධ කර තිබිය යුතුය.",
+      "confirm_criteria_en": "Corroborating a Sri Lankan birthplace requires an independently datable ancient inscription or excavation tying Śākyamuni's birth directly to a fixed Sri Lankan locality.",
+      "citations": [
+        { "work": "Rummindei Pillar Text (Indike)", "locator": "Mauryan Epigraphy", "url": "https://indike.org/pramana/inp.epigraphy.north.maurya.rummindei-pillar-inscription" },
+        { "work": "Ceylon Govt. Gazette (1974-10-18)", "locator": "Ranala Lumbini Estate, Lot 1", "url": "https://diglib.natlib.lk/bitstream/handle/123456789/58756/347_CEYLON%20GOVERNMENT%20GAZETTE_1974-OCTOBER_133-8_I_SEC_I_18-10-1974_EX_E.pdf?isAllowed=y&sequence=3" },
+        { "work": "GeoNames Sri Lanka", "locator": "ID 1237568 (Lumbini EST)", "url": "https://www.geonames.org/1237568/lumbini.html" }
+      ]
+    },
+    {
+      "id": "audit_bodhimanda",
+      "title_si": "බුද්ධත්වය හා බෝධිය — හිරිවඩුන්න එදිරිව උරුවෙල හා මහාමේඝවනය",
+      "title_en": "Awakening Site — Hirivadunna Proposal vs. Mahāvaṃsa I & XIX",
+      "linked_site_id": "lk_sri_maha_bodhi",
+      "proposal_si": "2009–2012 ප්‍රකාශන හබරණ අසල හිරිවඩුන්න බෝධිය හා එහි ජලපාර බුද්ධත්ව භූමිය හා නේරංජනාව ලෙස යෝජනා කරයි.",
+      "proposal_en": "2009–2012 publications propose the Hirivadunna Bodhi tree near Habarana as the original site of Awakening and its adjacent stream as the Nerañjarā.",
+      "epigraphy_si": "හිරිවඩුන්න නාමය අනුරාධපුර හා කෑගල්ල දිස්ත්‍රික්ක දෙකේම ග්‍රාම නාම ලෙස යෙදේ. හබරණ හිරිවඩුන්න ගස බුද්ධත්වයට සම්බන්ධ කරන පැරණි ශිලා ලේඛනයක් මෙතෙක් හමු වී නැත.",
+      "epigraphy_en": "No ancient epigraphic record links Hirivadunna to the Awakening; the village name appears in both Anurādhapura and Kegalle districts.",
+      "chronicle_si": "මහාවංසය I.12 බුද්ධත්වය මගධයේ උරුවෙලට තබයි. XIX පරිච්ඡේදය අනුරාධපුර මහාමේඝවනයට ගෙන එන්නේ බෝධි දක්ෂිණ ශාඛාවක් බව පැහැදිලිව වෙන්කර දක්වයි.",
+      "chronicle_en": "Mahāvaṃsa 1.12 locates Awakening in Uruvelā (Magadha), while Ch. XIX explicitly records bringing a daughter branch to Mahāmeghavana, Anurādhapura.",
+      "confirm_criteria_si": "පැරණි ග්‍රාම සිතියම්වල නාමයේ ආරම්භක දිනය සහ එම ගස බුද්ධත්වයට සම්බන්ධ කරන පැරණිතම ස්වාධීන වාර්තාව වෙනම සත්‍යාපනය කළ යුතුය.",
+      "confirm_criteria_en": "Requires earliest archival map dating of the village name alongside an independent pre-modern textual or epigraphic witness tying the tree to Awakening.",
+      "citations": [
+        { "work": "Mahāvaṃsa", "locator": "Ch. 1.12 & Ch. 19", "url": "https://vipassana.org/resources/mahavamsa/mhv19.html" },
+        { "work": "GRETIL Pāli Mahāvaṃsa", "locator": "Text edition", "url": "https://gretil.sub.uni-goettingen.de/gretil/2_pali/3_chron/mahava_u.htm" }
+      ]
+    },
+    {
+      "id": "audit_isipatana_isinbassagala",
+      "title_si": "පළමු ධර්ම දේශනාව — ඉසින්බැස්සගල එදිරිව බාරාණසී ඉසිපතනය",
+      "title_en": "First Discourse — Isinbassagala vs. Bārāṇasī Isipatana",
+      "linked_site_id": "lk_mihintale",
+      "proposal_si": "මැදවච්චිය අසල ඉසින්බැස්සගල රජමහා විහාරය ඉසිපතනය ලෙස යෝජනා කරන නූතන අදහස් පවතී.",
+      "proposal_en": "Modern proposals suggest Isinbassagala Raja Maha Vihara near Medawachchiya as Isipatana.",
+      "epigraphy_si": "නාමාවලි වාර්තාවක (අනුරාධපුර පේළිය 28) විහාර නාමය හා ලිපිනය තිබීමෙන් දම්සක් පැවතුම් සූත්‍රය එහි දේශනා කළ බව නිගමනය කළ නොහැකිය.",
+      "epigraphy_en": "Presence of a modern temple directory listing confirms the vihāra's address, not an ancient canonical event.",
+      "chronicle_si": "මහාවංසය I.14 දම්සක් පැවැත්වීම බාරාණසියට සම්බන්ධ කරන අතර, XIII–XIV මිහින්තලයේ මිහිඳු හිමියන්ගේ චූළහත්ථිපදෝපම දේශනාව ලංකාවේ ශාසන ආරම්භය ලෙස දක්වයි.",
+      "chronicle_en": "Mahāvaṃsa 1.14 places the Turning of the Wheel in Bārāṇasī, while Ch. XIII–XIV records Mahinda's first Sri Lankan discourse at Mihintale.",
+      "confirm_criteria_si": "ඉසින්බැස්සගල පුරාවිද්‍යා ස්තර සහ පූර්ව බ්‍රාහ්මී ලිපි පාඨ වෙනම පරීක්ෂා කර සත්‍ය කාල නිර්ණය ලබාගත යුතුය.",
+      "confirm_criteria_en": "Requires direct epigraphic publication and archaeological phasing of the Isinbassagala rock complex.",
+      "citations": [
+        { "work": "Mahāvaṃsa", "locator": "Ch. 1.14 & Ch. 13", "url": "https://vipassana.org/resources/mahavamsa/mhv01.html" },
+        { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Public Epigraphy Index", "url": "https://db.inscriptions.lk/search?q=catu-di%C5%9Ba" }
+      ]
+    },
+    {
+      "id": "audit_parinibbana_relics",
+      "title_si": "පරිනිර්වාණ ආදාහනය හා ධාතු නිධානය — රුවන්වැලිසෑය / බුදුගල එදිරිව කුසිනාරාව",
+      "title_en": "Parinibbāna & Relics — Ruwanwelisaya / Budugala vs. Kusinārā",
+      "linked_site_id": "lk_ruwanwelisaya",
+      "proposal_si": "බලංගොඩ බුදුගල කුසිනාරාව ලෙසත්, ඇතැම් සාකච්ඡාවල රුවන්වැලිසෑ භූමිය ආදාහන ස්ථානය ලෙසත් යෝජනා වී ඇත.",
+      "proposal_en": "Some modern claims identify Budugala (Balangoda) as Kusinārā, or suggest the cremation occurred at the Ruwanwelisaya precinct.",
+      "epigraphy_si": "ධාතු කරඬුවක් හෝ ස්තූපයක් හමුවීම ධාතු වන්දනාවට සාක්ෂියක් මිස මුල් ආදාහනය එතැනම සිදුවූ බවට සාක්ෂියක් නොවේ.",
+      "epigraphy_en": "Discovery of a relic casket or stūpa attests relic veneration rather than proving the original cremation site.",
+      "chronicle_si": "මහාපරිනිබ්බාන සූත්‍රය (DN 16) ආදාහනය කුසිනාරාවේ මකුටබන්ධන චේතියට තබයි. මහාවංසය XXXI මහාථූපයට ධාතු ලැබුණේ ආදාහනයෙන් පසු රාමගාම ධාතු කොටස ගෙන ඒමෙන් බව පැහැදිලිව දක්වයි.",
+      "chronicle_en": "The Mahāparinibbāna Sutta (DN 16) places cremation at Makuṭabandhana in Kusinārā; Mahāvaṃsa XXXI explicitly narrates bringing relics from Rāmagāma for the Mahāthūpa.",
+      "confirm_criteria_si": "ලංකාවේ එම ස්ථානයට කුසිනාරා හෝ මකුටබන්ධන නාමය යෙදූ පැරණි, ස්වාධීන ශිලා ලේඛනයක් තිබේදැයි පරීක්ෂා කළ යුතුය.",
+      "confirm_criteria_en": "Would require an ancient independent inscription identifying a Sri Lankan monument as Kusinārā or Makuṭabandhana.",
+      "citations": [
+        { "work": "Mahāparinibbāna Sutta (SuttaCentral)", "locator": "DN 16", "url": "https://suttacentral.net/dn16/en/sujato" },
+        { "work": "Mahāvaṃsa", "locator": "Ch. 31 (Relic Enshrinement)", "url": "https://vipassana.org/resources/mahavamsa/mhv31.html" }
+      ]
+    },
+    {
+      "id": "audit_pre_mahinda_archaeology",
+      "title_si": "මහින්දාගමනයට පෙර අක්ෂර හා ජනාවාස — පුරාවිද්‍යාවෙන් ඔප්පු වන්නේ කුමක්ද?",
+      "title_en": "Pre-Mahinda Literacy & Settlements — What Archaeology Actually Proves",
+      "linked_site_id": "lk_anuradhapura",
+      "proposal_si": "මහින්දාගමනයට පෙර ලංකාවේ බ්‍රාහ්මී අක්ෂර හා ජනාවාස තිබූ බැවින් බුදුදහම මෙරටම බිහි වූවායැයි ඇතැම් තර්ක ගොඩනැගේ.",
+      "proposal_en": "Pre-Mahinda Brāhmī sherds and prehistoric cave settlements are sometimes cited as proof that Buddhism originated inside Sri Lanka.",
+      "epigraphy_si": "කොනිංහැම් ඇතුළු පර්යේෂකයන් (1996) අනුරාධපුර ඇතුළු නුවරින් ක්‍රි.පූ. 4 වැනි සියවසට අයත් බ්‍රාහ්මී වළං කැබලි සොයාගෙන ඇත; දැරණියගල ලෙන් කැණීම් වසර දහස් ගණනක් පැරණි ජනාවාස පෙන්වයි. මෙයින් මුල් ලිවීම හා ජනාවාස සනාථ වන නමුත් බුද්ධ උපතේ භූගෝලය ඉන් නිගමනය නොවේ.",
+      "epigraphy_en": "Coningham et al. (1996) dated Brāhmī potsherds in Anurādhapura Citadel to the early 4th c. BCE, and Deraniyagala documented millennia-old cave habitation. This confirms pre-Mahinda literacy and settlement without establishing the Buddha's birthplace.",
+      "chronicle_si": "මහාවංසය VII හි පවා විජය පැමිණෙන විට දිවයිනේ ජනාවාස තිබූ බව සඳහන්ය; වංසකථාව හා කැණීම් පිළිතුරු දෙන්නේ වෙනස් ප්‍රශ්න දෙකකටය.",
+      "chronicle_en": "Even Mahāvaṃsa Ch. VII depicts pre-existing inhabitants; excavations and chronicles answer distinct evidentiary questions.",
+      "confirm_criteria_si": "කැණීම් ස්තරය තුළ කියවිය හැකි සම්පූර්ණ වචන, ආගමික අනන්‍යතාව සහ කාල නිර්ණය වෙන්ව පරීක්ෂා කළ යුතුය.",
+      "confirm_criteria_en": "Distinguishing literacy from doctrinal origin requires readable dated dedicatory texts from stratified archaeological layers.",
+      "citations": [
+        { "work": "Cambridge Archaeological Journal", "locator": "Coningham et al. (1996), pp. 73–97", "url": "https://doi.org/10.1017/S0959774300001608" },
+        { "work": "S. U. Deraniyagala", "locator": "Prehistory of Sri Lanka", "url": "https://lankalibrary.com/geo/dera2.html" }
+      ]
+    },
+    {
+      "id": "audit_toponym_traps",
+      "title_si": "ත්‍රිපිටක පාලි නාම 1,897 හා ලංකා GeoNames සැසඳීම — නාම සමානකම් උගුල",
+      "title_en": "1,897 Tipiṭaka Proper Names vs. Sri Lanka GeoNames — Toponym Homonymy",
+      "linked_site_id": "lk_dambulla",
+      "proposal_si": "නාලන්දා, ලුම්බිණි, කල්යාණි, ආළවී, ගොවින්ද වැනි පාලි නාම ලංකාවේ නූතන ගම් හා වතු නාමවල හමුවීම පුරාණ අනන්‍යතාවට සාක්ෂි ලෙස දැක්වේ.",
+      "proposal_en": "Modern Sri Lankan place names matching Pāli terms (Nalanda, Lumbini, Kalyani, Alavi, Govinda) are often treated as direct ancient continuities.",
+      "epigraphy_si": "පාලි නාම 1,897ක් ලංකා GeoNames සමඟ සසඳා බැලූ විට පේළි 20ක් අක්ෂර මට්ටමින් ගැළපුණද, බොහෝ ඒවා නූතන වතු ඉඩම් (EST) හෝ පසුකාලීන නාමකරණ වේ (උදා: කැලණිය අසල Kalyani වතු වාර්තාව සහ කැලණි විහාරය වෙන්කර හඳුනාගත යුතුය).",
+      "epigraphy_en": "Cross-checking 1,897 Pāli proper names against Sri Lanka GeoNames yielded 20 string matches, many of which are modern estates (EST) or homonyms—proving string overlap cannot substitute for dated historical continuity.",
+      "chronicle_si": "මහාවංසය XV පරිච්ඡේදය පවා ඕජදීප, වරදීප, මණ්ඩදීප ලෙස එකම දිවයිනට යුග අනුව වෙනස් නම් දක්වයි; නාම සමානකම පමණින් ඓතිහාසික ස්ථානයක් සනාථ නොවේ.",
+      "chronicle_en": "Even classical chronicles apply shifting names across eras (Mahāvaṃsa XV); lexical resemblance alone never certifies a site without archaeological or textual corroboration.",
+      "confirm_criteria_si": "සෑම නාම ගැළපීමක් සඳහාම ඉඩම් නාමයේ පැරණිතම ගැසට්/සෙල්ලිපි දිනය, දිශාව සහ අසල්වැසි භූගෝලීය ලක්ෂණ ගැළපිය යුතුය.",
+      "confirm_criteria_en": "Every proposed toponym link requires earliest datable attestation, directional consistency, and corroborating surrounding geography.",
+      "citations": [
+        { "work": "GeoNames Sri Lanka", "locator": "Nalanda (1233873) & Kalyani (1241925)", "url": "https://www.geonames.org/1233873" },
+        { "work": "Mahāvaṃsa", "locator": "Ch. 15 (Island Names)", "url": "https://vipassana.org/resources/mahavamsa/mhv15.html" }
+      ]
+    }
+  ]
+}

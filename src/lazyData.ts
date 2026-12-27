@@ -1,0 +1,42 @@
+import type {
+  AranyaDirectoryData,
+  DistrictsGeoJSON,
+  EvidenceLabData,
+  RegionalProfilesData,
+} from './types';
+
+let geoCache: Promise<DistrictsGeoJSON> | null = null;
+let aranyaCache: Promise<AranyaDirectoryData> | null = null;
+let profilesCache: Promise<RegionalProfilesData> | null = null;
+let labCache: Promise<EvidenceLabData> | null = null;
+
+function shardUrl(filename: string): string {
+  const base = import.meta.env.BASE_URL || './';
+  return `${base.replace(/\/$/, '')}/data/${filename}`;
+}
+
+async function fetchJson<T>(filename: string): Promise<T> {
+  const res = await fetch(shardUrl(filename));
+  if (!res.ok) throw new Error(`Failed to load ${filename}: HTTP ${res.status}`);
+  return (await res.json()) as T;
+}
+
+export function loadDistrictsGeoJSON(): Promise<DistrictsGeoJSON> {
+  if (!geoCache) geoCache = fetchJson<DistrictsGeoJSON>('sri-lanka-districts.geo.json');
+  return geoCache;
+}
+
+export function loadAranyaDirectory(): Promise<AranyaDirectoryData> {
+  if (!aranyaCache) aranyaCache = fetchJson<AranyaDirectoryData>('aranya-directory.json');
+  return aranyaCache;
+}
+
+export function loadRegionalProfiles(): Promise<RegionalProfilesData> {
+  if (!profilesCache) profilesCache = fetchJson<RegionalProfilesData>('regional-profiles.json');
+  return profilesCache;
+}
+
+export function loadEvidenceLab(): Promise<EvidenceLabData> {
+  if (!labCache) labCache = fetchJson<EvidenceLabData>('evidence-lab.json');
+  return labCache;
+}

@@ -3,7 +3,7 @@ import type { EvidenceLabData, Lang } from './types';
 import { UI_STRINGS, pickText } from './strings';
 
 interface EvidenceLabDrawerProps {
-  lab: EvidenceLabData;
+  lab: EvidenceLabData | null;
   lang: Lang;
   onLocateSite: (siteId: string) => void;
   onClose: () => void;
@@ -16,6 +16,22 @@ export function EvidenceLabDrawer({
   onClose,
 }: EvidenceLabDrawerProps) {
   const t = UI_STRINGS[lang];
+
+  if (!lab) {
+    return (
+      <aside className="monograph-sheet is-wide" aria-label={t.labTitle}>
+        <div className="monograph-scroll">
+          <div className="monograph-top-row">
+            <span className="monograph-kicker">{t.labBtn}</span>
+            <button type="button" className="monograph-close" onClick={onClose} aria-label={t.closePanel}>
+              <X size={17} />
+            </button>
+          </div>
+          <p className="monograph-lead">{t.loadingData}</p>
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside className="monograph-sheet is-wide" aria-label={t.labTitle}>

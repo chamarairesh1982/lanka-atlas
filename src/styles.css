@@ -140,6 +140,10 @@ a {
   right: 442px !important;
 }
 
+.atlas-viewport.has-wide-sheet .maplibregl-ctrl-bottom-right {
+  right: 492px !important;
+}
+
 .maplibregl-ctrl-group {
   background: var(--paper) !important;
   border: 1px solid var(--rule) !important;
@@ -487,6 +491,45 @@ a {
 .atlas-viewport.has-sheet .floating-bottom-dock {
   left: calc((100vw - 426px) / 2);
   max-width: calc(100vw - 470px);
+}
+
+.atlas-viewport.has-wide-sheet .floating-bottom-dock {
+  left: calc((100vw - 476px) / 2);
+  max-width: calc(100vw - 520px);
+}
+
+.explorer-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.explorer-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.explorer-pill:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.explorer-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .era-dock {
@@ -1094,7 +1137,7 @@ a {
 .map-reset-btn {
   position: absolute;
   left: 16px;
-  top: 132px;
+  top: 174px;
   z-index: 15;
   display: inline-flex;
   align-items: center;
@@ -1219,9 +1262,9 @@ a {
 
 .district-drawer {
   position: absolute;
-  top: 132px;
+  top: 174px;
   left: 16px;
-  bottom: 76px;
+  bottom: 74px;
   width: min(370px, calc(100vw - 32px));
   background: var(--paper);
   border: 1px solid var(--rule);
@@ -1690,6 +1733,120 @@ a {
   margin-top: 3px;
 }
 
+.monograph-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.monograph-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contribute-link-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.contribute-link-row:hover {
+  color: var(--accent);
+}
+
+/* Prehistory & Hydraulic cartographic markers */
+.atlas-pin.cat-hydraulic .atlas-pin-core {
+  background: #2f7a8c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(47, 122, 140, 0.3), 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.atlas-pin.cat-prehistory .atlas-pin-core {
+  border-radius: 3px;
+  background: #7b5d3b;
+}
+
+/* Living Directory Tabs & Geocoded Jump */
+.drawer-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.drawer-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.drawer-tab.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+.aranya-entry-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.geo-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-tint);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.geo-jump-btn:hover {
+  border-color: var(--accent);
+}
+
+.full-select {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 0.76rem;
+  font-family: var(--font-sans);
+}
+
+.profile-link-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.profile-link-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    Responsive Mobile
    ========================================================================== */
@@ -1713,13 +1870,31 @@ a {
   }
 
   .floating-utilities {
-    top: 118px;
+    top: auto;
+    left: 10px;
     right: 10px;
-    bottom: auto;
+    bottom: 62px;
+    justify-content: space-between;
+  }
+
+  .util-btn span {
+    display: none;
+  }
+
+  .maplibregl-ctrl-bottom-left,
+  .maplibregl-ctrl-bottom-right {
+    bottom: 108px !important;
+  }
+
+  .district-drawer {
+    top: 166px;
+    left: 10px;
+    bottom: 108px;
+    width: calc(100vw - 20px);
   }
 
   .svg-stage {
-    padding: 160px 12px 76px;
+    padding: 168px 12px 108px;
   }
 
   .floating-bottom-dock {
