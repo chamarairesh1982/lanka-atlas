@@ -1,4 +1,4 @@
-import { ShieldCheck, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { AtlasManifest, Lang } from './types';
 import { TIER_META, UI_STRINGS, pickText } from './strings';
 
@@ -13,11 +13,19 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
   const c = manifest.counts;
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={t.aboutTitle}>
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.aboutTitle}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="modal-card">
         <div className="modal-head">
           <h2>{t.aboutTitle}</h2>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t.closePanel}>
+          <button type="button" className="monograph-close" onClick={onClose} aria-label={t.closePanel}>
             <X size={18} />
           </button>
         </div>
@@ -30,7 +38,7 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
           )}
         </p>
 
-        <div className="audit-grid">
+        <div className="audit-strip">
           <div className="audit-cell">
             <strong>{c.sites}</strong>
             <span>{pickText(lang, 'සත්‍යාපිත ස්ථාන', 'Verified Sites')}</span>
@@ -57,13 +65,16 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
           </div>
         </div>
 
-        <h3>{t.tiersTitle}</h3>
-        <div className="tier-legend-list">
+        <h3 className="ledger-heading">{t.tiersTitle}</h3>
+        <div>
           {(Object.keys(TIER_META) as Array<keyof typeof TIER_META>).map((tier) => {
             const meta = TIER_META[tier];
             return (
-              <div key={tier} className="tier-legend-item">
-                <span className="tier-dot" style={{ background: meta.color }} />
+              <div key={tier} className="tier-legend-row">
+                <span
+                  className={`tier-glyph${tier === 'epigraphy' ? ' is-diamond' : ''}`}
+                  style={{ background: meta.color, marginTop: 6 }}
+                />
                 <div>
                   <strong>
                     {pickText(lang, meta.si, meta.en)} ({c.claims_by_tier[tier]})
@@ -76,13 +87,11 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
         </div>
 
         <div className="sha-box">
-          <div className="sha-title">
-            <ShieldCheck size={15} /> {t.verifiedBadge}
-          </div>
+          <h3 className="ledger-heading">{t.verifiedBadge}</h3>
           {Object.entries(manifest.files).map(([file, hash]) => (
             <div key={file} className="sha-row">
-              <code>{file}</code>
-              <code>{hash.slice(0, 16)}…</code>
+              <span>{file}</span>
+              <span>{hash.slice(0, 16)}…</span>
             </div>
           ))}
         </div>

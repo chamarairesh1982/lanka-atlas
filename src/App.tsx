@@ -8,6 +8,7 @@ import {
   Moon,
   Route as RouteIcon,
   Search,
+  SlidersHorizontal,
   Sun,
 } from 'lucide-react';
 import {
@@ -54,7 +55,7 @@ function getInitialLang(): Lang {
 
 export function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
   const [viewMode, setViewMode] = useState<ViewMode>('map');
   const [query, setQuery] = useState('');
   const [era, setEra] = useState<EraId>('all');
@@ -62,25 +63,25 @@ export function App() {
   const [districtId, setDistrictId] = useState<string | 'all'>('all');
   const [onlySolosmasthana, setOnlySolosmasthana] = useState(false);
 
-  const [selectedSite, setSelectedSite] = useState<AtlasSite | null>(
-    () => SITE_BY_ID.get('lk_mihintale') ?? ATLAS_SITES[0] ?? null,
-  );
+  const [selectedSite, setSelectedSite] = useState<AtlasSite | null>(null);
   const [activeRoute, setActiveRoute] = useState<SacredRoute | null>(null);
   const [routeStopIdx, setRouteStopIdx] = useState(0);
   const [isRoutePlaying, setIsRoutePlaying] = useState(false);
+
+  const [showFilters, setShowFilters] = useState(false);
+  const [showJourneys, setShowJourneys] = useState(false);
   const [showDistricts, setShowDistricts] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const t = UI_STRINGS[lang];
 
-  // Sync theme & lang attributes on <html>
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
   }, [theme, lang]);
 
-  // Keyboard shortcut `/` or Ctrl/Cmd+K to focus search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -91,15 +92,22 @@ export function App() {
       if ((e.key === '/' && !isInput) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault();
         searchInputRef.current?.focus();
-      } else if (e.key === 'Escape' && showAbout) {
-        setShowAbout(false);
+      } else if (e.key === 'Escape') {
+        if (showAbout) setShowAbout(false);
+        else if (showFilters) setShowFilters(false);
+        else if (showJourneys) setShowJourneys(false);
+        else if (searchFocused) {
+          setSearchFocused(false);
+          searchInputRef.current?.blur();
+        } else if (selectedSite) {
+          setSelectedSite(null);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showAbout]);
+  }, [showAbout, showFilters, showJourneys, searchFocused, selectedSite]);
 
-  // Route playback timer (respects reduced motion)
   useEffect(() => {
     if (!isRoutePlaying || !activeRoute) return;
     const timer = window.setInterval(() => {
@@ -114,7 +122,6 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [isRoutePlaying, activeRoute]);
 
-  // Sync selected site whenever route stop advances
   useEffect(() => {
     if (!activeRoute) return;
     const stop = activeRoute.stops[routeStopIdx];
@@ -135,12 +142,16 @@ export function App() {
     [query, era, tier, districtId, onlySolosmasthana],
   );
 
+  const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all';
+
   const handleLaunchRoute = useCallback((route: SacredRoute) => {
     setEra('all');
     setTier('all');
     setDistrictId('all');
     setOnlySolosmasthana(false);
     setQuery('');
+    setShowJourneys(false);
+    setShowDistricts(false);
     setActiveRoute(route);
     setRouteStopIdx(0);
     setIsRoutePlaying(false);
@@ -162,202 +173,165 @@ export function App() {
     setOnlySolosmasthana(false);
   }, []);
 
+  const handleSelectSite = useCallback((site: AtlasSite) => {
+    setSelectedSite(site);
+    setSearchFocused(false);
+    setShowFilters(false);
+  }, []);
+
   const handleFallbackToSvg = useCallback(() => {
     setViewMode('svg');
   }, []);
 
+  const showSearchResults = searchFocused && query.trim().length > 0;
+
   return (
-    <div className="atlas-shell">
-      <header className="masthead">
-        <div className="masthead-left">
-          <div className="brand-seal" aria-hidden="true">
-            <Compass size={19} />
-          </div>
-          <div className="brand-copy">
-            <h1>{t.brandTitle}</h1>
-            <p>{t.brandSub}</p>
-          </div>
-        </div>
-
-        <div className="masthead-search">
-          <Search size={15} className="search-icon" aria-hidden="true" />
-          <input
-            ref={searchInputRef}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.searchPlaceholder}
-            aria-label={t.searchPlaceholder}
+    <div className={`atlas-viewport${selectedSite ? ' has-sheet' : ''}`}>
+      {/* Full-Bleed Primary Atlas Surface */}
+      <main id="atlas-main" className="canvas-layer">
+        {viewMode === 'map' && (
+          <MapView
+            sites={filteredSites}
+            districts={ATLAS_DISTRICTS}
+            selectedSite={selectedSite}
+            activeRoute={activeRoute}
+            activeStopIndex={routeStopIdx}
+            showDistricts={showDistricts}
+            lang={lang}
+            theme={theme}
+            onSelectSite={handleSelectSite}
+            onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
+            onFallbackToSvg={handleFallbackToSvg}
           />
-          <span className="count-pill">{t.sitesShown(filteredSites.length, ATLAS_SITES.length)}</span>
-        </div>
+        )}
 
-        <div className="masthead-actions">
-          <div className="segmented" role="group" aria-label="View mode">
-            <button
-              type="button"
-              className={viewMode === 'map' ? 'is-active' : ''}
-              onClick={() => setViewMode('map')}
-            >
-              <MapIcon size={14} /> <span>{t.viewMap}</span>
-            </button>
-            <button
-              type="button"
-              className={viewMode === 'svg' ? 'is-active' : ''}
-              onClick={() => setViewMode('svg')}
-            >
-              <Compass size={14} /> <span>{t.viewSvg}</span>
-            </button>
-            <button
-              type="button"
-              className={viewMode === 'list' ? 'is-active' : ''}
-              onClick={() => setViewMode('list')}
-            >
-              <List size={14} /> <span>{t.viewList}</span>
-            </button>
-          </div>
+        {viewMode === 'svg' && (
+          <SvgAtlasView
+            sites={filteredSites}
+            districts={ATLAS_DISTRICTS}
+            selectedSite={selectedSite}
+            activeRoute={activeRoute}
+            activeStopIndex={routeStopIdx}
+            showDistricts={showDistricts}
+            lang={lang}
+            onSelectSite={handleSelectSite}
+            onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
+          />
+        )}
 
-          <button
-            type="button"
-            className={`action-btn${showDistricts ? ' is-active' : ''}`}
-            onClick={() => setShowDistricts((v) => !v)}
-          >
-            <Layers size={14} /> <span>{t.districtsToggle}</span>
-          </button>
-
-          <button
-            type="button"
-            className="action-btn"
-            onClick={() => setLang((l) => (l === 'si' ? 'en' : 'si'))}
-          >
-            {lang === 'si' ? 'EN' : 'සිංහල'}
-          </button>
-
-          <button
-            type="button"
-            className="action-btn"
-            onClick={() => setTheme((th) => (th === 'dark' ? 'light' : 'dark'))}
-            aria-label={theme === 'dark' ? t.themeLight : t.themeDark}
-            title={theme === 'dark' ? t.themeLight : t.themeDark}
-          >
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
-
-          <button type="button" className="action-btn" onClick={() => setShowAbout(true)}>
-            <Info size={14} /> <span>{t.aboutBtn}</span>
-          </button>
-        </div>
-      </header>
-
-      <div className="filter-ribbon">
-        <div className="filter-group">
-          <span className="filter-label">{t.erasTitle}:</span>
-          <div className="chip-row">
-            {ERA_ORDER.map((eraId) => (
-              <button
-                key={eraId}
-                type="button"
-                className={`filter-chip${era === eraId ? ' is-active' : ''}`}
-                onClick={() => setEra(eraId)}
-              >
-                {pickText(lang, ERA_LABELS[eraId].si, ERA_LABELS[eraId].en)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="filter-group">
-          <span className="filter-label">{t.tiersTitle}:</span>
-          <div className="chip-row">
-            {TIER_ORDER.map((tierId) => {
-              const isAll = tierId === 'all';
-              const meta = isAll ? null : TIER_META[tierId];
-              return (
-                <button
-                  key={tierId}
-                  type="button"
-                  className={`filter-chip${tier === tierId ? ' is-active' : ''}`}
-                  onClick={() => setTier(tierId)}
-                >
-                  {meta && <span className="tier-dot" style={{ background: meta.color }} />}
-                  {isAll ? t.allTiers : pickText(lang, meta!.si, meta!.en)}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              className={`filter-chip${onlySolosmasthana ? ' is-active' : ''}`}
-              onClick={() => setOnlySolosmasthana((v) => !v)}
-            >
-              ✦ {t.solosmasthanaBadge}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <main id="atlas-main" className="atlas-workspace">
-        <aside className="left-rail" aria-label={t.routesTitle}>
-          <div className="rail-section">
-            <h2 className="rail-heading">
-              <RouteIcon size={14} /> {t.routesTitle}
-            </h2>
-            <div className="route-cards">
-              {ATLAS_ROUTES.map((r) => {
-                const isActive = activeRoute?.id === r.id;
+        {viewMode === 'list' && (
+          <div className="index-stage">
+            <div className="index-sheet">
+              {filteredSites.map((site) => {
+                const dist = DISTRICT_BY_ID.get(site.district_id);
+                const isSel = selectedSite?.id === site.id;
+                const meta = TIER_META[site.primary_tier];
                 return (
                   <button
-                    key={r.id}
+                    key={site.id}
                     type="button"
-                    className={`route-card${isActive ? ' is-active' : ''}`}
-                    onClick={() => (isActive ? handleClearRoute() : handleLaunchRoute(r))}
+                    className={`index-row${isSel ? ' is-selected' : ''}`}
+                    onClick={() => handleSelectSite(site)}
                   >
-                    <div className="route-card-top">
-                      <span className="route-swatch" style={{ background: r.color }} />
-                      <strong>{pickText(lang, r.name_si, r.name_en)}</strong>
+                    <div className="index-row-title">
+                      <strong>{pickText(lang, site.name_si, site.name_en)}</strong>
+                      <small>
+                        {dist ? pickText(lang, dist.name_si, dist.name_en) : site.district_id}
+                      </small>
                     </div>
-                    <p>{pickText(lang, r.summary_si, r.summary_en)}</p>
-                    <span className="route-stops-meta">
-                      {r.stops.length} {pickText(lang, 'ස්ථාන', 'stops')}
+                    <p className="index-row-summary">
+                      {pickText(lang, site.summary_si, site.summary_en)}
+                    </p>
+                    <span className="index-row-tier" style={{ color: meta.color }}>
+                      <span
+                        className={`tier-glyph${site.category === 'inscription' ? ' is-diamond' : ''}`}
+                        style={{ background: meta.color }}
+                      />
+                      {pickText(lang, meta.si, meta.en)}
                     </span>
                   </button>
                 );
               })}
             </div>
           </div>
+        )}
+      </main>
 
-          <div className="rail-section rail-sites">
-            <h2 className="rail-heading">
-              {t.sitesShown(filteredSites.length, ATLAS_SITES.length)}
-            </h2>
+      {/* Floating Top-Left: Editorial Title Plate + Quiet Search & Filter Popover */}
+      <header className="floating-brand-bar">
+        <div className="brand-plate">
+          <div className="brand-titles">
+            <h1>{t.brandTitle}</h1>
+            <p>{t.brandSub}</p>
+          </div>
+          <span className="plate-count">
+            {filteredSites.length}/{ATLAS_SITES.length}
+          </span>
+        </div>
+
+        <div className="search-plate">
+          <Search size={14} className="search-icon" aria-hidden="true" />
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={query}
+            onFocus={() => setSearchFocused(true)}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
+          />
+          <button
+            type="button"
+            className={`plate-icon-btn${showFilters || hasActiveFacet ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowFilters((v) => !v);
+              setSearchFocused(false);
+            }}
+            aria-expanded={showFilters}
+          >
+            <SlidersHorizontal size={13} />
+            <span>{t.filtersBtn}</span>
+            {hasActiveFacet && <span className="filter-badge-dot" />}
+          </button>
+        </div>
+
+        {showSearchResults && (
+          <div className="floating-popover">
             {filteredSites.length === 0 ? (
-              <div className="empty-list">
-                <p>{t.noMatches}</p>
-                <button type="button" className="reset-dist-btn" onClick={handleResetFilters}>
+              <div className="popover-section">
+                <p style={{ margin: '0 0 8px', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                  {t.noMatches}
+                </p>
+                <button type="button" className="text-link-btn" onClick={handleResetFilters}>
                   {t.resetFilters}
                 </button>
               </div>
             ) : (
-              <ul className="site-index-list">
-                {filteredSites.map((site) => {
+              <ul className="search-results-list">
+                {filteredSites.slice(0, 8).map((site) => {
                   const dist = DISTRICT_BY_ID.get(site.district_id);
-                  const isSel = selectedSite?.id === site.id;
+                  const meta = TIER_META[site.primary_tier];
                   return (
                     <li key={site.id}>
                       <button
                         type="button"
-                        className={`site-index-btn${isSel ? ' is-selected' : ''}`}
-                        onClick={() => setSelectedSite(site)}
+                        className="search-result-item"
+                        onClick={() => handleSelectSite(site)}
                       >
-                        <span
-                          className="tier-dot"
-                          style={{ background: TIER_META[site.primary_tier].color }}
-                        />
-                        <span className="site-index-text">
-                          <strong>{pickText(lang, site.name_si, site.name_en)}</strong>
-                          <small>
-                            {dist ? pickText(lang, dist.name_si, dist.name_en) : site.district_id}
-                          </small>
-                        </span>
+                        <div className="search-result-main">
+                          <span
+                            className={`tier-glyph${site.category === 'inscription' ? ' is-diamond' : ''}`}
+                            style={{ background: meta.color }}
+                          />
+                          <div>
+                            <strong>{pickText(lang, site.name_si, site.name_en)}</strong>
+                            <small>
+                              {dist
+                                ? pickText(lang, dist.name_si, dist.name_en)
+                                : site.district_id}
+                            </small>
+                          </div>
+                        </div>
                       </button>
                     </li>
                   );
@@ -365,110 +339,203 @@ export function App() {
               </ul>
             )}
           </div>
-        </aside>
+        )}
 
-        <section className="center-stage">
-          {viewMode === 'map' && (
-            <MapView
-              sites={filteredSites}
-              districts={ATLAS_DISTRICTS}
-              selectedSite={selectedSite}
-              activeRoute={activeRoute}
-              activeStopIndex={routeStopIdx}
-              showDistricts={showDistricts}
-              lang={lang}
-              theme={theme}
-              onSelectSite={setSelectedSite}
-              onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
-              onFallbackToSvg={handleFallbackToSvg}
-            />
-          )}
-
-          {viewMode === 'svg' && (
-            <SvgAtlasView
-              sites={filteredSites}
-              districts={ATLAS_DISTRICTS}
-              selectedSite={selectedSite}
-              activeRoute={activeRoute}
-              activeStopIndex={routeStopIdx}
-              showDistricts={showDistricts}
-              lang={lang}
-              onSelectSite={setSelectedSite}
-              onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
-            />
-          )}
-
-          {viewMode === 'list' && (
-            <div className="list-stage">
-              <div className="list-grid">
-                {filteredSites.map((site) => {
-                  const dist = DISTRICT_BY_ID.get(site.district_id);
-                  const isSel = selectedSite?.id === site.id;
-                  const meta = TIER_META[site.primary_tier];
+        {showFilters && !showSearchResults && (
+          <div className="floating-popover">
+            <div className="popover-section">
+              <div className="popover-kicker">
+                <span>{t.tiersTitle}</span>
+                {hasActiveFacet && (
+                  <button type="button" className="text-link-btn" onClick={handleResetFilters}>
+                    {t.resetFilters}
+                  </button>
+                )}
+              </div>
+              <div className="tier-filter-grid">
+                {TIER_ORDER.map((tierId) => {
+                  const isAll = tierId === 'all';
+                  const meta = isAll ? null : TIER_META[tierId];
                   return (
                     <button
-                      key={site.id}
+                      key={tierId}
                       type="button"
-                      className={`list-card${isSel ? ' is-selected' : ''}`}
-                      onClick={() => setSelectedSite(site)}
+                      className={`filter-opt${tier === tierId ? ' is-active' : ''}`}
+                      onClick={() => setTier(tierId)}
                     >
-                      <div className="list-card-head">
-                        <span className="tier-dot" style={{ background: meta.color }} />
-                        <span style={{ color: meta.color }}>
-                          {pickText(lang, meta.si, meta.en)}
-                        </span>
-                        {dist && (
-                          <span className="list-dist">
-                            · {pickText(lang, dist.name_si, dist.name_en)}
-                          </span>
-                        )}
-                      </div>
-                      <h3>{pickText(lang, site.name_si, site.name_en)}</h3>
-                      <p>{pickText(lang, site.summary_si, site.summary_en)}</p>
+                      {meta && (
+                        <span
+                          className={`tier-glyph${tierId === 'epigraphy' ? ' is-diamond' : ''}`}
+                          style={{ background: meta.color }}
+                        />
+                      )}
+                      <span>{isAll ? t.allTiers : pickText(lang, meta!.si, meta!.en)}</span>
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  className={`filter-opt${onlySolosmasthana ? ' is-active' : ''}`}
+                  onClick={() => setOnlySolosmasthana((v) => !v)}
+                >
+                  <span>✦ {t.solosmasthanaBadge}</span>
+                </button>
               </div>
             </div>
-          )}
+          </div>
+        )}
+      </header>
 
-          {showDistricts && (
-            <DistrictPanel
-              districts={ATLAS_DISTRICTS}
-              reconciliation={DISTRICT_RECONCILIATION}
-              selectedDistrictId={districtId}
-              lang={lang}
-              onSelectDistrict={setDistrictId}
-              onClose={() => setShowDistricts(false)}
-            />
-          )}
+      {/* Floating Top-Right: Minimal Utility Cluster */}
+      <div className="floating-utilities">
+        <div className="util-group" role="group" aria-label="View mode">
+          <button
+            type="button"
+            className={`util-btn${viewMode === 'map' ? ' is-active' : ''}`}
+            onClick={() => setViewMode('map')}
+          >
+            <MapIcon size={13} /> <span>{t.viewMap}</span>
+          </button>
+          <button
+            type="button"
+            className={`util-btn${viewMode === 'svg' ? ' is-active' : ''}`}
+            onClick={() => setViewMode('svg')}
+          >
+            <Compass size={13} /> <span>{t.viewSvg}</span>
+          </button>
+          <button
+            type="button"
+            className={`util-btn${viewMode === 'list' ? ' is-active' : ''}`}
+            onClick={() => setViewMode('list')}
+          >
+            <List size={13} /> <span>{t.viewList}</span>
+          </button>
+        </div>
 
-          {activeRoute && (
-            <RouteBar
-              route={activeRoute}
-              stopIndex={routeStopIdx}
-              isPlaying={isRoutePlaying}
-              lang={lang}
-              onPrev={() => {
-                setIsRoutePlaying(false);
-                setRouteStopIdx((i) => Math.max(0, i - 1));
-              }}
-              onNext={() => {
-                setIsRoutePlaying(false);
-                setRouteStopIdx((i) => Math.min(activeRoute.stops.length - 1, i + 1));
-              }}
-              onTogglePlay={() => setIsRoutePlaying((p) => !p)}
-              onClose={handleClearRoute}
-            />
-          )}
-        </section>
+        <div className="util-group">
+          <button
+            type="button"
+            className="util-btn"
+            onClick={() => setLang((l) => (l === 'si' ? 'en' : 'si'))}
+          >
+            {lang === 'si' ? 'EN' : 'සිං'}
+          </button>
+          <button
+            type="button"
+            className="util-btn"
+            onClick={() => setTheme((th) => (th === 'light' ? 'dark' : 'light'))}
+            aria-label={theme === 'dark' ? t.themeLight : t.themeDark}
+            title={theme === 'dark' ? t.themeLight : t.themeDark}
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+          <button
+            type="button"
+            className="util-btn"
+            onClick={() => setShowAbout(true)}
+            aria-label={t.aboutBtn}
+            title={t.aboutBtn}
+          >
+            <Info size={14} />
+          </button>
+        </div>
+      </div>
 
-        <SiteInspector
-          site={selectedSite}
+      {/* Left District Drawer (only when toggled) */}
+      {showDistricts && (
+        <DistrictPanel
+          districts={ATLAS_DISTRICTS}
+          reconciliation={DISTRICT_RECONCILIATION}
+          selectedDistrictId={districtId}
           lang={lang}
-          onClose={() => setSelectedSite(null)}
+          onSelectDistrict={setDistrictId}
+          onClose={() => setShowDistricts(false)}
         />
-      </main>
+      )}
+
+      {/* Right Archival Monograph Sheet (only when a site is selected) */}
+      <SiteInspector site={selectedSite} lang={lang} onClose={() => setSelectedSite(null)} />
+
+      {/* Bottom Floating Dock — Era Scrubber OR Active Journey Stepper */}
+      <div className="floating-bottom-dock">
+        {showJourneys && !activeRoute && (
+          <div className="journey-picker" role="menu" aria-label={t.routesTitle}>
+            {ATLAS_ROUTES.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                className="journey-option"
+                onClick={() => handleLaunchRoute(r)}
+              >
+                <div className="journey-opt-head">
+                  <span className="route-swatch" style={{ background: r.color }} />
+                  <span>{pickText(lang, r.name_si, r.name_en)}</span>
+                </div>
+                <p>{pickText(lang, r.summary_si, r.summary_en)}</p>
+                <span className="journey-opt-meta">
+                  {r.stops.length} {pickText(lang, 'ස්ථාන', 'stops')}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {activeRoute ? (
+          <RouteBar
+            route={activeRoute}
+            stopIndex={routeStopIdx}
+            isPlaying={isRoutePlaying}
+            lang={lang}
+            onPrev={() => {
+              setIsRoutePlaying(false);
+              setRouteStopIdx((i) => Math.max(0, i - 1));
+            }}
+            onNext={() => {
+              setIsRoutePlaying(false);
+              setRouteStopIdx((i) => Math.min(activeRoute.stops.length - 1, i + 1));
+            }}
+            onJump={(idx) => {
+              setIsRoutePlaying(false);
+              setRouteStopIdx(idx);
+            }}
+            onTogglePlay={() => setIsRoutePlaying((p) => !p)}
+            onClose={handleClearRoute}
+          />
+        ) : (
+          <nav className="era-dock" aria-label={t.erasTitle}>
+            {ERA_ORDER.map((eraId) => (
+              <button
+                key={eraId}
+                type="button"
+                className={`era-tab${era === eraId ? ' is-active' : ''}`}
+                onClick={() => setEra(eraId)}
+              >
+                {pickText(lang, ERA_LABELS[eraId].si, ERA_LABELS[eraId].en)}
+              </button>
+            ))}
+            <span className="dock-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className={`dock-action${showJourneys ? ' is-active' : ''}`}
+              onClick={() => setShowJourneys((v) => !v)}
+            >
+              <RouteIcon size={13} />
+              <span>{t.journeysBtn}</span>
+            </button>
+            <button
+              type="button"
+              className={`dock-action${showDistricts ? ' is-active' : ''}`}
+              onClick={() => {
+                setShowDistricts((v) => !v);
+                setShowFilters(false);
+              }}
+            >
+              <Layers size={13} />
+              <span>{t.districtsToggle}</span>
+            </button>
+          </nav>
+        )}
+      </div>
 
       {showAbout && (
         <AboutModal manifest={ATLAS_MANIFEST} lang={lang} onClose={() => setShowAbout(false)} />

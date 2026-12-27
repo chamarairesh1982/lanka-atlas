@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { Maximize2 } from 'lucide-react';
 import type { AtlasSite, DistrictSummary, Lang, SacredRoute, Theme } from './types';
 import { getRouteCoordinates } from './data';
-import { TIER_META, pickText } from './strings';
+import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
 
 interface MapViewProps {
   sites: AtlasSite[];
@@ -19,6 +20,22 @@ interface MapViewProps {
   onFallbackToSvg: () => void;
 }
 
+const DEFAULT_CENTER: [number, number] = [80.72, 7.88];
+const DEFAULT_ZOOM = 6.95;
+
+// Spatially spaced anchor landmarks whose concise cartographic labels stay visible at island zoom
+const ANCHOR_LANDMARKS = new Set([
+  'lk_nagadipa',
+  'lk_anuradhapura',
+  'lk_seruwila',
+  'lk_sigiriya',
+  'lk_dalada_maligawa',
+  'lk_kelaniya',
+  'lk_dighavapi',
+  'lk_sri_pada',
+  'lk_kataragama',
+]);
+
 function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
   if (theme === 'dark') {
     return {
@@ -30,7 +47,7 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
             'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
           ],
           tileSize: 256,
-          attribution: 'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',
+          attribution: '© Esri, HERE, Garmin, OpenStreetMap contributors',
         },
         esriDarkRef: {
           type: 'raster',
@@ -44,7 +61,7 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
         {
           id: 'background',
           type: 'background',
-          paint: { 'background-color': '#0a0f1e' },
+          paint: { 'background-color': '#11100e' },
         },
         {
           id: 'esri-dark-base',
@@ -52,7 +69,7 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
           source: 'esriDarkBase',
           minzoom: 0,
           maxzoom: 16,
-          paint: { 'raster-opacity': 0.94, 'raster-brightness-max': 0.95 },
+          paint: { 'raster-opacity': 0.92, 'raster-brightness-max': 0.92 },
         },
         {
           id: 'esri-dark-ref',
@@ -60,7 +77,7 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
           source: 'esriDarkRef',
           minzoom: 0,
           maxzoom: 16,
-          paint: { 'raster-opacity': 0.85 },
+          paint: { 'raster-opacity': 0.72 },
         },
       ],
     };
@@ -75,14 +92,14 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
           'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
         ],
         tileSize: 256,
-        attribution: 'Tiles © Esri — Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
+        attribution: '© Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
       },
     },
     layers: [
       {
         id: 'background',
         type: 'background',
-        paint: { 'background-color': '#f4ead6' },
+        paint: { 'background-color': '#ebe4d4' },
       },
       {
         id: 'esri-topo',
@@ -90,7 +107,11 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
         source: 'esriTopo',
         minzoom: 0,
         maxzoom: 16,
-        paint: { 'raster-opacity': 0.92, 'raster-saturation': -0.15 },
+        paint: {
+          'raster-opacity': 0.88,
+          'raster-saturation': -0.32,
+          'raster-contrast': -0.05,
+        },
       },
     ],
   };
@@ -113,8 +134,9 @@ export function MapView({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const districtMarkersRef = useRef<maplibregl.Marker[]>([]);
-  const hasInteractedRef = useRef(false);
   const [mapReady, setMapReady] = useState(false);
+  const [isZoomedIn, setIsZoomedIn] = useState(false);
+  const t = UI_STRINGS[lang];
 
   // Initialize MapLibre once
   useEffect(() => {
@@ -124,19 +146,21 @@ export function MapView({
       map = new maplibregl.Map({
         container: containerRef.current,
         style: createBasemapStyle(theme),
-        center: [80.72, 7.87],
-        zoom: 7.1,
-        minZoom: 6.2,
+        center: DEFAULT_CENTER,
+        zoom: DEFAULT_ZOOM,
+        minZoom: 6.0,
         maxZoom: 15,
+        attributionControl: false,
         maxBounds: [
-          [78.5, 5.2],
-          [82.8, 10.6],
+          [77.5, 4.8],
+          [83.8, 11.0],
         ],
       });
-      map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right');
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
       map.on('load', () => setMapReady(true));
-      map.on('error', () => {
-        // Keep running if individual tile fails; only fallback if WebGL context dies
+      map.on('zoomend', () => {
+        setIsZoomedIn(map.getZoom() > DEFAULT_ZOOM + 0.6);
       });
       mapRef.current = map;
     } catch {
@@ -203,8 +227,8 @@ export function MapView({
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': activeRoute.color,
-        'line-width': 8,
-        'line-opacity': 0.25,
+        'line-width': 7,
+        'line-opacity': 0.22,
       },
     });
 
@@ -215,14 +239,14 @@ export function MapView({
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': activeRoute.color,
-        'line-width': 3,
-        'line-dasharray': [2, 1.5],
+        'line-width': 2.5,
+        'line-dasharray': [2.5, 2],
         'line-opacity': 0.95,
       },
     });
   }, [activeRoute, mapReady]);
 
-  // Render site markers
+  // Render cartographic site markers
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -240,27 +264,41 @@ export function MapView({
       const stopNum = routeStopMap.get(site.id);
       const isActiveStop =
         activeRoute && activeRoute.stops[activeStopIndex]?.site_id === site.id;
+      const isLandmark = ANCHOR_LANDMARKS.has(site.id) && !showDistricts;
       const tierColor = TIER_META[site.primary_tier].color;
 
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = `atlas-marker${isSelected ? ' is-selected' : ''}${
-        site.coord_precision === 'approximate_zone' ? ' is-approx' : ''
-      }${isActiveStop ? ' is-route-active' : ''}`;
-      el.style.setProperty('--marker-color', tierColor);
+      el.className = [
+        'atlas-pin',
+        `cat-${site.category}`,
+        isSelected ? 'is-selected' : '',
+        site.coord_precision === 'approximate_zone' ? 'is-approx' : '',
+        isActiveStop ? 'is-route-active' : '',
+        isLandmark ? 'is-landmark' : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
+      el.style.setProperty('--pin-color', tierColor);
       el.setAttribute('aria-label', pickText(lang, site.name_si, site.name_en));
-      el.title = pickText(lang, site.name_si, site.name_en);
+
+      const core = document.createElement('span');
+      core.className = 'atlas-pin-core';
+      el.appendChild(core);
 
       if (stopNum) {
         const badge = document.createElement('span');
-        badge.className = 'marker-stop-num';
+        badge.className = 'pin-stop-badge';
         badge.textContent = String(stopNum);
         el.appendChild(badge);
       }
 
       const label = document.createElement('span');
-      label.className = 'marker-label';
-      label.textContent = pickText(lang, site.name_si, site.name_en);
+      label.className = 'atlas-pin-label';
+      const short = SHORT_MAP_LABELS[site.id];
+      label.textContent = short
+        ? pickText(lang, short.si, short.en)
+        : pickText(lang, site.name_si, site.name_en).split('(')[0].trim();
       el.appendChild(label);
 
       el.addEventListener('click', (e) => {
@@ -273,7 +311,7 @@ export function MapView({
         .addTo(map);
       markersRef.current.push(marker);
     }
-  }, [sites, selectedSite, activeRoute, activeStopIndex, lang, onSelectSite]);
+  }, [sites, selectedSite, activeRoute, activeStopIndex, showDistricts, lang, onSelectSite]);
 
   // Render district bubble overlays
   useEffect(() => {
@@ -286,13 +324,13 @@ export function MapView({
     if (!showDistricts) return;
 
     for (const d of districts) {
-      const size = Math.max(24, Math.min(54, 18 + Math.sqrt(d.temple_directory_rows) * 0.85));
+      const size = Math.max(24, Math.min(50, 18 + Math.sqrt(d.temple_directory_rows) * 0.78));
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'district-bubble';
       el.style.width = `${size}px`;
       el.style.height = `${size}px`;
-      el.title = `${pickText(lang, d.name_si, d.name_en)}: ${d.temple_directory_rows.toLocaleString()} / ${d.aranya_rows} Aranya`;
+      el.title = `${pickText(lang, d.name_si, d.name_en)}: ${d.temple_directory_rows.toLocaleString()} · ${d.aranya_rows} Aranya`;
       el.textContent = String(d.temple_directory_rows);
       el.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -306,30 +344,40 @@ export function MapView({
     }
   }, [districts, showDistricts, lang, onSelectDistrict]);
 
-  // Smooth flyTo on user-initiated selection (keep full Sri Lanka overview on initial load)
+  // Smooth flyTo when user selects a site
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selectedSite) return;
-    if (!hasInteractedRef.current) {
-      hasInteractedRef.current = true;
-      return;
-    }
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const targetZoom = Math.max(map.getZoom(), 9.6);
     if (prefersReduced) {
-      map.jumpTo({ center: [selectedSite.lng, selectedSite.lat], zoom: Math.max(map.getZoom(), 9.2) });
+      map.jumpTo({ center: [selectedSite.lng, selectedSite.lat], zoom: targetZoom });
     } else {
       map.flyTo({
         center: [selectedSite.lng, selectedSite.lat],
-        zoom: Math.max(map.getZoom(), 9.2),
+        zoom: targetZoom,
         duration: 850,
+        padding: { right: 380, bottom: 80, top: 40, left: 40 },
         essential: true,
       });
     }
   }, [selectedSite]);
 
+  const handleResetView = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.flyTo({ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM, duration: 700, padding: 0 });
+  }, []);
+
   return (
     <div className="map-stage">
       <div ref={containerRef} className="map-canvas" />
+      {isZoomedIn && (
+        <button type="button" className="map-reset-btn" onClick={handleResetView}>
+          <Maximize2 size={13} />
+          <span>{t.resetMapView}</span>
+        </button>
+      )}
     </div>
   );
 }
