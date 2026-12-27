@@ -7,6 +7,7 @@ import {
   Link2,
   Pause,
   Play,
+  Printer,
   X,
 } from 'lucide-react';
 import type { Lang, SacredRoute } from './types';
@@ -89,6 +90,15 @@ export function RouteBar({
             aria-label={t.nextStop}
           >
             <ChevronRight size={14} />
+          </button>
+          <button
+            type="button"
+            className="monograph-close"
+            onClick={() => window.print()}
+            aria-label={t.printSheet}
+            title={t.printSheet}
+          >
+            <Printer size={14} />
           </button>
           <button
             type="button"

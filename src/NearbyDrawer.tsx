@@ -3,7 +3,7 @@ import { LocateFixed, Navigation, X } from 'lucide-react';
 import type { AtlasSite, Lang } from './types';
 import { DISTRICT_BY_ID } from './data';
 import { haversineKm } from './geoUtils';
-import { TIER_META, UI_STRINGS, pickText } from './strings';
+import { TIER_META, UI_STRINGS, pickSiteName, pickText } from './strings';
 
 interface NearbyDrawerProps {
   sites: AtlasSite[];
@@ -13,14 +13,14 @@ interface NearbyDrawerProps {
 }
 
 const REFERENCE_HUBS = [
-  { id: 'colombo', si: 'කොළඹ', en: 'Colombo', lat: 6.9271, lng: 79.8612 },
-  { id: 'kandy', si: 'මහනුවර', en: 'Kandy', lat: 7.2906, lng: 80.6337 },
-  { id: 'anuradhapura', si: 'අනුරාධපුරය', en: 'Anurādhapura', lat: 8.3114, lng: 80.4037 },
-  { id: 'galle', si: 'ගාල්ල', en: 'Galle', lat: 6.0535, lng: 80.2210 },
-  { id: 'jaffna', si: 'යාපනය', en: 'Jaffna', lat: 9.6615, lng: 80.0255 },
-  { id: 'trincomalee', si: 'ත්‍රිකුණාමලය', en: 'Trincomalee', lat: 8.5874, lng: 81.2152 },
-  { id: 'badulla', si: 'බදුල්ල', en: 'Badulla', lat: 6.9934, lng: 81.0550 },
-  { id: 'kurunegala', si: 'කුරුණෑගල', en: 'Kurunegala', lat: 7.4863, lng: 80.3647 },
+  { id: 'colombo', si: 'කොළඹ', ta: 'கொழும்பு', en: 'Colombo', lat: 6.9271, lng: 79.8612 },
+  { id: 'kandy', si: 'මහනුවර', ta: 'கண்டி', en: 'Kandy', lat: 7.2906, lng: 80.6337 },
+  { id: 'anuradhapura', si: 'අනුරාධපුරය', ta: 'அனுராதபுரம்', en: 'Anurādhapura', lat: 8.3114, lng: 80.4037 },
+  { id: 'galle', si: 'ගාල්ල', ta: 'காலி', en: 'Galle', lat: 6.0535, lng: 80.2210 },
+  { id: 'jaffna', si: 'යාපනය', ta: 'யாழ்ப்பாணம்', en: 'Jaffna', lat: 9.6615, lng: 80.0255 },
+  { id: 'trincomalee', si: 'ත්‍රිකුණාමලය', ta: 'திருகோணமலை', en: 'Trincomalee', lat: 8.5874, lng: 81.2152 },
+  { id: 'badulla', si: 'බදුල්ල', ta: 'பதுளை', en: 'Badulla', lat: 6.9934, lng: 81.0550 },
+  { id: 'kurunegala', si: 'කුරුණෑගල', ta: 'குருநாகல்', en: 'Kurunegala', lat: 7.4863, lng: 80.3647 },
 ];
 
 export function NearbyDrawer({ sites, lang, onSelectSite, onClose }: NearbyDrawerProps) {
@@ -28,7 +28,7 @@ export function NearbyDrawer({ sites, lang, onSelectSite, onClose }: NearbyDrawe
   const [origin, setOrigin] = useState<{ lat: number; lng: number; label: string }>({
     lat: REFERENCE_HUBS[1].lat,
     lng: REFERENCE_HUBS[1].lng,
-    label: pickText(lang, REFERENCE_HUBS[1].si, REFERENCE_HUBS[1].en),
+    label: pickText(lang, REFERENCE_HUBS[1].si, REFERENCE_HUBS[1].en, REFERENCE_HUBS[1].ta),
   });
   const [geoStatus, setGeoStatus] = useState<'idle' | 'locating' | 'denied'>('idle');
 
@@ -89,7 +89,7 @@ export function NearbyDrawer({ sites, lang, onSelectSite, onClose }: NearbyDrawe
                 setOrigin({
                   lat: hub.lat,
                   lng: hub.lng,
-                  label: pickText(lang, hub.si, hub.en),
+                  label: pickText(lang, hub.si, hub.en, hub.ta),
                 });
               }
             }}
@@ -97,7 +97,7 @@ export function NearbyDrawer({ sites, lang, onSelectSite, onClose }: NearbyDrawe
           >
             {REFERENCE_HUBS.map((h) => (
               <option key={h.id} value={h.id}>
-                {pickText(lang, h.si, h.en)}
+                {pickText(lang, h.si, h.en, h.ta)}
               </option>
             ))}
           </select>
@@ -128,7 +128,7 @@ export function NearbyDrawer({ sites, lang, onSelectSite, onClose }: NearbyDrawe
                     className={`tier-glyph${site.category === 'inscription' ? ' is-diamond' : ''}`}
                     style={{ background: meta.color }}
                   />
-                  <span>{pickText(lang, site.name_si, site.name_en)}</span>
+                  <span>{pickSiteName(lang, site)}</span>
                 </span>
                 <span className="district-counts">
                   <Navigation size={10} /> {km < 10 ? km.toFixed(1) : Math.round(km)} km

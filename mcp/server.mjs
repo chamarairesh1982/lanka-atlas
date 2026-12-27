@@ -42,7 +42,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Optional Sinhala, English, or alias substring' },
+        query: { type: 'string', description: 'Optional Sinhala, Tamil, English, or alias substring' },
         era: {
           type: 'string',
           enum: [
@@ -69,7 +69,7 @@ const TOOLS = [
           ],
         },
         district_id: { type: 'string', description: 'Optional district ASCII id (e.g. anuradhapura, kandy)' },
-        limit: { type: 'integer', minimum: 1, maximum: 60 },
+        limit: { type: 'integer', minimum: 1, maximum: 80 },
       },
       additionalProperties: false,
     },
@@ -156,7 +156,7 @@ function handleToolCall(name, args = {}) {
       const tier = args.tier || 'all';
       const category = args.category || 'all';
       const distId = args.district_id || 'all';
-      const limit = Math.min(60, Math.max(1, Number(args.limit) || 25));
+      const limit = Math.min(80, Math.max(1, Number(args.limit) || 25));
 
       const matches = sitesData.sites.filter((s) => {
         if (era !== 'all' && !s.eras.includes(era)) return false;
@@ -167,7 +167,7 @@ function handleToolCall(name, args = {}) {
         if (distId !== 'all' && s.district_id !== distId) return false;
         if (!q) return true;
         const d = DISTRICT_BY_ID.get(s.district_id);
-        return `${s.id} ${s.name_si} ${s.name_en} ${s.aliases.join(' ')} ${s.summary_si} ${s.summary_en} ${d?.name_si ?? ''} ${d?.name_en ?? ''}`
+        return `${s.id} ${s.name_si} ${s.name_en} ${s.name_ta ?? ''} ${s.aliases.join(' ')} ${s.summary_si} ${s.summary_en} ${d?.name_si ?? ''} ${d?.name_en ?? ''}`
           .toLowerCase()
           .includes(q);
       });
@@ -179,6 +179,7 @@ function handleToolCall(name, args = {}) {
           id: s.id,
           name_si: s.name_si,
           name_en: s.name_en,
+          ...(s.name_ta ? { name_ta: s.name_ta } : {}),
           district_id: s.district_id,
           category: s.category,
           primary_tier: s.primary_tier,
@@ -313,7 +314,7 @@ rl.on('line', (line) => {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: 'lanka-atlas-mcp', version: '1.0.0' },
+          serverInfo: { name: 'lanka-atlas-mcp', version: '3.0.0' },
         },
       });
     } else if (method === 'tools/list') {

@@ -3,11 +3,11 @@
   <rect x="28" y="28" width="1144" height="574" fill="#faf6ec" stroke="#c4b59a" stroke-width="2.5"/>
   <rect x="38" y="38" width="1124" height="554" fill="none" stroke="#ddd3bf" stroke-width="1"/>
   <text x="90" y="185" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#1e1a16">Lanka Atlas</text>
-  <text x="90" y="252" font-family="sans-serif" font-size="38" font-weight="600" fill="#9a3e28">ලංකා සිතියම</text>
+  <text x="90" y="252" font-family="sans-serif" font-size="32" font-weight="600" fill="#9a3e28">ලංකා සිතියම · இலங்கை வரைபடம்</text>
   <text x="90" y="328" font-family="Georgia, serif" font-size="26" fill="#4e453b">Citation-First Historical Geography, Epigraphy, Hydraulic Wewa</text>
   <text x="90" y="366" font-family="Georgia, serif" font-size="26" fill="#4e453b">&amp; Living Sangha Atlas of Sri Lanka</text>
   <line x1="90" y1="420" x2="720" y2="420" stroke="#ddd3bf" stroke-width="1.5"/>
-  <text x="90" y="468" font-family="monospace" font-size="20" fill="#1f6b63">◆ 60 Verified Sites · 6 Routes · 25 GeoJSON Districts · 617 Arañña · MCP</text>
+  <text x="90" y="468" font-family="monospace" font-size="19" fill="#1f6b63">◆ 80 Verified Sites · 7 Routes · Trilingual · 25 Districts · 617 Arañña · MCP</text>
   <text x="90" y="518" font-family="monospace" font-size="18" fill="#786d5f">https://lanka-atlas.web.app</text>
   <g transform="translate(960, 315)">
     <circle cx="0" cy="0" r="145" fill="#f1eadb" stroke="#c4b59a" stroke-width="2"/>

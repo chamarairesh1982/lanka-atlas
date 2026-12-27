@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Link2, Navigation, PenLine, X } from 'lucide-react';
+import { ArrowUpRight, Check, Link2, Navigation, PenLine, Printer, X } from 'lucide-react';
 import type { AtlasSite, Lang } from './types';
 import { DISTRICT_BY_ID, buildContributeIssueUrl } from './data';
 import { googleMapsDirectionsUrl, osmDirectionsUrl } from './geoUtils';
@@ -9,6 +9,7 @@ import {
   PRECISION_LABELS,
   TIER_META,
   UI_STRINGS,
+  pickSiteName,
   pickText,
 } from './strings';
 
@@ -38,7 +39,7 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
   };
 
   return (
-    <aside className="monograph-sheet" aria-label={pickText(lang, site.name_si, site.name_en)}>
+    <aside className="monograph-sheet" aria-label={pickSiteName(lang, site)}>
       <div className="monograph-scroll">
         <div className="monograph-top-row">
           <span className="monograph-kicker" style={{ color: primaryMeta.color }}>
@@ -46,10 +47,24 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
               className={`tier-glyph${site.category === 'inscription' ? ' is-diamond' : ''}`}
               style={{ background: primaryMeta.color }}
             />
-            {pickText(lang, CATEGORY_LABELS[site.category].si, CATEGORY_LABELS[site.category].en)}
+            {pickText(
+              lang,
+              CATEGORY_LABELS[site.category].si,
+              CATEGORY_LABELS[site.category].en,
+              CATEGORY_LABELS[site.category].ta,
+            )}
             {site.solosmasthana && <span className="solos-tag">· {t.solosmasthanaBadge}</span>}
           </span>
-          <div className="monograph-top-actions">
+          <div className="monograph-top-actions no-print">
+            <button
+              type="button"
+              className="monograph-close"
+              onClick={() => window.print()}
+              aria-label={t.printSheet}
+              title={t.printSheet}
+            >
+              <Printer size={15} />
+            </button>
             <button
               type="button"
               className="monograph-close"
@@ -71,8 +86,12 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
           </div>
         </div>
 
-        <h2 className="monograph-title">{pickText(lang, site.name_si, site.name_en)}</h2>
-        <p className="monograph-alt-name">{pickText(lang, site.name_en, site.name_si)}</p>
+        <h2 className="monograph-title">{pickSiteName(lang, site)}</h2>
+        <p className="monograph-alt-name">
+          {lang === 'ta'
+            ? `${site.name_en} · ${site.name_si}`
+            : pickText(lang, site.name_en, site.name_si)}
+        </p>
         <p className="monograph-lead">{pickText(lang, site.summary_si, site.summary_en)}</p>
 
         <div className="monograph-meta-strip">
@@ -95,6 +114,7 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
                 lang,
                 PRECISION_LABELS[site.coord_precision].si,
                 PRECISION_LABELS[site.coord_precision].en,
+                PRECISION_LABELS[site.coord_precision].ta,
               )}
             </span>
             <span className="meta-coords">
@@ -132,7 +152,7 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
                         className={`tier-glyph${claim.tier === 'epigraphy' ? ' is-diamond' : ''}`}
                         style={{ background: cMeta.color }}
                       />
-                      <span>{pickText(lang, cMeta.si, cMeta.en)}</span>
+                      <span>{pickText(lang, cMeta.si, cMeta.en, cMeta.ta)}</span>
                     </div>
                     <p className="ledger-body">{pickText(lang, claim.text_si, claim.text_en)}</p>
                     <div className="footnote-links">

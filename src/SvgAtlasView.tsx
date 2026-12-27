@@ -8,7 +8,7 @@ import type {
   SacredRoute,
 } from './types';
 import { ANURADHAPURA_PRECINCT_IDS, SITE_BY_ID } from './data';
-import { SHORT_MAP_LABELS, TIER_META, pickText } from './strings';
+import { SHORT_MAP_LABELS, TIER_META, pickSiteName, pickText } from './strings';
 
 interface SvgAtlasViewProps {
   sites: AtlasSite[];
@@ -260,8 +260,8 @@ export function SvgAtlasView({
           const showLabel = !showDistricts && (isSelected || isActiveStop || Boolean(placement));
           const shortObj = SHORT_MAP_LABELS[site.id];
           const shortName = shortObj
-            ? pickText(lang, shortObj.si, shortObj.en)
-            : pickText(lang, site.name_si, site.name_en).split('(')[0].trim();
+            ? pickText(lang, shortObj.si, shortObj.en, shortObj.ta)
+            : pickSiteName(lang, site).split('(')[0].trim();
           const dx = placement?.dx ?? (cx > 340 ? -10 : 10);
           const dy = placement?.dy ?? 4;
           const anchor = placement?.anchor ?? (cx > 340 ? 'end' : 'start');

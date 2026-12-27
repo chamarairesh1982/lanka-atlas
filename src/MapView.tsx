@@ -11,7 +11,7 @@ import type {
   Theme,
 } from './types';
 import { ANURADHAPURA_PRECINCT_IDS, getRouteCoordinates } from './data';
-import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
+import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickSiteName, pickText } from './strings';
 
 interface MapViewProps {
   sites: AtlasSite[];
@@ -481,8 +481,8 @@ export function MapView({
       label.className = 'atlas-pin-label';
       const short = SHORT_MAP_LABELS[site.id];
       label.textContent = short
-        ? pickText(lang, short.si, short.en)
-        : pickText(lang, site.name_si, site.name_en).split('(')[0].trim();
+        ? pickText(lang, short.si, short.en, short.ta)
+        : pickSiteName(lang, site).split('(')[0].trim();
       el.appendChild(label);
 
       el.addEventListener('click', (e) => {

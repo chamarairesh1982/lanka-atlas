@@ -71,6 +71,7 @@ export function filterSites(sites: AtlasSite[], criteria: FilterCriteria): Atlas
       site.id,
       site.name_si,
       site.name_en,
+      site.name_ta ?? '',
       site.summary_si,
       site.summary_en,
       ...site.aliases,

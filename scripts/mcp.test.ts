@@ -90,11 +90,11 @@ describe('Lanka Atlas read-only MCP stdio server', () => {
       JSON.parse(((res[idx].result as { content: Array<{ text: string }> }).content[0]).text);
 
     const overview = parseTool(2);
-    assert.equal(overview.counts.sites, 60);
-    assert.equal(overview.counts.routes, 6);
+    assert.equal(overview.counts.sites, 80);
+    assert.equal(overview.counts.routes, 7);
 
     const prehistory = parseTool(3);
-    assert.equal(prehistory.total_matches, 5);
+    assert.equal(prehistory.total_matches, 7);
 
     const dossier = parseTool(4);
     assert.equal(dossier.found, true);

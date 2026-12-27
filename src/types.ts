@@ -1,4 +1,4 @@
-export type Lang = 'si' | 'en';
+export type Lang = 'si' | 'ta' | 'en';
 export type Theme = 'dark' | 'light';
 export type ViewMode = 'map' | 'svg' | 'list';
 
@@ -47,6 +47,7 @@ export interface AtlasSite {
   id: string;
   name_si: string;
   name_en: string;
+  name_ta?: string;
   aliases: string[];
   district_id: string;
   category: SiteCategory;

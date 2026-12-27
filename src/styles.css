@@ -24,8 +24,8 @@
   --tier-folklore: #694978;
   --shadow-float: 0 8px 28px rgba(34, 26, 16, 0.12), 0 1px 3px rgba(34, 26, 16, 0.08);
   --shadow-sheet: 0 18px 50px rgba(34, 26, 16, 0.16), 0 2px 6px rgba(34, 26, 16, 0.08);
-  --font-serif: "Noto Serif Sinhala", "Newsreader", Georgia, serif;
-  --font-sans: "Noto Sans Sinhala", "Nirmala UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif Sinhala", "Newsreader", "Noto Sans Tamil", Georgia, serif;
+  --font-sans: "Noto Sans Sinhala", "Noto Sans Tamil", "Nirmala UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -2045,5 +2045,69 @@ a {
 
   .map-reset-btn {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Publication-Grade Print / Save-as-PDF Field Monograph Stylesheet
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root,
+  .atlas-viewport {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .canvas-layer,
+  .floating-brand-bar,
+  .floating-utilities,
+  .district-drawer,
+  .era-dock,
+  .journey-picker,
+  .no-print {
+    display: none !important;
+  }
+
+  .monograph-sheet,
+  .route-stepper {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .monograph-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .footnote-link::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    color: #444444;
+    word-break: break-all;
+  }
+
+  .floating-bottom-dock {
+    position: static !important;
+    transform: none !important;
+    max-width: none !important;
   }
 }

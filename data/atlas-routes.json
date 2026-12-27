@@ -448,6 +448,82 @@
           "citation": { "work": "Sri Lanka Irrigation Heritage", "locator": "Sorabora Wewa", "url": "https://www.srilanka.travel/" }
         }
       ]
+    },
+    {
+      "id": "route_ancient_ports",
+      "name_si": "පුරාණ වරාය හා වෙරළබඩ උරුම චක්‍රය",
+      "name_en": "Ancient Maritime Ports & Coastal Heritage Circuit",
+      "era": "classic_kingdoms",
+      "evidence_tier": "epigraphy",
+      "color": "#5c708a",
+      "summary_si": "මාන්තොට (මහාතිත්ථ), දඹකොළ පටුන, කඳුරුගොඩ, තිරියාය, වෙල්ගම් වෙහෙර (රාජරාජප්පෙරුම්පල්ලි), සේරුවිල, මුහුදු මහා විහාරය, දෙවිනුවර සහ කැලණිය යා කරන සාගරික ශිෂ්ටාචාර මාර්ගය.",
+      "summary_en": "Connects Sri Lanka's ancient Indian Ocean gateways and coastal sanctuaries from Mantai and Jambukola around Trincomalee (Tiriyāya, Tamil-Buddhist Velgam Vehera) down to Pottuvil, Dondra, and Kelaniya.",
+      "stops": [
+        {
+          "site_id": "lk_mantai",
+          "step_si": "මහාතිත්ථ (මාන්තොට) ජාත්‍යන්තර වරාය",
+          "step_en": "Mantai (Mahātittha) Emporium Port",
+          "note_si": "අනුරාධපුර රාජධානිය ඉන්දියන් සාගර වෙළෙඳාමට සම්බන්ධ කළ ප්‍රධාන වරාය.",
+          "note_en": "Ancient northwestern port linking Anurādhapura to Indian Ocean trade.",
+          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 7 & Ch. 33", "url": "https://vipassana.org/resources/mahavamsa/mhv07.html" }
+        },
+        {
+          "site_id": "lk_dambakola_patuna",
+          "step_si": "දඹකොළ පටුන (ජම්බුකෝල)",
+          "step_en": "Dambakola Patuna (Jambukola)",
+          "note_si": "සංඝමිත්තා තෙරණිය හා බෝධි ශාඛාව ගොඩබෑ උතුරු වරාය.",
+          "note_en": "Northern landing port of the Bodhi mission.",
+          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 19", "url": "https://vipassana.org/resources/mahavamsa/mhv19.html" }
+        },
+        {
+          "site_id": "lk_kantarodai",
+          "step_si": "කඳුරුගොඩ (කන්තරෝඩෛ) කොරල් ස්තූප",
+          "step_en": "Kantarodai Coral-Stone Stūpas",
+          "note_si": "යාපනය අර්ධද්වීපයේ පැරණි බෞද්ධ ආරාමික කැණීම් භූමිය.",
+          "note_en": "Early Anurādhapura-era stūpa cluster in Jaffna.",
+          "citation": { "work": "Department of Archaeology", "locator": "Kantarodai", "url": "https://www.srilanka.travel/" }
+        },
+        {
+          "site_id": "lk_tiriyaya",
+          "step_si": "තිරියාය ගිරිහඬු සෑය (සංස්කෘත ලිපිය)",
+          "step_en": "Tiriyāya Girikaṇḍika Cetiya",
+          "note_si": "7–8 සියවස්වල නාවික වෙළෙඳ සමූහයාගේ සංස්කෘත ශිලා ලිපිය.",
+          "note_en": "7th–8th c. Sanskrit rock inscription of maritime merchant guilds.",
+          "citation": { "work": "Siddham Epigraphy", "locator": "IN03187", "url": "https://siddham.network/inscription/in03187/?section=metadata" }
+        },
+        {
+          "site_id": "lk_velgam_vehera",
+          "step_si": "වෙල්ගම් වෙහෙර (රාජරාජප්පෙරුම්පල්ලි)",
+          "step_en": "Velgam Vehera (Tamil Buddhist Monastery)",
+          "note_si": "11 වැනි සියවසේ දෙමළ ශිලා ලේඛන මගින් තහවුරු වූ බෞද්ධ විහාරය.",
+          "note_en": "Historic monastery with 11th-c. Chola Tamil Buddhist endowments.",
+          "citation": { "work": "IAHS Epigraphy", "locator": "Velgam Vehera", "url": "https://db.inscriptions.lk/search?q=Velgam" }
+        },
+        {
+          "site_id": "lk_muhudu_maha_vihara",
+          "step_si": "මුහුදු මහා විහාරය (පොතුවිල්)",
+          "step_en": "Muhudu Mahā Vihāra (Pottuvil Coast)",
+          "note_si": "නැගෙනහිර වෙරළේ වැලි කඳු අතර සංරක්ෂිත පුරාණ ආරාමය.",
+          "note_en": "Eastern coastal dune sanctuary of ancient Ruhuna.",
+          "citation": { "work": "Department of Archaeology", "locator": "Muhudu Maha Vihara", "url": "https://www.srilanka.travel/" }
+        },
+        {
+          "site_id": "lk_devinuwara",
+          "step_si": "දෙවිනුවර (දකුණු තුඩුව)",
+          "step_en": "Devinuwara (Dondra Headland)",
+          "note_si": "7 වැනි සියවසේ ගල්ගේ ස්මාරකය සහ දකුණු සාගරික මධ්‍යස්ථානය.",
+          "note_en": "Southernmost maritime sanctuary and medieval inscription centre.",
+          "citation": { "work": "IAHS Epigraphy", "locator": "Devinuwara", "url": "https://db.inscriptions.lk/search?q=Devinuwara" }
+        },
+        {
+          "site_id": "lk_kelaniya",
+          "step_si": "කැලණිය (බටහිර ගංමෝය)",
+          "step_en": "Kelaniya (Western Riverine Gateway)",
+          "note_si": "කැලණි ගං මිටියාවත හා බටහිර වෙරළබඩ සම්ප්‍රදාය.",
+          "note_en": "Western riverine sanctuary completing the island maritime circuit.",
+          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 1.71–76", "url": "https://vipassana.org/resources/mahavamsa/mhv01.html" }
+        }
+      ]
     }
   ]
 }

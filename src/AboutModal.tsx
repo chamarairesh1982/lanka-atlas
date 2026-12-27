@@ -35,6 +35,7 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
             lang,
             'ලංකා සිතියම ශ්‍රී ලංකාවේ ඓතිහාසික, පුරාවිද්‍යාත්මක සහ සංස්කෘතික ස්ථාන සඳහා වූ මූලාශ්‍ර-ප්‍රමුඛ භූගෝලීය සිතියමයි. සෑම ස්ථාන සඳහනකටම සෘජු මූලාශ්‍රයක් ඇති අතර අභිලේඛන, වංසකථා, චාරිත්‍ර සහ ජනප්‍රවාද කිසිවිටෙක එකට මිශ්‍ර නොකරයි.',
             'Lanka Atlas is a standalone, citation-first historical geography and heritage atlas of Sri Lanka. Every claim carries a direct primary receipt, strictly separating epigraphy, classical chronicles, living rituals, and local folklore.',
+            'இலங்கை வரைபடம் என்பது இலங்கையின் வரலாற்று, தொல்லியல் மற்றும் பண்பாட்டுத் தலங்களுக்கான முதன்மைச் சான்று-அடிப்படையிலான வரைபடமாகும். கல்வெட்டுகள், வரலாற்று நூல்கள், வாழும் மரபுகள் மற்றும் நாட்டார் கதைகள் தனித்தனியாகப் பிரிக்கப்பட்டுள்ளன.',
           )}
         </p>
 
@@ -77,7 +78,7 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
                 />
                 <div>
                   <strong>
-                    {pickText(lang, meta.si, meta.en)} ({c.claims_by_tier[tier]})
+                    {pickText(lang, meta.si, meta.en, meta.ta)} ({c.claims_by_tier[tier]})
                   </strong>
                   <p>{pickText(lang, meta.desc_si, meta.desc_en)}</p>
                 </div>

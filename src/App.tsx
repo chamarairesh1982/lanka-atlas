@@ -47,7 +47,7 @@ import type {
   Theme,
   ViewMode,
 } from './types';
-import { ERA_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
+import { ERA_LABELS, TIER_META, UI_STRINGS, pickSiteName, pickText } from './strings';
 import { MapView } from './MapView';
 import { SvgAtlasView } from './SvgAtlasView';
 import { SiteInspector } from './SiteInspector';
@@ -80,7 +80,8 @@ const ROUTE_BY_ID = new Map(ATLAS_ROUTES.map((r) => [r.id, r]));
 
 function readInitialUrlState() {
   const p = new URLSearchParams(window.location.search);
-  const lang: Lang = p.get('lang') === 'en' ? 'en' : 'si';
+  const langParam = p.get('lang');
+  const lang: Lang = langParam === 'en' || langParam === 'ta' ? langParam : 'si';
   const viewParam = p.get('view');
   const viewMode: ViewMode = viewParam === 'svg' || viewParam === 'list' ? viewParam : 'map';
   const eraParam = p.get('era') as EraId | null;
@@ -413,7 +414,7 @@ export function App() {
                     onClick={() => handleSelectSite(site)}
                   >
                     <div className="index-row-title">
-                      <strong>{pickText(lang, site.name_si, site.name_en)}</strong>
+                      <strong>{pickSiteName(lang, site)}</strong>
                       <small>
                         {dist ? pickText(lang, dist.name_si, dist.name_en) : site.district_id}
                       </small>
@@ -426,7 +427,7 @@ export function App() {
                         className={`tier-glyph${site.category === 'inscription' ? ' is-diamond' : ''}`}
                         style={{ background: meta.color }}
                       />
-                      {pickText(lang, meta.si, meta.en)}
+                      {pickText(lang, meta.si, meta.en, meta.ta)}
                     </span>
                   </button>
                 );
@@ -558,7 +559,7 @@ export function App() {
                             style={{ background: meta.color }}
                           />
                           <div>
-                            <strong>{pickText(lang, site.name_si, site.name_en)}</strong>
+                            <strong>{pickSiteName(lang, site)}</strong>
                             <small>
                               {dist
                                 ? pickText(lang, dist.name_si, dist.name_en)
@@ -603,7 +604,7 @@ export function App() {
                           style={{ background: meta.color }}
                         />
                       )}
-                      <span>{isAll ? t.allTiers : pickText(lang, meta!.si, meta!.en)}</span>
+                      <span>{isAll ? t.allTiers : pickText(lang, meta!.si, meta!.en, meta!.ta)}</span>
                     </button>
                   );
                 })}
@@ -673,9 +674,10 @@ export function App() {
           <button
             type="button"
             className="util-btn"
-            onClick={() => setLang((l) => (l === 'si' ? 'en' : 'si'))}
+            onClick={() => setLang((l) => (l === 'si' ? 'ta' : l === 'ta' ? 'en' : 'si'))}
+            title="Switch language: සිංහල / தமிழ் / English"
           >
-            {lang === 'si' ? 'EN' : 'සිං'}
+            {lang === 'si' ? 'தமி' : lang === 'ta' ? 'EN' : 'සිං'}
           </button>
           <button
             type="button"
@@ -807,14 +809,14 @@ export function App() {
           />
         ) : (
           <nav className="era-dock" aria-label={t.erasTitle}>
-            {ERA_ORDER.map((eraId) => (
+                {ERA_ORDER.map((eraId) => (
               <button
                 key={eraId}
                 type="button"
                 className={`era-tab${era === eraId ? ' is-active' : ''}`}
                 onClick={() => setEra(eraId)}
               >
-                {pickText(lang, ERA_LABELS[eraId].si, ERA_LABELS[eraId].en)}
+                {pickText(lang, ERA_LABELS[eraId].si, ERA_LABELS[eraId].en, ERA_LABELS[eraId].ta)}
               </button>
             ))}
           </nav>

@@ -23,7 +23,7 @@ function loadData(name: string) {
   return JSON.parse(fs.readFileSync(path.join(rootDir, 'data', name), 'utf8'));
 }
 
-describe('Lanka Atlas v1.0 data integrity & filtering', () => {
+describe('Lanka Atlas v3.0 data integrity & filtering', () => {
   it('loads all 25 Sri Lankan districts + real ODbL GeoJSON polygons with reconciled totals', () => {
     const geo = loadData('sri-lanka-districts.geo.json');
     assert.equal(ATLAS_DISTRICTS.length, 25);
@@ -46,8 +46,8 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
     assert.equal(profiles.profiles.length, 61);
   });
 
-  it('includes 60 sites spanning Prehistory, Hydraulic Wewa, Later Kingdoms, and Epigraphy', () => {
-    assert.equal(ATLAS_SITES.length, 60);
+  it('includes 80 sites spanning Prehistory, Hydraulic Wewa, Coastal Ports, Later Kingdoms, and Epigraphy', () => {
+    assert.equal(ATLAS_SITES.length, 80);
     assert.equal(ANURADHAPURA_PRECINCT_IDS.size, 11);
     for (const id of [
       'lk_fahien_lena',
@@ -60,9 +60,16 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
       'lk_rajagala',
       'lk_polonnaruwa',
       'lk_dambadeniya',
+      'lk_velgam_vehera',
+      'lk_mulkirigala',
+      'lk_kantarodai',
+      'lk_mantai',
+      'lk_devinuwara',
     ]) {
       assert.ok(SITE_BY_ID.has(id), `Missing site ${id}`);
     }
+    const tamilNamedCount = ATLAS_SITES.filter((s) => Boolean(s.name_ta)).length;
+    assert.ok(tamilNamedCount >= 60, `Expected >= 60 Tamil-named sites, got ${tamilNamedCount}`);
     for (const site of ATLAS_SITES) {
       assert.ok(site.claims.length > 0);
       for (const claim of site.claims) {
@@ -71,12 +78,14 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
     }
   });
 
-  it('resolves all 6 routes (including Tooth Relic & Hydraulic Civilization) to valid coordinates', () => {
-    assert.equal(ATLAS_ROUTES.length, 6);
+  it('resolves all 7 routes (including Tooth Relic, Hydraulic Civilization & Ancient Ports) to valid coordinates', () => {
+    assert.equal(ATLAS_ROUTES.length, 7);
     const toothRoute = ATLAS_ROUTES.find((r) => r.id === 'route_tooth_relic');
     const hydraulicRoute = ATLAS_ROUTES.find((r) => r.id === 'route_hydraulic_civilization');
+    const portsRoute = ATLAS_ROUTES.find((r) => r.id === 'route_ancient_ports');
     assert.ok(toothRoute && toothRoute.stops.length === 9);
     assert.ok(hydraulicRoute && hydraulicRoute.stops.length === 8);
+    assert.ok(portsRoute && portsRoute.stops.length === 8);
     for (const route of ATLAS_ROUTES) {
       const coords = getRouteCoordinates(route);
       assert.equal(coords.length, route.stops.length);
@@ -106,7 +115,16 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
       tier: 'all',
       districtId: 'all',
     });
-    assert.equal(pre.length, 5);
+    assert.equal(pre.length, 7);
+
+    const tamilMatch = filterSites(ATLAS_SITES, {
+      query: 'வெல்கம்',
+      era: 'all',
+      tier: 'all',
+      districtId: 'all',
+    });
+    assert.equal(tamilMatch.length, 1);
+    assert.equal(tamilMatch[0].id, 'lk_velgam_vehera');
 
     const site = SITE_BY_ID.get('lk_mihintale')!;
     const url = buildContributeIssueUrl(site);
@@ -116,15 +134,15 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
 
   it('keeps manifest verified counts synchronized with loaded datasets', () => {
     assert.equal(ATLAS_MANIFEST.verified, true);
-    assert.equal(ATLAS_MANIFEST.counts.sites, 60);
-    assert.equal(ATLAS_MANIFEST.counts.routes, 6);
+    assert.equal(ATLAS_MANIFEST.counts.sites, 80);
+    assert.equal(ATLAS_MANIFEST.counts.routes, 7);
     assert.equal(ATLAS_MANIFEST.counts.districts, 25);
     assert.equal(ATLAS_MANIFEST.counts.aranya_directory_rows, 617);
     assert.equal(ATLAS_MANIFEST.counts.regional_profiles, 61);
     assert.equal(ATLAS_MANIFEST.counts.evidence_lab_audits, 6);
   });
 
-  it('verifies v2.0 Historical Timeline, Tripartite Regions, 10 Epigraphy specimens, and PWA/SEO assets', () => {
+  it('verifies v3.0 Historical Timeline, Tripartite Regions, 12 Epigraphy specimens, and PWA/SEO assets', () => {
     const timeline = loadData('historical-timeline.json');
     assert.equal(timeline.regions.length, 3);
     assert.equal(timeline.reigns.length, 8);
@@ -132,7 +150,7 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
     assert.equal(covered.size, 25);
 
     const epigraphyCount = ATLAS_SITES.filter((s) => Boolean(s.epigraphy_excerpt)).length;
-    assert.equal(epigraphyCount, 10);
+    assert.equal(epigraphyCount, 12);
 
     for (const pubFile of ['sw.js', 'manifest.webmanifest', 'icon.svg', 'og-card.svg', 'robots.txt', 'sitemap.xml']) {
       assert.ok(fs.existsSync(path.join(rootDir, 'public', pubFile)), `Missing public/${pubFile}`);

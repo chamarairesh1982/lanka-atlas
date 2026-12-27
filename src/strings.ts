@@ -1,4 +1,4 @@
-import type { CoordPrecision, EraId, EvidenceTier, Lang, SiteCategory } from './types';
+import type { AtlasSite, CoordPrecision, EraId, EvidenceTier, Lang, SiteCategory } from './types';
 
 export const UI_STRINGS = {
   si: {
@@ -45,6 +45,7 @@ export const UI_STRINGS = {
     openGeocodedBadge: 'OSM/Wikidata GPS',
     shareLink: 'සබැඳිය පිටපත් කරන්න',
     copiedLink: 'පිටපත් විය',
+    printSheet: 'මුද්‍රණය / PDF',
     contributeBtn: 'මූලාශ්‍රයක් / ගමේ කතාවක් එක් කරන්න',
     loadingData: 'දත්ත පූරණය වෙමින්…',
     aboutBtn: 'ක්‍රමවේදය',
@@ -62,7 +63,7 @@ export const UI_STRINGS = {
     stopOf: (i: number, total: number) => `${i} / ${total}`,
     selectPromptTitle: 'ස්ථානයක් තෝරා සාක්ෂි විමසන්න',
     selectPromptBody:
-      'සෑම ස්ථාන සටහනකම අභිලේඛන/පුරාවිද්‍යා සාක්ෂි, වංසකථා වාර්තා, ජීවමාන චාරිත්‍ර සහ ජනප්‍රවාද වෙන වෙනම දැක්වේ. වම්පසින් ගමන් මාර්ගයක් හෝ සිතියමේ ස්ථානයක් තෝරන්න.',
+      'සෑම ස්ථාන සටහනකම අභිලේඛන/පුරාවිද්‍යා සාක්ෂි, වංසකථා වාර්තා, ජීවමාන චාරිත්‍ර සහ ජනප්‍රවාද වෙන වෙනම දැක්වේ.',
     evidenceReceipts: 'සාක්ෂි සහ මූලාශ්‍ර',
     dhammaConcepts: 'සම්බන්ධ සංකල්ප (Tipiṭaka Cosmos)',
     crossLinks: 'වෙනත් මූලාශ්‍ර සබැඳි',
@@ -87,9 +88,96 @@ export const UI_STRINGS = {
     sitesShown: (shown: number, total: number) => `ස්ථාන ${shown} / ${total}`,
     openExternal: 'මූලාශ්‍රය',
   },
+  ta: {
+    brandTitle: 'இலங்கை வரைபடம்',
+    brandSub: 'Lanka Atlas · ஆதார அடிப்படையிலான வரலாற்று வரைபடம்',
+    portalLink: 'Lanka Atlas',
+    searchPlaceholder: 'இடங்களைத் தேடுங்கள்… (/)',
+    viewMap: 'வரைபடம்',
+    viewSvg: '2D தட்டு',
+    viewList: 'பட்டியல்',
+    filtersBtn: 'வடிகட்டி',
+    journeysBtn: 'பயணங்கள்',
+    timelineBtn: 'காலவரிசை',
+    triRegionsBtn: 'முப்பிரிவு',
+    nearbyBtn: 'அருகில்',
+    nearbyTitle: 'அருகிலுள்ள சரிபார்க்கப்பட்ட இடங்கள்',
+    useMyGps: 'எனது GPS',
+    locating: 'தேடுகிறது…',
+    orPickCity: 'அல்லது நகரத்தைத் தேர்ந்தெடுங்கள்',
+    gpsUnavailableNote: 'GPS கிடைக்கவில்லை; தேர்ந்தெடுத்த நகரத்திலிருந்து தூரம் காட்டப்படுகிறது.',
+    directionsLabel: 'வழிகாட்டுதல்',
+    labBtn: 'ஆதார ஆய்வு',
+    aranyaBtn: 'ஆரண்ய 617',
+    resetMapView: 'முழு தீவு',
+    districtsToggle: '25 மாவட்டங்கள்',
+    precinctBadge: (n: number) => `அநுராதபுரம் (${n})`,
+    precinctName: 'அநுராதபுரம்',
+    labTitle: 'ஒப்பீட்டு ஆதார ஆய்வுக்கூடம்',
+    labProposal: 'முன்மொழிவு / கூற்று',
+    labEpigraphy: 'கல்வெட்டு & தொல்லியல்',
+    labChronicle: 'வரலாற்று நூல்கள்',
+    labConfirm: 'உறுதிப்படுத்தத் தேவையான ஆதாரம்',
+    labLocateSite: 'வரைபடத்தில் காட்டு',
+    aranyaDrawerTitle: 'வன மடாலயங்கள் & கோயில் அடைவு',
+    aranyaTab: 'ஆரண்ய (617)',
+    profilesTab: 'பிராந்திய விவரம் (61)',
+    aranyaSearchPlaceholder: 'ஆரண்யம், கிராமம் அல்லது பிரதேசம்…',
+    profilesSearchPlaceholder: 'விகாரை அல்லது தலைப்பைத் தேடுங்கள்…',
+    allDistricts: 'அனைத்து மாவட்டங்கள்',
+    allDs: 'அனைத்து பிரிவுகள்',
+    allTopics: 'அனைத்து தலைப்புகள்',
+    dsLabel: 'பிரதேச செயலகம்',
+    coordUnverifiedBadge: 'மாவட்ட/பிரிவு நிலை · GPS உறுதிப்படுத்தப்படவில்லை',
+    openGeocodedBadge: 'OSM/Wikidata GPS',
+    shareLink: 'இணைப்பை நகலெடு',
+    copiedLink: 'நகலெடுக்கப்பட்டது',
+    printSheet: 'அச்சிடு / PDF',
+    contributeBtn: 'ஆதாரம் அல்லது ஊர் வரலாற்றைச் சேர்',
+    loadingData: 'தரவு ஏற்றப்படுகிறது…',
+    aboutBtn: 'முறைமை',
+    themeDark: 'இரவு',
+    themeLight: 'ஏடு',
+    erasTitle: 'காலம்',
+    tiersTitle: 'ஆதார நிலை',
+    routesTitle: 'வரலாற்றுப் பயண வழிகள்',
+    allTiers: 'அனைத்தும்',
+    clearRoute: 'வழியை மூடு',
+    playRoute: 'இயக்கு',
+    pauseRoute: 'நிறுத்து',
+    prevStop: 'முந்தைய',
+    nextStop: 'அடுத்த',
+    stopOf: (i: number, total: number) => `${i} / ${total}`,
+    selectPromptTitle: 'ஆதாரங்களைப் பார்க்க ஓர் இடத்தைத் தேர்ந்தெடுங்கள்',
+    selectPromptBody:
+      'ஒவ்வொரு பதிவும் கல்வெட்டு/தொல்லியல், வரலாற்று நூல்கள், வாழும் சடங்குகள் மற்றும் நாட்டுப்புறக் கதைகளைத் தனித்தனியாகப் பிரித்து வழங்குகிறது.',
+    evidenceReceipts: 'ஆதாரங்கள் & முதன்மைக் குறிப்புகள்',
+    dhammaConcepts: 'தொடர்புடைய கருத்துகள் (Tipiṭaka Cosmos)',
+    crossLinks: 'தொடர்புடைய ஆய்வு இணைப்புகள்',
+    openMahavamsa: 'மகாவம்ச வலையில் பார்',
+    openTipitaka: 'திரிபிடக கருத்து',
+    districtLabel: 'மாவட்டம்',
+    precisionLabel: 'இடத் துல்லியம்',
+    solosmasthanaBadge: 'சொலொஸ்மஸ்தானம்',
+    closePanel: 'மூடு',
+    districtDrawerTitle: '25 மாவட்ட விகாரை & ஆரண்ய பரவல்',
+    templeRowsCol: 'அடைவு பதிவுகள்',
+    aranyaRowsCol: 'ஆரண்ய',
+    reconciliationTitle: 'தேசிய எண்ணிக்கை ஒப்பீடு (2025–2026)',
+    parliamentLabel: 'பாராளுமன்றப் பதிவு (2025-12-31)',
+    dbaLabel: 'பௌத்த அலுவல்கள் திணைக்களம்',
+    directoryLabel: '25 மாவட்ட பொது அடைவு பதிவுகள்',
+    aranyaLabel: 'ஆரண்ய மடாலயப் பட்டியல் (தனி)',
+    noMatches: 'தேர்ந்தெடுத்த வடிகட்டிகளுக்குப் பொருத்தமான இடங்கள் இல்லை.',
+    resetFilters: 'வடிகட்டியை மீட்டமை',
+    aboutTitle: 'முறைமை, ஆதார நிலைகள் & சரிபார்ப்பு',
+    verifiedBadge: 'SHA-256 சரிபார்க்கப்பட்டது',
+    sitesShown: (shown: number, total: number) => `${shown} / ${total} இடங்கள்`,
+    openExternal: 'ஆதாரம்',
+  },
   en: {
     brandTitle: 'Lanka Atlas',
-    brandSub: 'ලංකා සිතියම · Citation-First Historical & Heritage Atlas',
+    brandSub: 'ලංකා සිතියම · இலங்கை வரைபடம்',
     portalLink: 'Lanka Atlas',
     searchPlaceholder: 'Search places… (/)',
     viewMap: 'Map',
@@ -131,6 +219,7 @@ export const UI_STRINGS = {
     openGeocodedBadge: 'OSM/Wikidata GPS',
     shareLink: 'Copy link',
     copiedLink: 'Copied',
+    printSheet: 'Print / PDF',
     contributeBtn: 'Contribute source or village story',
     loadingData: 'Loading dataset…',
     aboutBtn: 'Methodology',
@@ -148,7 +237,7 @@ export const UI_STRINGS = {
     stopOf: (i: number, total: number) => `${i} / ${total}`,
     selectPromptTitle: 'Select a site to inspect receipts',
     selectPromptBody:
-      'Every record keeps epigraphic/archaeological evidence, classical chronicles, living rituals, and local folklore strictly separated. Click any marker or launch a sacred route.',
+      'Every record keeps epigraphic/archaeological evidence, classical chronicles, living rituals, and local folklore strictly separated.',
     evidenceReceipts: 'Evidence & Primary Receipts',
     dhammaConcepts: 'Linked Concepts (Tipiṭaka Cosmos)',
     crossLinks: 'Related Research Links',
@@ -175,63 +264,75 @@ export const UI_STRINGS = {
   },
 } as const;
 
-export const ERA_LABELS: Record<EraId, { si: string; en: string }> = {
-  all: { si: 'සියලු යුග', en: 'All Eras' },
-  prehistory: { si: 'ප්‍රාග්-ඓතිහාසික', en: 'Prehistory' },
-  chronicle_visits: { si: 'වංසකථා ගමන්', en: 'Chronicle Visits' },
-  early_anuradhapura: { si: 'මුල් අනුරාධපුරය', en: 'Early Anurādhapura' },
-  classic_kingdoms: { si: 'සම්භාව්‍ය යුගය', en: 'Classic Kingdoms' },
-  medieval_to_living: { si: 'මධ්‍යකාලීන – අද', en: 'Medieval – Living' },
+export const ERA_LABELS: Record<EraId, { si: string; en: string; ta: string }> = {
+  all: { si: 'සියලු යුග', en: 'All Eras', ta: 'அனைத்து காலம்' },
+  prehistory: { si: 'ප්‍රාග්-ඓතිහාසික', en: 'Prehistory', ta: 'தொல்வரலாறு' },
+  chronicle_visits: { si: 'වංසකථා ගමන්', en: 'Chronicle Visits', ta: 'வரலாற்று வருகை' },
+  early_anuradhapura: { si: 'මුල් අනුරාධපුරය', en: 'Early Anurādhapura', ta: 'ஆரம்ப அநுராதபுரம்' },
+  classic_kingdoms: { si: 'සම්භාව්‍ය යුගය', en: 'Classic Kingdoms', ta: 'செவ்வியல் காலம்' },
+  medieval_to_living: { si: 'මධ්‍යකාලීන – අද', en: 'Medieval – Living', ta: 'இடைக்காலம் – இன்று' },
 };
 
 export const TIER_META: Record<
   EvidenceTier,
-  { si: string; en: string; color: string; desc_si: string; desc_en: string }
+  { si: string; en: string; ta: string; color: string; desc_si: string; desc_en: string; desc_ta: string }
 > = {
   epigraphy: {
     si: 'අභිලේඛන / පුරාවිද්‍යා',
     en: 'Epigraphy / Archaeology',
+    ta: 'கல்வெட்டு / தொல்லியல்',
     color: 'var(--tier-epigraphy)',
     desc_si: 'දින නියම කළ ශිලා ලිපි, රන්පත්, යුනෙස්කෝ සහ පුරාවිද්‍යා කැණීම් සාක්ෂි.',
     desc_en: 'Dated stone/gold-plate inscriptions, UNESCO surveys, and archaeological excavations.',
+    desc_ta: 'காலம் கணிக்கப்பட்ட கல்வெட்டுகள், பொற்சாசனங்கள், யுனெஸ்கோ மற்றும் அகழ்வாய்வு ஆதாரங்கள்.',
   },
   chronicle: {
     si: 'වංසකථා / සංචාරක',
     en: 'Chronicle / Travelogue',
+    ta: 'வரலாற்று நூல் / பயணக்குறிப்பு',
     color: 'var(--tier-chronicle)',
     desc_si: 'මහාවංසය, චූළවංසය, ධාතුවංසය සහ ෆාහියන් වැනි සම්භාව්‍ය වාර්තා.',
     desc_en: 'Classical textual records (Mahāvaṃsa, Cūḷavaṃsa, Dhātuvaṃsa, Faxian).',
+    desc_ta: 'மகாவம்சம், சூளவம்சம், தாதுவம்சம் மற்றும் பாகியன் போன்ற பண்டைய பதிவுகள்.',
   },
   ritual: {
     si: 'ජීවමාන චාරිත්‍ර',
     en: 'Living Ritual',
+    ta: 'வாழும் வழிபாடு',
     color: 'var(--tier-ritual)',
     desc_si: 'සොළොස්මස්ථාන වන්දනාව, තේවාව, පෙරහර සහ වර්තමාන පූජා සම්ප්‍රදාය.',
     desc_en: 'Living pilgrimage circuits, liturgical thevava, and annual festival traditions.',
+    desc_ta: 'தற்போதைய புனித யாத்திரைகள், தேவா வழிபாடுகள் மற்றும் வருடாந்தப் பெரஹெரா மரபுகள்.',
   },
   folklore: {
     si: 'ප්‍රාදේශීය ජනප්‍රවාද',
     en: 'Local Folklore',
+    ta: 'நாட்டுப்புற மரபு',
     color: 'var(--tier-folklore)',
     desc_si: 'විහාර පුරාවෘත්ත සහ ගම්මැදි මතක සටහන්; මූලාශ්‍රයට ආරෝපිතය.',
     desc_en: 'Regional legends and village memory, always attributed to their recorded source.',
+    desc_ta: 'கிராமப்புற நினைவுகள் மற்றும் வட்டார மரபுகள்; எப்போதும் மூலத்துடன் இணைக்கப்பட்டவை.',
   },
 };
 
-export const PRECISION_LABELS: Record<CoordPrecision, { si: string; en: string }> = {
-  exact: { si: 'නිශ්චිත ස්ථානය', en: 'Exact monument/sanctuary' },
-  complex: { si: 'පුරාවිද්‍යා සංකීර්ණය', en: 'Archaeological complex' },
-  approximate_zone: { si: 'ආසන්න කලාපය (නිශ්චිත බිම තහවුරු නැත)', en: 'Approximate zone (unfixed plot)' },
+export const PRECISION_LABELS: Record<CoordPrecision, { si: string; en: string; ta: string }> = {
+  exact: { si: 'නිශ්චිත ස්ථානය', en: 'Exact monument/sanctuary', ta: 'துல்லியமான இடம்' },
+  complex: { si: 'පුරාවිද්‍යා සංකීර්ණය', en: 'Archaeological complex', ta: 'தொல்லியல் வளாகம்' },
+  approximate_zone: {
+    si: 'ආසන්න කලාපය (නිශ්චිත බිම තහවුරු නැත)',
+    en: 'Approximate zone (unfixed plot)',
+    ta: 'தோராயமான பகுதி (உறுதிப்படுத்தப்படாத இடம்)',
+  },
 };
 
-export const CATEGORY_LABELS: Record<SiteCategory, { si: string; en: string }> = {
-  sacred_site: { si: 'පූජාස්ථානය', en: 'Sacred Site' },
-  capital: { si: 'පුරාණ අගනුවර', en: 'Ancient Capital' },
-  monument: { si: 'ස්තූපය / ස්මාරකය', en: 'Monument / Stūpa' },
-  inscription: { si: 'ශිලා ලේඛන ස්ථානය', en: 'Epigraphic Site' },
-  forest_monastery: { si: 'වනවාසී ආරණ්‍යය', en: 'Forest Monastery' },
-  prehistory: { si: 'ප්‍රාග්-ඓතිහාසික කැණීම', en: 'Prehistoric Site' },
-  hydraulic: { si: 'පුරාණ වාරි කර්මාන්තය', en: 'Ancient Hydraulic' },
+export const CATEGORY_LABELS: Record<SiteCategory, { si: string; en: string; ta: string }> = {
+  sacred_site: { si: 'පූජාස්ථානය', en: 'Sacred Site', ta: 'புனிதத் தலம்' },
+  capital: { si: 'පුරාණ අගනුවර', en: 'Ancient Capital', ta: 'பண்டைய தலைநகர்' },
+  monument: { si: 'ස්තූපය / ස්මාරකය', en: 'Monument / Stūpa', ta: 'நினைவுச்சின்னம் / தூபி' },
+  inscription: { si: 'ශිලා ලේඛන ස්ථානය', en: 'Epigraphic Site', ta: 'கல்வெட்டுத் தலம்' },
+  forest_monastery: { si: 'වනවාසී ආරණ්‍යය', en: 'Forest Monastery', ta: 'வன மடாலயம்' },
+  prehistory: { si: 'ප්‍රාග්-ඓතිහාසික කැණීම', en: 'Prehistoric Site', ta: 'தொல்வரலாற்று அகழ்வாய்வு' },
+  hydraulic: { si: 'පුරාණ වාරි කර්මාන්තය', en: 'Ancient Hydraulic', ta: 'பண்டைய நீர்ப்பாசனம்' },
 };
 
 export const CONCEPT_LABELS: Record<string, { si: string; en: string; pi: string }> = {
@@ -255,23 +356,32 @@ export const CONCEPT_LABELS: Record<string, { si: string; en: string; pi: string
   kamma: { si: 'කර්මය', en: 'Kamma', pi: 'කම්ම' },
 };
 
-// Concise cartographic plate labels for island-level readability (full formal titles live in the Monograph Sheet)
-export const SHORT_MAP_LABELS: Record<string, { si: string; en: string }> = {
-  lk_nagadipa: { si: 'නාගදීපය', en: 'Nāgadīpa' },
-  lk_anuradhapura: { si: 'අනුරාධපුරය', en: 'Anurādhapura' },
-  lk_seruwila: { si: 'සේරුවිල', en: 'Seruwila' },
-  lk_sigiriya: { si: 'සීගිරිය', en: 'Sigiriya' },
-  lk_dalada_maligawa: { si: 'මහනුවර', en: 'Kandy' },
-  lk_kelaniya: { si: 'කැලණිය', en: 'Kelaniya' },
-  lk_dighavapi: { si: 'දීඝවාපිය', en: 'Dīghavāpi' },
-  lk_sri_pada: { si: 'ශ්‍රී පාදය', en: 'Sri Pada' },
-  lk_kataragama: { si: 'කතරගම', en: 'Kataragama' },
-  lk_mahiyangana: { si: 'මහියංගණය', en: 'Mahiyaṅgaṇa' },
-  lk_mihintale: { si: 'මිහින්තලය', en: 'Mihintale' },
-  lk_polonnaruwa: { si: 'පොළොන්නරුව', en: 'Polonnaruwa' },
-  lk_polonnaruwa_gal_vihara: { si: 'ගල් විහාරය', en: 'Gal Vihāra' },
+export const SHORT_MAP_LABELS: Record<string, { si: string; en: string; ta: string }> = {
+  lk_nagadipa: { si: 'නාගදීපය', en: 'Nāgadīpa', ta: 'நாகதீபம்' },
+  lk_anuradhapura: { si: 'අනුරාධපුරය', en: 'Anurādhapura', ta: 'அநுராதபுரம்' },
+  lk_seruwila: { si: 'සේරුවිල', en: 'Seruwila', ta: 'செருவில' },
+  lk_sigiriya: { si: 'සීගිරිය', en: 'Sigiriya', ta: 'சிகிரியா' },
+  lk_dalada_maligawa: { si: 'මහනුවර', en: 'Kandy', ta: 'கண்டி' },
+  lk_kelaniya: { si: 'කැලණිය', en: 'Kelaniya', ta: 'களனி' },
+  lk_dighavapi: { si: 'දීඝවාපිය', en: 'Dīghavāpi', ta: 'தீகவாபி' },
+  lk_sri_pada: { si: 'ශ්‍රී පාදය', en: 'Sri Pada', ta: 'சிவனொளிபாதம்' },
+  lk_kataragama: { si: 'කතරගම', en: 'Kataragama', ta: 'கதிர்காமம்' },
+  lk_mahiyangana: { si: 'මහියංගණය', en: 'Mahiyaṅgaṇa', ta: 'மஹியங்கனை' },
+  lk_mihintale: { si: 'මිහින්තලය', en: 'Mihintale', ta: 'மிஹிந்தலை' },
+  lk_polonnaruwa: { si: 'පොළොන්නරුව', en: 'Polonnaruwa', ta: 'பொலன்னறுவை' },
+  lk_polonnaruwa_gal_vihara: { si: 'ගල් විහාරය', en: 'Gal Vihāra', ta: 'கல் விகாரை' },
+  lk_velgam_vehera: { si: 'වෙල්ගම් වෙහෙර', en: 'Velgam Vehera', ta: 'வெல்கம் விகாரை' },
+  lk_mantai: { si: 'මාන්තොට', en: 'Mantai', ta: 'மாதோட்டம்' },
 };
 
-export function pickText(lang: Lang, si: string, en: string): string {
-  return lang === 'si' ? si : en;
+export function pickText(lang: Lang, si: string, en: string, ta?: string): string {
+  if (lang === 'si') return si;
+  if (lang === 'ta') return ta || en;
+  return en;
+}
+
+export function pickSiteName(lang: Lang, site: Pick<AtlasSite, 'name_si' | 'name_en' | 'name_ta'>): string {
+  if (lang === 'si') return site.name_si;
+  if (lang === 'ta') return site.name_ta || site.name_en;
+  return site.name_en;
 }
