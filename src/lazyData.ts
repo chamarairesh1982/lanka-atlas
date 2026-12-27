@@ -2,6 +2,7 @@ import type {
   AranyaDirectoryData,
   DistrictsGeoJSON,
   EvidenceLabData,
+  HistoricalTimelineData,
   RegionalProfilesData,
 } from './types';
 
@@ -9,6 +10,7 @@ let geoCache: Promise<DistrictsGeoJSON> | null = null;
 let aranyaCache: Promise<AranyaDirectoryData> | null = null;
 let profilesCache: Promise<RegionalProfilesData> | null = null;
 let labCache: Promise<EvidenceLabData> | null = null;
+let timelineCache: Promise<HistoricalTimelineData> | null = null;
 
 function shardUrl(filename: string): string {
   const base = import.meta.env.BASE_URL || './';
@@ -39,4 +41,9 @@ export function loadRegionalProfiles(): Promise<RegionalProfilesData> {
 export function loadEvidenceLab(): Promise<EvidenceLabData> {
   if (!labCache) labCache = fetchJson<EvidenceLabData>('evidence-lab.json');
   return labCache;
+}
+
+export function loadHistoricalTimeline(): Promise<HistoricalTimelineData> {
+  if (!timelineCache) timelineCache = fetchJson<HistoricalTimelineData>('historical-timeline.json');
+  return timelineCache;
 }

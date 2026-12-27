@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "regions_note_si": "රජරට, මායා රට සහ රුහුණු රට යන ත්‍රිසිංහල සාම්ප්‍රදායික කලාප සීමා යුගයෙන් යුගයට වෙනස් විය. මෙහි දැක්වෙන දිස්ත්‍රික් සමූහකරණය පැහැදිලි ඓතිහාසික දිශානතියක් සඳහා වූ සංස්කාරක අනුමානයකි.",
+  "regions_note_en": "Traditional Tri-Siṃhala divisions (Rajarata, Māyāraṭa, Ruhuṇa) shifted across centuries. Grouping modern districts provides approximate historical orientation, not rigid ancient political borders.",
+  "regions": [
+    {
+      "id": "rajarata",
+      "name_si": "රජරට (පිහිටි රට)",
+      "name_en": "Rajarata (Pihiṭi Raṭa)",
+      "color": "#9a3e28",
+      "district_ids": [
+        "anuradhapura",
+        "polonnaruwa",
+        "jaffna",
+        "kilinochchi",
+        "mannar",
+        "vavuniya",
+        "mullaitivu",
+        "trincomalee",
+        "puttalam",
+        "matale"
+      ]
+    },
+    {
+      "id": "mayarata",
+      "name_si": "මායා රට",
+      "name_en": "Māyāraṭa",
+      "color": "#1f6b63",
+      "district_ids": [
+        "colombo",
+        "gampaha",
+        "kalutara",
+        "kandy",
+        "nuwara_eliya",
+        "kegalle",
+        "kurunegala",
+        "ratnapura"
+      ]
+    },
+    {
+      "id": "ruhuna",
+      "name_si": "රුහුණු රට",
+      "name_en": "Ruhuṇa (Rohana)",
+      "color": "#94631e",
+      "district_ids": [
+        "galle",
+        "matara",
+        "hambantota",
+        "monaragala",
+        "badulla",
+        "ampara",
+        "batticaloa"
+      ]
+    }
+  ],
+  "reigns": [
+    {
+      "id": "reign_prehistory",
+      "period_si": "ක්‍රි.පූ. 48,000 – 400",
+      "period_en": "48,000 BP – 400 BCE",
+      "title_si": "ප්‍රාග්-ඓතිහාසික ලෙන් හා මුල් යකඩ යුගය",
+      "title_en": "Pleistocene Caves & Early Iron Age",
+      "capital_id": "lk_anuradhapura",
+      "era_filter": "prehistory",
+      "highlight_site_ids": [
+        "lk_fahien_lena",
+        "lk_batadombalena",
+        "lk_belilena",
+        "lk_ibbankatuwa",
+        "lk_pomparippu",
+        "lk_anuradhapura"
+      ],
+      "summary_si": "ෆාහියන් ලෙන, බටදොඹලෙන හා කිතුල්ගල ලෙන්වල ප්ලයිස්ටොසීන මානව ජනාවාස, ඉබ්බන්කටුව මහශිලා සුසාන සහ අනුරාධපුර ඇතුළු නුවර ක්‍රි.පූ. 4 වැනි සියවසේ මුල් බ්‍රාහ්මී වළං කැබලි.",
+      "summary_en": "Late Pleistocene rainforest occupation at Fa-Hien Lena and Batadombalena, Iron Age megalithic tombs at Ibbankatuwa, and 4th-c. BCE Brāhmī potsherds at Anurādhapura Citadel."
+    },
+    {
+      "id": "reign_devanampiya_tissa",
+      "period_si": "ක්‍රි.පූ. 3 වැනි සියවස",
+      "period_en": "3rd Century BCE · Devānampiya Tissa",
+      "title_si": "මහින්දාගමනය, මහාවිහාරය හා ශ්‍රී මහා බෝධිය",
+      "title_en": "Mahinda's Mission, Mahāvihāra & Sacred Bodhi",
+      "capital_id": "lk_anuradhapura",
+      "era_filter": "early_anuradhapura",
+      "highlight_site_ids": [
+        "lk_mihintale",
+        "lk_anuradhapura",
+        "lk_mahavihara",
+        "lk_thuparama",
+        "lk_dambakola_patuna",
+        "lk_sri_maha_bodhi",
+        "lk_tissa_wewa",
+        "lk_rajagala"
+      ],
+      "summary_si": "මිහින්තලයේ මිහිඳු හිමි හමුවීම, මහාමේඝවනය පූජාව, ථූපාරාමය, සංඝමිත්තා තෙරණිය සමඟ බෝධි ශාඛාව වැඩමවීම සහ තිසා වැව ඉදිකිරීම.",
+      "summary_en": "Establishment of the Sāsana at Mihintale, gift of Mahāmeghavana, Thūpārāma stūpa, arrival of the Bodhi branch via Jambukola, and early Brāhmī cave donations."
+    },
+    {
+      "id": "reign_dutthagamani",
+      "period_si": "ක්‍රි.පූ. 2 වැනි සියවස",
+      "period_en": "2nd Century BCE · Kākavaṇṇatissa & Duṭṭhagāmaṇi",
+      "title_si": "මාගම සිට අනුරාධපුර මහාථූපය දක්වා",
+      "title_en": "From Māgama (Ruhuṇa) to the Great Stūpa",
+      "capital_id": "lk_anuradhapura",
+      "era_filter": "early_anuradhapura",
+      "highlight_site_ids": [
+        "lk_magama",
+        "lk_seruwila",
+        "lk_situlpahuwa",
+        "lk_mirisavetiya",
+        "lk_lovamahapaya",
+        "lk_ruwanwelisaya",
+        "lk_dighavapi"
+      ],
+      "summary_si": "රුහුණු මාගම හා සේරුවිල අනුග්‍රහයෙන් පසු අනුරාධපුරයේ මිරිසවැටිය, ලෝවාමහාපාය සහ රුවන්වැලි මහා සෑය ඉදිකිරීම.",
+      "summary_en": "Southern patronage in Māgama, Situlpahuwa, and Seruwila culminating in Mirisavetiya, Lovamahāpāya, and the Great Stūpa (Ruwanwelisaya) in Anurādhapura."
+    },
+    {
+      "id": "reign_vattagamani",
+      "period_si": "ක්‍රි.පූ. 1 වැනි සියවස",
+      "period_en": "1st Century BCE · Vaṭṭagāmaṇi Abhaya",
+      "title_si": "අලුවිහාර ත්‍රිපිටක ග්‍රන්ථාරූඪය හා අභයගිරිය",
+      "title_en": "Writing of the Tipiṭaka & Founding of Abhayagiri",
+      "capital_id": "lk_anuradhapura",
+      "era_filter": "early_anuradhapura",
+      "highlight_site_ids": [
+        "lk_aluvihara",
+        "lk_abhayagiri",
+        "lk_dambulla",
+        "lk_vallipuram"
+      ],
+      "summary_si": "මුඛ පරම්පරාගත පාලි ත්‍රිපිටකය පුස්කොළ පොත්වල ලේඛනගත කිරීම (මහාවංසය 33.100–101) සහ අභයගිරි විහාරය පිහිටුවීම.",
+      "summary_en": "Commitment of the Pāli Tipiṭaka and commentaries to palm-leaf manuscripts at Aluvihāra, alongside the founding of the Abhayagiri monastic complex."
+    },
+    {
+      "id": "reign_classic_hydraulic",
+      "period_si": "ක්‍රි.ව. 3 – 5 සියවස්",
+      "period_en": "3rd–5th Century CE · Mahāsena, Dhātusena & Kassapa I",
+      "title_si": "මහා වාරි ශිෂ්ටාචාරය, ජේතවනය හා සීගිරිය",
+      "title_en": "Great Reservoirs, Faxian's Visit & Sigiriya",
+      "capital_id": "lk_sigiriya",
+      "era_filter": "classic_kingdoms",
+      "highlight_site_ids": [
+        "lk_jetavana",
+        "lk_minneriya",
+        "lk_tonigala",
+        "lk_kala_wewa",
+        "lk_yoda_ela",
+        "lk_sigiriya",
+        "lk_abhayagiri"
+      ],
+      "summary_si": "මින්නේරිය හා කලාවැව-යෝධ ඇළ වාරි විශ්මයන්, තෝනිගල 4 වැනි සියවසේ ලිපිය, 5 වැනි සියවසේ ෆාහියන් වාර්තාව සහ කාශ්‍යප I රජුගේ සීගිරිය.",
+      "summary_en": "Monumental dry-zone irrigation (Minneriya, Kalāwewa, 87 km Jaya Ganga), Tonigala guild inscription, Faxian's eyewitness stay at Abhayagiri, and Kassapa I's Sigiriya citadel."
+    },
+    {
+      "id": "reign_polonnaruwa",
+      "period_si": "ක්‍රි.ව. 11 – 12 සියවස්",
+      "period_en": "11th–12th Century CE · Vijayabāhu I & Parākramabāhu I",
+      "title_si": "පොළොන්නරු රාජධානිය, කතිකාවත හා පරාක්‍රම සමුද්‍රය",
+      "title_en": "Polonnaruwa Renaissance, Katikāvata & Parākrama Samudra",
+      "capital_id": "lk_polonnaruwa",
+      "era_filter": "medieval_to_living",
+      "highlight_site_ids": [
+        "lk_polonnaruwa",
+        "lk_polonnaruwa_gal_vihara",
+        "lk_parakrama_samudra",
+        "lk_dimbulagala",
+        "lk_ambagamuwa",
+        "lk_padaviya"
+      ],
+      "summary_si": "විජයබාහු I අඹගමුව ශිලා ලිපිය, පරාක්‍රමබාහු I ගල් විහාර කතිකාවත, දිඹුලාගල සංඝ සමගිය සහ පරාක්‍රම සමුද්‍රය.",
+      "summary_en": "Vijayabāhu I's Ambagamuwa inscription, Parākramabāhu I's Gal Vihāra disciplinary charter (Katikāvata), Dimbulagala forest-monk leadership, and Parākrama Samudra."
+    },
+    {
+      "id": "reign_dambadeniya_kotte",
+      "period_si": "ක්‍රි.ව. 13 – 15 සියවස්",
+      "period_en": "13th–15th Century CE · Dambadeniya to Kotte",
+      "title_si": "දළදා ගමන, පන්සිය පනස් ජාතකය හා පිරිවෙන් යුගය",
+      "title_en": "Tooth Relic Shift, Sinhala Jātaka & Pirivena Age",
+      "capital_id": "lk_kotte",
+      "era_filter": "medieval_to_living",
+      "highlight_site_ids": [
+        "lk_beligala",
+        "lk_dambadeniya",
+        "lk_yapahuwa",
+        "lk_kurunegala",
+        "lk_gampola",
+        "lk_kotte"
+      ],
+      "summary_si": "බෙලිගල, දඹදෙණිය, යාපහුව, කුරුණෑගල (550 ජාතක පරිවර්තනය), ගම්පොළ (1344 ලංකාතිලක ලිපිය) සහ කෝට්ටේ සාහිත්‍ය යුගය.",
+      "summary_en": "Southwest capital migrations through Beligala, Dambadeniya, Yapahuwa, Kurunegala (550 Sinhala Jātaka translation), Gampola (1344 bilingual inscription), and Kotte."
+    },
+    {
+      "id": "reign_kandy_living",
+      "period_si": "ක්‍රි.ව. 16 සියවස – වර්තමානය",
+      "period_en": "16th Century – Present · Kandy & Living Sangha",
+      "title_si": "මහනුවර ශ්‍රී දළදා මාලිගාව හා ජීවමාන සම්ප්‍රදාය",
+      "title_en": "Kandyan Sanctuary & Living Island Heritage",
+      "capital_id": "lk_dalada_maligawa",
+      "era_filter": "medieval_to_living",
+      "highlight_site_ids": [
+        "lk_delgamuwa",
+        "lk_dalada_maligawa",
+        "lk_sri_pada",
+        "lk_kelaniya",
+        "lk_kataragama",
+        "lk_dambulla"
+      ],
+      "summary_si": "දෙල්ගමුවේ සිට මහනුවරට දළදා වැඩමවීම, දළදා තේවාව, ශ්‍රී පාද හා සොළොස්මස්ථාන වන්දනාව සහ දිවයින පුරා 617 ආරණ්‍ය හා විහාර පද්ධතිය.",
+      "summary_en": "Transfer from Delgamuwa to Kandy's Daladā Māligāwa, living liturgical traditions, Solosmasthana pilgrimage, and Sri Lanka's modern temple and 617 Arañña network."
+    }
+  ]
+}

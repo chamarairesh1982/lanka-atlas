@@ -11,11 +11,13 @@
     "primary_citations": 82,
     "evidence_lab_audits": 6,
     "regional_profiles": 61,
+    "timeline_reigns": 8,
+    "epigraphy_specimens": 10,
     "mahavamsa_linked_sites": 17,
     "ontology_linked_sites": 60,
     "temple_directory_rows": 12377,
     "aranya_directory_rows": 617,
-    "aranya_geocoded_rows": 13,
+    "aranya_geocoded_rows": 14,
     "claims_by_tier": {
       "epigraphy": 31,
       "chronicle": 34,
@@ -24,12 +26,13 @@
     }
   },
   "files": {
-    "atlas-sites.json": "0eae1d8f69b8b951b8a966932e64c2343dbae55d05a93b0f2ee1be2e0303ad46",
+    "atlas-sites.json": "4746cdfa4eff990498b6d9d8222a1bcebddc75a68cb36313c7a0541901293e62",
     "atlas-routes.json": "9983d1cacb86eb4f036137a99dd5fdeee661b31eb21bce6c5e1890b3ac7cc979",
     "districts-summary.json": "8b84eae4b41951281edf824162fbec6474de811cc578d86771c4679ada696f48",
     "sri-lanka-districts.geo.json": "ef37b2c4cba7ca80a18d1b5f2dd89c31b521bf11fe0a4320b55aad4d08611dc4",
-    "aranya-directory.json": "f0e85a8a18fb879f66a560db741bf63914114aa7f2dfff0b9b225b726ea0acec",
+    "aranya-directory.json": "fea823304be718877789f0fc13c7aadbbfb49cdd881e5fb29073a7d7ff68175b",
     "regional-profiles.json": "a7171648656007f021ca18c24c63b52a5e4de941fe83a39c36885fd3e9ef9a34",
-    "evidence-lab.json": "785e853f205ae8b2b52a6811bc668a1d0b2dea4e7e1769fbd46b2caab8af24a1"
+    "evidence-lab.json": "785e853f205ae8b2b52a6811bc668a1d0b2dea4e7e1769fbd46b2caab8af24a1",
+    "historical-timeline.json": "5aff2d83b329fed638b23afde11f6591f3b496e89de795eefc1ffbc1be961c9e"
   }
 }

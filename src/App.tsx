@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
+  Crown,
   FlaskConical,
   Info,
   Layers,
   List,
+  LocateFixed,
   Map as MapIcon,
   Moon,
   Route as RouteIcon,
@@ -27,6 +29,7 @@ import {
   loadAranyaDirectory,
   loadDistrictsGeoJSON,
   loadEvidenceLab,
+  loadHistoricalTimeline,
   loadRegionalProfiles,
 } from './lazyData';
 import type {
@@ -37,6 +40,7 @@ import type {
   EraId,
   EvidenceLabData,
   EvidenceTier,
+  HistoricalTimelineData,
   Lang,
   RegionalProfilesData,
   SacredRoute,
@@ -49,8 +53,10 @@ import { SvgAtlasView } from './SvgAtlasView';
 import { SiteInspector } from './SiteInspector';
 import { DistrictPanel } from './DistrictPanel';
 import { AranyaDrawer } from './AranyaDrawer';
+import { NearbyDrawer } from './NearbyDrawer';
 import { EvidenceLabDrawer } from './EvidenceLabDrawer';
 import { RouteBar } from './RouteBar';
+import { TimelineBar } from './TimelineBar';
 import { AboutModal } from './AboutModal';
 
 const ERA_ORDER: EraId[] = [
@@ -138,6 +144,10 @@ export function App() {
   const [showJourneys, setShowJourneys] = useState(false);
   const [showDistricts, setShowDistricts] = useState(initial.showDistricts);
   const [showAranya, setShowAranya] = useState(false);
+  const [showNearby, setShowNearby] = useState(false);
+  const [showTimeline, setShowTimeline] = useState(false);
+  const [reignIdx, setReignIdx] = useState(1);
+  const [showRegions, setShowRegions] = useState(false);
   const [showLab, setShowLab] = useState(initial.showLab);
   const [showAbout, setShowAbout] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
@@ -147,6 +157,7 @@ export function App() {
   const [aranyaDir, setAranyaDir] = useState<AranyaDirectoryData | null>(null);
   const [regionalProfiles, setRegionalProfiles] = useState<RegionalProfilesData | null>(null);
   const [evidenceLab, setEvidenceLab] = useState<EvidenceLabData | null>(null);
+  const [timelineData, setTimelineData] = useState<HistoricalTimelineData | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const t = UI_STRINGS[lang];
@@ -179,12 +190,19 @@ export function App() {
     }
   }, [lang, viewMode, era, tier, districtId, activeRoute, routeStopIdx, selectedSite, showLab]);
 
-  // Lazy-load GeoJSON polygons when Districts mode or 2D SVG Plate is activated
+  // Lazy-load GeoJSON polygons when Districts, Tripartite Regions, or 2D SVG Plate is activated
   useEffect(() => {
-    if ((showDistricts || viewMode === 'svg') && !districtsGeo) {
+    if ((showDistricts || showRegions || viewMode === 'svg') && !districtsGeo) {
       loadDistrictsGeoJSON().then(setDistrictsGeo).catch(() => {});
     }
-  }, [showDistricts, viewMode, districtsGeo]);
+  }, [showDistricts, showRegions, viewMode, districtsGeo]);
+
+  // Lazy-load Historical Timeline & Tripartite Regions when activated
+  useEffect(() => {
+    if ((showTimeline || showRegions) && !timelineData) {
+      loadHistoricalTimeline().then(setTimelineData).catch(() => {});
+    }
+  }, [showTimeline, showRegions, timelineData]);
 
   // Lazy-load 617 Araññas + 61 Regional Profiles when Living Directory opens
   useEffect(() => {
@@ -267,6 +285,11 @@ export function App() {
 
   const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all';
   const hasRightSheet = Boolean(selectedSite) || showLab;
+  const highlightSiteIds = useMemo(() => {
+    if (!showTimeline || !timelineData) return null;
+    const reign = timelineData.reigns[reignIdx];
+    return reign ? new Set(reign.highlight_site_ids) : null;
+  }, [showTimeline, timelineData, reignIdx]);
 
   const handleLaunchRoute = useCallback((route: SacredRoute) => {
     setEra('all');
@@ -341,12 +364,15 @@ export function App() {
           <MapView
             sites={filteredSites}
             districtsGeo={districtsGeo}
+            historicalRegions={timelineData?.regions ?? null}
+            highlightSiteIds={highlightSiteIds}
             focusCoord={focusCoord}
             selectedSite={selectedSite}
             selectedDistrictId={districtId}
             activeRoute={activeRoute}
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
+            showRegions={showRegions}
             lang={lang}
             theme={theme}
             onSelectSite={handleSelectSite}
@@ -359,11 +385,13 @@ export function App() {
           <SvgAtlasView
             sites={filteredSites}
             districtsGeo={districtsGeo}
+            historicalRegions={timelineData?.regions ?? null}
             selectedSite={selectedSite}
             selectedDistrictId={districtId}
             activeRoute={activeRoute}
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
+            showRegions={showRegions}
             lang={lang}
             onSelectSite={handleSelectSite}
             onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
@@ -446,12 +474,13 @@ export function App() {
           </button>
         </div>
 
-        <div className="explorer-strip" role="toolbar" aria-label={t.routesTitle}>
+        <div className="explorer-strip is-four" role="toolbar" aria-label={t.routesTitle}>
           <button
             type="button"
             className={`explorer-pill${showJourneys || Boolean(activeRoute) ? ' is-active' : ''}`}
             onClick={() => {
               setShowJourneys((v) => !v);
+              setShowTimeline(false);
               setShowFilters(false);
             }}
           >
@@ -460,10 +489,25 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`explorer-pill${showTimeline ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowTimeline((v) => !v);
+              setActiveRoute(null);
+              setShowJourneys(false);
+              setShowFilters(false);
+            }}
+          >
+            <Crown size={13} />
+            <span>{t.timelineBtn}</span>
+          </button>
+          <button
+            type="button"
             className={`explorer-pill${showDistricts ? ' is-active' : ''}`}
             onClick={() => {
               setShowDistricts((v) => !v);
               setShowAranya(false);
+              setShowNearby(false);
+              setShowRegions(false);
               setShowFilters(false);
             }}
           >
@@ -476,6 +520,7 @@ export function App() {
             onClick={() => {
               setShowAranya((v) => !v);
               setShowDistricts(false);
+              setShowNearby(false);
               setShowFilters(false);
             }}
           >
@@ -604,6 +649,18 @@ export function App() {
         <div className="util-group">
           <button
             type="button"
+            className={`util-btn${showNearby ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowNearby((v) => !v);
+              setShowDistricts(false);
+              setShowAranya(false);
+            }}
+            title={t.nearbyTitle}
+          >
+            <LocateFixed size={13} /> <span>{t.nearbyBtn}</span>
+          </button>
+          <button
+            type="button"
             className={`util-btn${showLab ? ' is-active' : ''}`}
             onClick={() => {
               setShowLab((v) => !v);
@@ -641,8 +698,8 @@ export function App() {
         </div>
       </div>
 
-      {/* Left Drawers: 25 Districts OR Living Directory (617 Araññas + 61 Profiles) */}
-      {showDistricts && !showAranya && (
+      {/* Left Drawers: 25 Districts, Living Directory, OR Nearby Sites */}
+      {showDistricts && !showAranya && !showNearby && (
         <DistrictPanel
           districts={ATLAS_DISTRICTS}
           reconciliation={DISTRICT_RECONCILIATION}
@@ -662,6 +719,15 @@ export function App() {
           lang={lang}
           onFocusCoordinate={handleFocusAranyaCoord}
           onClose={() => setShowAranya(false)}
+        />
+      )}
+
+      {showNearby && (
+        <NearbyDrawer
+          sites={ATLAS_SITES}
+          lang={lang}
+          onSelectSite={handleSelectSite}
+          onClose={() => setShowNearby(false)}
         />
       )}
 
@@ -721,6 +787,23 @@ export function App() {
             }}
             onTogglePlay={() => setIsRoutePlaying((p) => !p)}
             onClose={handleClearRoute}
+          />
+        ) : showTimeline ? (
+          <TimelineBar
+            timeline={timelineData}
+            reignIndex={reignIdx}
+            showRegions={showRegions}
+            lang={lang}
+            onChangeReign={setReignIdx}
+            onToggleRegions={() => {
+              setShowRegions((v) => !v);
+              setShowDistricts(false);
+            }}
+            onSelectSiteId={handleLocateFromLab}
+            onClose={() => {
+              setShowTimeline(false);
+              setShowRegions(false);
+            }}
           />
         ) : (
           <nav className="era-dock" aria-label={t.erasTitle}>

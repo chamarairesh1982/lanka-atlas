@@ -123,4 +123,20 @@ describe('Lanka Atlas v1.0 data integrity & filtering', () => {
     assert.equal(ATLAS_MANIFEST.counts.regional_profiles, 61);
     assert.equal(ATLAS_MANIFEST.counts.evidence_lab_audits, 6);
   });
+
+  it('verifies v2.0 Historical Timeline, Tripartite Regions, 10 Epigraphy specimens, and PWA/SEO assets', () => {
+    const timeline = loadData('historical-timeline.json');
+    assert.equal(timeline.regions.length, 3);
+    assert.equal(timeline.reigns.length, 8);
+    const covered = new Set(timeline.regions.flatMap((r: { district_ids: string[] }) => r.district_ids));
+    assert.equal(covered.size, 25);
+
+    const epigraphyCount = ATLAS_SITES.filter((s) => Boolean(s.epigraphy_excerpt)).length;
+    assert.equal(epigraphyCount, 10);
+
+    for (const pubFile of ['sw.js', 'manifest.webmanifest', 'icon.svg', 'og-card.svg', 'robots.txt', 'sitemap.xml']) {
+      assert.ok(fs.existsSync(path.join(rootDir, 'public', pubFile)), `Missing public/${pubFile}`);
+    }
+    assert.ok(fs.existsSync(path.join(rootDir, 'worker', 'mcp-worker.mjs')));
+  });
 });

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Link2, PenLine, X } from 'lucide-react';
+import { ArrowUpRight, Check, Link2, Navigation, PenLine, X } from 'lucide-react';
 import type { AtlasSite, Lang } from './types';
 import { DISTRICT_BY_ID, buildContributeIssueUrl } from './data';
+import { googleMapsDirectionsUrl, osmDirectionsUrl } from './geoUtils';
 import {
   CATEGORY_LABELS,
   CONCEPT_LABELS,
@@ -102,6 +103,21 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
           </div>
         </div>
 
+        {site.epigraphy_excerpt && (
+          <section className="epigraphy-specimen">
+            <div className="specimen-head">
+              <span className="specimen-script">
+                ◆ {pickText(lang, site.epigraphy_excerpt.script_si, site.epigraphy_excerpt.script_en)}
+              </span>
+              <span className="specimen-id">{site.epigraphy_excerpt.source_id}</span>
+            </div>
+            <blockquote className="specimen-phrase">“{site.epigraphy_excerpt.phrase}”</blockquote>
+            <p className="specimen-gloss">
+              {pickText(lang, site.epigraphy_excerpt.gloss_si, site.epigraphy_excerpt.gloss_en)}
+            </p>
+          </section>
+        )}
+
         <section>
           <h3 className="ledger-heading">{t.evidenceReceipts}</h3>
           <div className="ledger-list">
@@ -170,6 +186,29 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
         )}
 
         <section className="monograph-footer-block monograph-links-col">
+          {site.coord_precision !== 'approximate_zone' && (
+            <div className="directions-row">
+              <span className="directions-label">
+                <Navigation size={12} /> {t.directionsLabel}:
+              </span>
+              <a
+                href={osmDirectionsUrl(site.lat, site.lng)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footnote-link"
+              >
+                OpenStreetMap <ArrowUpRight size={11} />
+              </a>
+              <a
+                href={googleMapsDirectionsUrl(site.lat, site.lng)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footnote-link"
+              >
+                Google Maps <ArrowUpRight size={11} />
+              </a>
+            </div>
+          )}
           {site.mahavamsa_id && (
             <a
               href={`https://chamarairesh1982.github.io/mahavamsa-graph/#${encodeURIComponent(site.mahavamsa_id)}`}

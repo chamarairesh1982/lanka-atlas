@@ -1,16 +1,25 @@
 import { useMemo } from 'react';
-import type { AtlasSite, DistrictGeoFeature, DistrictsGeoJSON, Lang, SacredRoute } from './types';
+import type {
+  AtlasSite,
+  DistrictGeoFeature,
+  DistrictsGeoJSON,
+  HistoricalRegion,
+  Lang,
+  SacredRoute,
+} from './types';
 import { ANURADHAPURA_PRECINCT_IDS, SITE_BY_ID } from './data';
 import { SHORT_MAP_LABELS, TIER_META, pickText } from './strings';
 
 interface SvgAtlasViewProps {
   sites: AtlasSite[];
   districtsGeo: DistrictsGeoJSON | null;
+  historicalRegions: HistoricalRegion[] | null;
   selectedSite: AtlasSite | null;
   selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
   activeStopIndex: number;
   showDistricts: boolean;
+  showRegions: boolean;
   lang: Lang;
   onSelectSite: (site: AtlasSite) => void;
   onSelectDistrict: (districtId: string) => void;
@@ -73,15 +82,26 @@ const SVG_LABEL_PLACEMENT: Record<
 export function SvgAtlasView({
   sites,
   districtsGeo,
+  historicalRegions,
   selectedSite,
   selectedDistrictId,
   activeRoute,
   activeStopIndex,
   showDistricts,
+  showRegions,
   lang,
   onSelectSite,
   onSelectDistrict,
 }: SvgAtlasViewProps) {
+  const regionColorByDist = useMemo(() => {
+    const map = new Map<string, string>();
+    if (historicalRegions) {
+      for (const reg of historicalRegions) {
+        for (const dId of reg.district_ids) map.set(dId, reg.color);
+      }
+    }
+    return map;
+  }, [historicalRegions]);
   const districtPaths = useMemo(
     () =>
       (districtsGeo?.features ?? []).map((f) => ({
@@ -189,7 +209,12 @@ export function SvgAtlasView({
         <g>
           {districtPaths.map(({ id, props, d }) => {
             const isSelected = selectedDistrictId === id;
-            const fill = showDistricts ? choroplethFill(props.temple_directory_rows) : 'var(--paper-tint)';
+            const regColor = regionColorByDist.get(id);
+            const fill = showRegions && regColor
+              ? `color-mix(in srgb, ${regColor} 28%, var(--paper))`
+              : showDistricts
+                ? choroplethFill(props.temple_directory_rows)
+                : 'var(--paper-tint)';
             return (
               <path
                 key={id}

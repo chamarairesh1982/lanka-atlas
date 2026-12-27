@@ -2,19 +2,29 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Maximize2 } from 'lucide-react';
-import type { AtlasSite, DistrictsGeoJSON, Lang, SacredRoute, Theme } from './types';
+import type {
+  AtlasSite,
+  DistrictsGeoJSON,
+  HistoricalRegion,
+  Lang,
+  SacredRoute,
+  Theme,
+} from './types';
 import { ANURADHAPURA_PRECINCT_IDS, getRouteCoordinates } from './data';
 import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
 
 interface MapViewProps {
   sites: AtlasSite[];
   districtsGeo: DistrictsGeoJSON | null;
+  historicalRegions: HistoricalRegion[] | null;
+  highlightSiteIds: Set<string> | null;
   focusCoord: { lat: number; lng: number; label: string } | null;
   selectedSite: AtlasSite | null;
   selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
   activeStopIndex: number;
   showDistricts: boolean;
+  showRegions: boolean;
   lang: Lang;
   theme: Theme;
   onSelectSite: (site: AtlasSite) => void;
@@ -123,12 +133,15 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
 export function MapView({
   sites,
   districtsGeo,
+  historicalRegions,
+  highlightSiteIds,
   focusCoord,
   selectedSite,
   selectedDistrictId,
   activeRoute,
   activeStopIndex,
   showDistricts,
+  showRegions,
   lang,
   theme,
   onSelectSite,
@@ -214,35 +227,60 @@ export function MapView({
     };
 
     cleanup();
-    if (!showDistricts || !districtsGeo) return;
+    if ((!showDistricts && !showRegions) || !districtsGeo) return;
+
+    const regionColorByDist = new Map<string, string>();
+    if (showRegions && historicalRegions) {
+      for (const reg of historicalRegions) {
+        for (const dId of reg.district_ids) regionColorByDist.set(dId, reg.color);
+      }
+    }
+
+    const enrichedGeo = showRegions
+      ? {
+          ...districtsGeo,
+          features: districtsGeo.features.map((f) => ({
+            ...f,
+            properties: {
+              ...f.properties,
+              region_color: regionColorByDist.get(f.properties.id) ?? '#94631e',
+            },
+          })),
+        }
+      : districtsGeo;
 
     map.addSource(srcId, {
       type: 'geojson',
-      data: districtsGeo as unknown as GeoJSON.GeoJSON,
+      data: enrichedGeo as unknown as GeoJSON.GeoJSON,
     });
 
     map.addLayer({
       id: fillId,
       type: 'fill',
       source: srcId,
-      paint: {
-        'fill-color': [
-          'interpolate',
-          ['linear'],
-          ['get', 'temple_directory_rows'],
-          0,
-          theme === 'dark' ? '#25211c' : '#f2ead9',
-          150,
-          theme === 'dark' ? '#3d3326' : '#e3cea9',
-          500,
-          theme === 'dark' ? '#6b4c2d' : '#cf9c67',
-          950,
-          theme === 'dark' ? '#945232' : '#b4623e',
-          1600,
-          theme === 'dark' ? '#b85038' : '#8d3522',
-        ],
-        'fill-opacity': theme === 'dark' ? 0.52 : 0.56,
-      },
+      paint: showRegions
+        ? {
+            'fill-color': ['get', 'region_color'],
+            'fill-opacity': theme === 'dark' ? 0.34 : 0.28,
+          }
+        : {
+            'fill-color': [
+              'interpolate',
+              ['linear'],
+              ['get', 'temple_directory_rows'],
+              0,
+              theme === 'dark' ? '#25211c' : '#f2ead9',
+              150,
+              theme === 'dark' ? '#3d3326' : '#e3cea9',
+              500,
+              theme === 'dark' ? '#6b4c2d' : '#cf9c67',
+              950,
+              theme === 'dark' ? '#945232' : '#b4623e',
+              1600,
+              theme === 'dark' ? '#b85038' : '#8d3522',
+            ],
+            'fill-opacity': theme === 'dark' ? 0.52 : 0.56,
+          },
     });
 
     map.addLayer({
@@ -288,7 +326,16 @@ export function MapView({
       map.off('mouseleave', fillId, onLeave);
       cleanup();
     };
-  }, [showDistricts, districtsGeo, selectedDistrictId, theme, mapReady, onSelectDistrict]);
+  }, [
+    showDistricts,
+    showRegions,
+    historicalRegions,
+    districtsGeo,
+    selectedDistrictId,
+    theme,
+    mapReady,
+    onSelectDistrict,
+  ]);
 
   // Render route polyline layer
   useEffect(() => {
@@ -400,6 +447,7 @@ export function MapView({
       const isActiveStop =
         activeRoute && activeRoute.stops[activeStopIndex]?.site_id === site.id;
       const isLandmark = ANCHOR_LANDMARKS.has(site.id) && !showDistricts;
+      const isTimelineMatch = !highlightSiteIds || highlightSiteIds.has(site.id);
       const tierColor = TIER_META[site.primary_tier].color;
 
       const el = document.createElement('button');
@@ -411,6 +459,7 @@ export function MapView({
         site.coord_precision === 'approximate_zone' ? 'is-approx' : '',
         isActiveStop ? 'is-route-active' : '',
         isLandmark ? 'is-landmark' : '',
+        !isTimelineMatch ? 'is-dimmed' : '',
       ]
         .filter(Boolean)
         .join(' ');
@@ -452,6 +501,7 @@ export function MapView({
     activeRoute,
     activeStopIndex,
     showDistricts,
+    highlightSiteIds,
     currentZoom,
     lang,
     t,

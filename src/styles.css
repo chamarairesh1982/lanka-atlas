@@ -1847,6 +1847,129 @@ a {
   text-decoration: underline;
 }
 
+.explorer-strip.is-four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.explorer-strip.is-four .explorer-pill {
+  padding: 6px 5px;
+  font-size: 0.7rem;
+  gap: 4px;
+}
+
+.atlas-pin.is-dimmed {
+  opacity: 0.28;
+}
+
+/* Archival Epigraphy Specimen */
+.epigraphy-specimen {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--paper-tint);
+  border-left: 3px solid var(--tier-epigraphy);
+  border-radius: 0 6px 6px 0;
+}
+
+.specimen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.specimen-script {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tier-epigraphy);
+}
+
+.specimen-id {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.specimen-phrase {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.specimen-gloss {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.directions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.76rem;
+}
+
+.directions-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.timeline-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.region-legend-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.region-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.71rem;
+  color: var(--ink-soft);
+}
+
+.nearby-origin-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  align-items: center;
+}
+
+.nearby-hub-select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-sans);
+}
+
+.nearby-site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
 /* ==========================================================================
    Responsive Mobile
    ========================================================================== */

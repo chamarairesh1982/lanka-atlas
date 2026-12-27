@@ -34,6 +34,15 @@ export interface EvidenceClaim {
   citations: Citation[];
 }
 
+export interface EpigraphyExcerpt {
+  script_si: string;
+  script_en: string;
+  phrase: string;
+  gloss_si: string;
+  gloss_en: string;
+  source_id: string;
+}
+
 export interface AtlasSite {
   id: string;
   name_si: string;
@@ -51,6 +60,7 @@ export interface AtlasSite {
   summary_si: string;
   summary_en: string;
   ontology_concepts: string[];
+  epigraphy_excerpt?: EpigraphyExcerpt;
   claims: EvidenceClaim[];
 }
 
@@ -191,6 +201,35 @@ export interface DistrictsGeoJSON {
   license: string;
   source_url: string;
   features: DistrictGeoFeature[];
+}
+
+export interface HistoricalRegion {
+  id: string;
+  name_si: string;
+  name_en: string;
+  color: string;
+  district_ids: string[];
+}
+
+export interface ReignSnapshot {
+  id: string;
+  period_si: string;
+  period_en: string;
+  title_si: string;
+  title_en: string;
+  capital_id: string;
+  era_filter: Exclude<EraId, 'all'>;
+  highlight_site_ids: string[];
+  summary_si: string;
+  summary_en: string;
+}
+
+export interface HistoricalTimelineData {
+  schema_version: number;
+  regions_note_si: string;
+  regions_note_en: string;
+  regions: HistoricalRegion[];
+  reigns: ReignSnapshot[];
 }
 
 export interface AtlasManifest {

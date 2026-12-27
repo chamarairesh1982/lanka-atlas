@@ -60,6 +60,7 @@ const geoFile = readJson('sri-lanka-districts.geo.json');
 const aranyaFile = readJson('aranya-directory.json');
 const profilesFile = readJson('regional-profiles.json');
 const labFile = readJson('evidence-lab.json');
+const timelineFile = readJson('historical-timeline.json');
 
 const { sites } = sitesFile.data;
 const { routes } = routesFile.data;
@@ -68,6 +69,7 @@ const { features: geoFeatures } = geoFile.data;
 const { entries: aranyaEntries } = aranyaFile.data;
 const { profiles } = profilesFile.data;
 const { audits: labAudits } = labFile.data;
+const { regions: histRegions, reigns: histReigns } = timelineFile.data;
 
 if (!Array.isArray(districts) || districts.length !== 25) {
   fail(`Expected exactly 25 districts, got ${districts?.length}`);
@@ -229,6 +231,30 @@ if (!Array.isArray(labAudits) || labAudits.length === 0) {
   }
 }
 
+if (!Array.isArray(histRegions) || histRegions.length !== 3) {
+  fail(`Expected 3 tripartite historical regions, got ${histRegions?.length}`);
+} else {
+  const covered = new Set();
+  for (const reg of histRegions) {
+    for (const dId of reg.district_ids || []) {
+      if (!districtIds.has(dId)) fail(`Region ${reg.id} references unknown district ${dId}`);
+      covered.add(dId);
+    }
+  }
+  if (covered.size !== 25) fail(`Tripartite regions must cover all 25 districts, got ${covered.size}`);
+}
+
+if (!Array.isArray(histReigns) || histReigns.length < 6) {
+  fail('Historical timeline must have at least 6 reign snapshots');
+} else {
+  for (const r of histReigns) {
+    if (!siteIds.has(r.capital_id)) fail(`Reign ${r.id} references unknown capital ${r.capital_id}`);
+    for (const sid of r.highlight_site_ids || []) {
+      if (!siteIds.has(sid)) fail(`Reign ${r.id} references unknown highlight site ${sid}`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('❌ Atlas verification FAILED:');
   for (const err of errors) console.error('  -', err);
@@ -242,6 +268,7 @@ const LAZY_SHARDS = [
   'aranya-directory.json',
   'regional-profiles.json',
   'evidence-lab.json',
+  'historical-timeline.json',
 ];
 for (const shard of LAZY_SHARDS) {
   fs.copyFileSync(path.join(dataDir, shard), path.join(publicDataDir, shard));
@@ -260,6 +287,8 @@ const manifest = {
     primary_citations: totalCitations,
     evidence_lab_audits: labAudits.length,
     regional_profiles: profiles.length,
+    timeline_reigns: histReigns.length,
+    epigraphy_specimens: sites.filter((s) => Boolean(s.epigraphy_excerpt)).length,
     mahavamsa_linked_sites: mahavamsaLinkedCount,
     ontology_linked_sites: ontologyLinkedCount,
     temple_directory_rows: totalTemples,
@@ -275,6 +304,7 @@ const manifest = {
     'aranya-directory.json': aranyaFile.sha256,
     'regional-profiles.json': profilesFile.sha256,
     'evidence-lab.json': labFile.sha256,
+    'historical-timeline.json': timelineFile.sha256,
   },
 };
 
