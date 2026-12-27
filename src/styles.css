@@ -477,7 +477,7 @@ a {
 .floating-bottom-dock {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 36px;
   transform: translateX(-50%);
   z-index: 20;
   display: flex;
@@ -489,13 +489,13 @@ a {
 }
 
 .atlas-viewport.has-sheet .floating-bottom-dock {
-  left: calc((100vw - 426px) / 2);
-  max-width: calc(100vw - 470px);
+  left: calc((100vw - 456px) / 2);
+  max-width: calc(100vw - 504px);
 }
 
 .atlas-viewport.has-wide-sheet .floating-bottom-dock {
-  left: calc((100vw - 476px) / 2);
-  max-width: calc(100vw - 520px);
+  left: calc((100vw - 506px) / 2);
+  max-width: calc(100vw - 554px);
 }
 
 .explorer-strip {
@@ -604,6 +604,8 @@ a {
 /* Journey Picker Popover above Dock */
 .journey-picker {
   width: min(560px, calc(100vw - 32px));
+  max-height: min(390px, calc(100vh - 240px));
+  overflow-y: auto;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 8px;
@@ -1274,6 +1276,11 @@ a {
   flex-direction: column;
   z-index: 24;
   overflow: hidden;
+  transition: bottom 0.2s ease;
+}
+
+.atlas-viewport.has-bottom-bar .district-drawer {
+  bottom: 208px;
 }
 
 .drawer-header {
@@ -1848,13 +1855,15 @@ a {
 }
 
 .explorer-strip.is-four {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .explorer-strip.is-four .explorer-pill {
-  padding: 6px 5px;
-  font-size: 0.7rem;
-  gap: 4px;
+  padding: 6px 4px;
+  font-size: 0.69rem;
+  gap: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .atlas-pin.is-dimmed {
@@ -2009,8 +2018,17 @@ a {
     bottom: 108px !important;
   }
 
+  .explorer-strip.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explorer-strip.is-four .explorer-pill {
+    font-size: 0.72rem;
+    padding: 6px 8px;
+  }
+
   .district-drawer {
-    top: 166px;
+    top: 204px;
     left: 10px;
     bottom: 108px;
     width: calc(100vw - 20px);

@@ -357,7 +357,7 @@ export function App() {
     <div
       className={`atlas-viewport${hasRightSheet ? ' has-sheet' : ''}${
         showLab ? ' has-wide-sheet' : ''
-      }`}
+      }${Boolean(activeRoute) || showTimeline ? ' has-bottom-bar' : ''}`}
     >
       {/* Full-Bleed Primary Atlas Surface */}
       <main id="atlas-main" className="canvas-layer">
@@ -655,6 +655,7 @@ export function App() {
               setShowNearby((v) => !v);
               setShowDistricts(false);
               setShowAranya(false);
+              setShowJourneys(false);
             }}
             title={t.nearbyTitle}
           >

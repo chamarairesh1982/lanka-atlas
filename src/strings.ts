@@ -110,7 +110,7 @@ export const UI_STRINGS = {
     labBtn: 'ஆதார ஆய்வு',
     aranyaBtn: 'ஆரண்ய 617',
     resetMapView: 'முழு தீவு',
-    districtsToggle: '25 மாவட்டங்கள்',
+    districtsToggle: '25 மாவட்டம்',
     precinctBadge: (n: number) => `அநுராதபுரம் (${n})`,
     precinctName: 'அநுராதபுரம்',
     labTitle: 'ஒப்பீட்டு ஆதார ஆய்வுக்கூடம்',
@@ -265,11 +265,11 @@ export const UI_STRINGS = {
 } as const;
 
 export const ERA_LABELS: Record<EraId, { si: string; en: string; ta: string }> = {
-  all: { si: 'සියලු යුග', en: 'All Eras', ta: 'அனைத்து காலம்' },
+  all: { si: 'සියලු යුග', en: 'All Eras', ta: 'அனைத்தும்' },
   prehistory: { si: 'ප්‍රාග්-ඓතිහාසික', en: 'Prehistory', ta: 'தொல்வரலாறு' },
-  chronicle_visits: { si: 'වංසකථා ගමන්', en: 'Chronicle Visits', ta: 'வரலாற்று வருகை' },
-  early_anuradhapura: { si: 'මුල් අනුරාධපුරය', en: 'Early Anurādhapura', ta: 'ஆரம்ப அநுராதபுரம்' },
-  classic_kingdoms: { si: 'සම්භාව්‍ය යුගය', en: 'Classic Kingdoms', ta: 'செவ்வியல் காலம்' },
+  chronicle_visits: { si: 'වංසකථා ගමන්', en: 'Chronicle Visits', ta: 'வருகையுகம்' },
+  early_anuradhapura: { si: 'මුල් අනුරාධපුරය', en: 'Early Anurādhapura', ta: 'அநுராதபுரம்' },
+  classic_kingdoms: { si: 'සම්භාව්‍ය යුගය', en: 'Classic Kingdoms', ta: 'பேரரசுகள்' },
   medieval_to_living: { si: 'මධ්‍යකාලීන – අද', en: 'Medieval – Living', ta: 'இடைக்காலம் – இன்று' },
 };
 
