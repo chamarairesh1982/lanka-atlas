@@ -52,10 +52,16 @@ function fail(msg) {
 const sitesFile = readJson('atlas-sites.json');
 const routesFile = readJson('atlas-routes.json');
 const districtsFile = readJson('districts-summary.json');
+const geoFile = readJson('sri-lanka-districts.geo.json');
+const aranyaFile = readJson('aranya-directory.json');
+const labFile = readJson('evidence-lab.json');
 
 const { sites } = sitesFile.data;
 const { routes } = routesFile.data;
 const { districts, reconciliation } = districtsFile.data;
+const { features: geoFeatures } = geoFile.data;
+const { entries: aranyaEntries } = aranyaFile.data;
+const { audits: labAudits } = labFile.data;
 
 if (!Array.isArray(districts) || districts.length !== 25) {
   fail(`Expected exactly 25 districts, got ${districts?.length}`);
@@ -84,14 +90,31 @@ for (const d of districts) {
 }
 
 if (totalTemples !== reconciliation.directory_district_rows_total) {
-  fail(
-    `District temple rows sum (${totalTemples}) != reconciliation total (${reconciliation.directory_district_rows_total})`,
-  );
+  fail(`District temple rows sum (${totalTemples}) != reconciliation total (${reconciliation.directory_district_rows_total})`);
 }
 if (totalAranyas !== reconciliation.directory_aranya_rows_total) {
-  fail(
-    `District aranya rows sum (${totalAranyas}) != reconciliation total (${reconciliation.directory_aranya_rows_total})`,
-  );
+  fail(`District aranya rows sum (${totalAranyas}) != reconciliation total (${reconciliation.directory_aranya_rows_total})`);
+}
+
+// Validate 25-district GeoJSON boundaries
+if (!Array.isArray(geoFeatures) || geoFeatures.length !== 25) {
+  fail(`Expected 25 GeoJSON district features, got ${geoFeatures?.length}`);
+} else {
+  for (const f of geoFeatures) {
+    if (!districtIds.has(f.properties?.id)) {
+      fail(`GeoJSON feature has unknown district id: ${f.properties?.id}`);
+    }
+  }
+}
+
+// Validate 617 Aranya Senasana entries
+if (!Array.isArray(aranyaEntries) || aranyaEntries.length !== totalAranyas) {
+  fail(`Aranya directory count (${aranyaEntries?.length}) != expected (${totalAranyas})`);
+} else {
+  for (const a of aranyaEntries) {
+    if (!districtIds.has(a.district_id)) fail(`Aranya ${a.id} has unknown district_id ${a.district_id}`);
+    if (!a.name?.trim()) fail(`Aranya ${a.id} missing name`);
+  }
 }
 
 const siteIds = new Set();
@@ -110,9 +133,7 @@ for (const s of sites) {
   if (!s.summary_si?.trim() || !s.summary_en?.trim()) fail(`Missing bilingual summary on ${s.id}`);
   if (!districtIds.has(s.district_id)) fail(`Unknown district_id '${s.district_id}' on ${s.id}`);
   if (!VALID_CATEGORIES.has(s.category)) fail(`Invalid category '${s.category}' on ${s.id}`);
-  if (!VALID_PRECISION.has(s.coord_precision)) {
-    fail(`Invalid coord_precision '${s.coord_precision}' on ${s.id}`);
-  }
+  if (!VALID_PRECISION.has(s.coord_precision)) fail(`Invalid coord_precision '${s.coord_precision}' on ${s.id}`);
   if (!VALID_TIERS.has(s.primary_tier)) fail(`Invalid primary_tier '${s.primary_tier}' on ${s.id}`);
   if (!Array.isArray(s.eras) || s.eras.length === 0) fail(`Missing eras on ${s.id}`);
   for (const era of s.eras) {
@@ -148,9 +169,7 @@ for (const s of sites) {
     }
   }
   if (s.mahavamsa_id) mahavamsaLinkedCount++;
-  if (Array.isArray(s.ontology_concepts) && s.ontology_concepts.length > 0) {
-    ontologyLinkedCount++;
-  }
+  if (Array.isArray(s.ontology_concepts) && s.ontology_concepts.length > 0) ontologyLinkedCount++;
 }
 
 const routeIds = new Set();
@@ -162,19 +181,25 @@ for (const r of routes) {
   if (!r.name_si?.trim() || !r.name_en?.trim()) fail(`Missing bilingual name on route ${r.id}`);
   if (!VALID_ERAS.has(r.era)) fail(`Invalid era on route ${r.id}`);
   if (!VALID_TIERS.has(r.evidence_tier)) fail(`Invalid evidence_tier on route ${r.id}`);
-  if (!Array.isArray(r.stops) || r.stops.length < 2) {
-    fail(`Route ${r.id} must have at least 2 stops`);
-  }
+  if (!Array.isArray(r.stops) || r.stops.length < 2) fail(`Route ${r.id} must have at least 2 stops`);
   for (const stop of r.stops) {
     totalRouteStops++;
-    if (!siteIds.has(stop.site_id)) {
-      fail(`Route ${r.id} references unknown site_id '${stop.site_id}'`);
+    if (!siteIds.has(stop.site_id)) fail(`Route ${r.id} references unknown site_id '${stop.site_id}'`);
+    if (!stop.step_si?.trim() || !stop.step_en?.trim()) fail(`Missing bilingual step label on route ${r.id} stop ${stop.site_id}`);
+    if (!stop.citation?.url || !/^https?:\/\//.test(stop.citation.url)) fail(`Missing valid citation URL on route ${r.id} stop ${stop.site_id}`);
+  }
+}
+
+// Validate Evidence Lab audits
+if (!Array.isArray(labAudits) || labAudits.length === 0) {
+  fail('Evidence Lab must have at least one comparative audit');
+} else {
+  for (const audit of labAudits) {
+    if (!siteIds.has(audit.linked_site_id)) {
+      fail(`Evidence audit ${audit.id} links to unknown site ${audit.linked_site_id}`);
     }
-    if (!stop.step_si?.trim() || !stop.step_en?.trim()) {
-      fail(`Missing bilingual step label on route ${r.id} stop ${stop.site_id}`);
-    }
-    if (!stop.citation?.url || !/^https?:\/\//.test(stop.citation.url)) {
-      fail(`Missing valid citation URL on route ${r.id} stop ${stop.site_id}`);
+    if (!Array.isArray(audit.citations) || audit.citations.length === 0) {
+      fail(`Evidence audit ${audit.id} missing citations`);
     }
   }
 }
@@ -186,25 +211,30 @@ if (errors.length > 0) {
 }
 
 const manifest = {
-  schema_version: 1,
+  schema_version: 2,
   verified: true,
   counts: {
     sites: sites.length,
     routes: routes.length,
     route_stops: totalRouteStops,
     districts: districts.length,
+    district_geojson_features: geoFeatures.length,
     evidence_claims: totalClaims,
     primary_citations: totalCitations,
+    evidence_lab_audits: labAudits.length,
     mahavamsa_linked_sites: mahavamsaLinkedCount,
     ontology_linked_sites: ontologyLinkedCount,
     temple_directory_rows: totalTemples,
-    aranya_directory_rows: totalAranyas,
+    aranya_directory_rows: aranyaEntries.length,
     claims_by_tier: tierCounts,
   },
   files: {
     'atlas-sites.json': sitesFile.sha256,
     'atlas-routes.json': routesFile.sha256,
     'districts-summary.json': districtsFile.sha256,
+    'sri-lanka-districts.geo.json': geoFile.sha256,
+    'aranya-directory.json': aranyaFile.sha256,
+    'evidence-lab.json': labFile.sha256,
   },
 };
 
@@ -215,5 +245,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} cited claims (${totalCitations} citations), ${districts.length} districts (${totalTemples} temple rows, ${totalAranyas} aranyas).`,
+  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} claims (${totalCitations} citations), ${labAudits.length} lab audits, ${districts.length} GeoJSON districts (${totalTemples} temple rows, ${aranyaEntries.length} aranyas).`,
 );

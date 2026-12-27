@@ -1,27 +1,32 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "verified": true,
   "counts": {
-    "sites": 32,
-    "routes": 4,
-    "route_stops": 20,
+    "sites": 48,
+    "routes": 5,
+    "route_stops": 29,
     "districts": 25,
-    "evidence_claims": 45,
-    "primary_citations": 49,
+    "district_geojson_features": 25,
+    "evidence_claims": 62,
+    "primary_citations": 67,
+    "evidence_lab_audits": 6,
     "mahavamsa_linked_sites": 17,
-    "ontology_linked_sites": 32,
+    "ontology_linked_sites": 48,
     "temple_directory_rows": 12377,
     "aranya_directory_rows": 617,
     "claims_by_tier": {
-      "epigraphy": 14,
-      "chronicle": 23,
+      "epigraphy": 24,
+      "chronicle": 29,
       "ritual": 6,
-      "folklore": 2
+      "folklore": 3
     }
   },
   "files": {
-    "atlas-sites.json": "13bb17e75b93332a9fb2228740631ee62c004773957d9a1ad60b0900113526cb",
-    "atlas-routes.json": "0f351a45c60f1e4c128c4a89f4fc5f9269b6c52990243dd25c64579af5708b17",
-    "districts-summary.json": "a46f84bec8d3efb91fc6722c9bb6ffdf26736d116bb4ea7abd8579f10174d15c"
+    "atlas-sites.json": "2ed5d5fe09d9d1950cb7091cdc917329f992f6f868f1be07160683b372738bfe",
+    "atlas-routes.json": "17edcf283f90b295fd852a95138de2451455db2dc11f01dfd8a55ca65d2add9f",
+    "districts-summary.json": "8b84eae4b41951281edf824162fbec6474de811cc578d86771c4679ada696f48",
+    "sri-lanka-districts.geo.json": "ef37b2c4cba7ca80a18d1b5f2dd89c31b521bf11fe0a4320b55aad4d08611dc4",
+    "aranya-directory.json": "b5f737bccafd110e7c3bff8c00bfc4ec6c3934fd1151ba2417fd61cd8d489ecf",
+    "evidence-lab.json": "785e853f205ae8b2b52a6811bc668a1d0b2dea4e7e1769fbd46b2caab8af24a1"
   }
 }

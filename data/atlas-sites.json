@@ -971,6 +971,431 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lk_polonnaruwa",
+      "name_si": "පොළොන්නරුව පුරාණ අගනුවර (දළදා මළුව)",
+      "name_en": "Ancient City of Polonnaruwa (Quadrangle)",
+      "aliases": ["Pulatthinagara", "Polonnaruwa", "වටදාගෙය"],
+      "district_id": "polonnaruwa",
+      "category": "capital",
+      "lat": 7.9476,
+      "lng": 81.0007,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["medieval_to_living"],
+      "summary_si": "පළමුවැනි විජයබාහු, පරාක්‍රමබාහු I සහ නිශ්ශංකමල්ල රජවරුන්ගේ මධ්‍යකාලීන අගනුවර සහ වටදාගෙය, අටදාගෙය හා හැටදාගෙය දළදා මන්දිර පිහිටි යුනෙස්කෝ උරුමයයි.",
+      "summary_en": "Medieval royal capital (11th–13th c. CE) of Vijayabāhu I, Parākramabāhu I, and Niśśaṅkamalla, housing the Daladā Quadrangle (Aṭadāge, Häṭadāge, Vaṭadāge).",
+      "ontology_concepts": ["buddha", "sangha", "sila", "dana"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "අටදාගෙය (විජයබාහු I) සහ හැටදාගෙය (නිශ්ශංකමල්ල) ආශ්‍රිත ශිලා ලේඛන පොළොන්නරුවේ රාජකීය දළදා භාරකාරත්වය තහවුරු කරයි.",
+          "text_en": "Inscriptions at the Aṭadāge and Häṭadāge corroborate royal custodianship of the Tooth Relic in the Polonnaruwa Quadrangle.",
+          "citations": [
+            { "work": "UNESCO World Heritage", "locator": "Site 201: Ancient City of Polonnaruwa", "url": "https://whc.unesco.org/en/list/201/" },
+            { "work": "Central Cultural Fund", "locator": "Polonnaruwa Heritage", "url": "https://ccf.gov.lk/heritage-sites/polonnaruwa/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_beligala",
+      "name_si": "බෙලිගල පර්වත විහාරය",
+      "name_en": "Beligala Rock Sanctuary",
+      "aliases": ["Billasela", "Beligala", "බෙලිගල"],
+      "district_id": "kegalle",
+      "category": "sacred_site",
+      "lat": 7.2248,
+      "lng": 80.2647,
+      "coord_precision": "exact",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "13 වැනි සියවසේ මාඝ ආක්‍රමණයෙන් පසු තුන්වැනි විජයබාහු රජු දළදා හා පාත්‍රා ධාතූන් වහන්සේ ආරක්ෂිතව තැන්පත් කළ කඳු මුදුන් පූජාභූමියයි.",
+      "summary_en": "Hilltop refuge where King Vijayabāhu III enshrined the Tooth and Bowl Relics in the 13th century after the upheaval in Rajarata.",
+      "ontology_concepts": ["buddha", "saddha", "sangha"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය LXXXI පරිච්ඡේදය තුන්වැනි විජයබාහු රජු බිල්ලසේල (බෙලිගල) මුදුනේ දළදා මන්දිරයක් ඉදිකිරීම විස්තර කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. LXXXI records Vijayabāhu III constructing a Tooth Relic temple atop Billasela (Beligala).",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 81", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_nugawela",
+      "name_si": "නුගවෙල පුරාණ විහාරය (මහරච්චිමුල්ල)",
+      "name_en": "Nugawela Purāṇa Vihāra",
+      "aliases": ["Nugawela", "Maharachchimulla", "නුගවෙල"],
+      "district_id": "kurunegala",
+      "category": "sacred_site",
+      "lat": 7.4368,
+      "lng": 80.2450,
+      "coord_precision": "approximate_zone",
+      "primary_tier": "folklore",
+      "eras": ["medieval_to_living"],
+      "summary_si": "දෙවැනි පරාක්‍රමබාහු රජු බෙලිගල සිට දඹදෙණියට දළදාව වැඩමවන අතර නවාතැන් ගෙන බෝ පැළයක් රෝපණය කළ බවට ප්‍රාදේශීය ගම්මැදි මතකය සටහන් වූ විහාරයයි.",
+      "summary_en": "Regional vihāra preserving village memory of King Parākramabāhu II pausing here and planting a Bodhi sapling while bearing the Tooth Relic from Beligala to Dambadeniya.",
+      "ontology_concepts": ["saddha"],
+      "claims": [
+        {
+          "tier": "folklore",
+          "text_si": "2023 ප්‍රාදේශීය විහාර වාර්තාව බෙලිගල-දඹදෙණිය දළදා ගමනේ අතරමැදි නවාතැනක් ලෙස ගමේ සම්ප්‍රදාය සටහන් කරයි.",
+          "text_en": "Recorded local temple tradition links the site as a wayside stop on the Beligala–Dambadeniya Tooth Relic transfer.",
+          "citations": [
+            { "work": "Punyabhoomi Regional Profile", "locator": "Nugawela Note (2023-02-24)", "url": "https://punyabhoomi.lk/temple/nugawelapuranaviharaya-org-lk/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_dambadeniya",
+      "name_si": "දඹදෙණිය රාජධානිය (විජයසුන්දරාරාමය)",
+      "name_en": "Dambadeniya Royal Capital",
+      "aliases": ["Jambuddoni", "Dambadeniya", "දඹදෙණිය"],
+      "district_id": "kurunegala",
+      "category": "capital",
+      "lat": 7.3676,
+      "lng": 80.1561,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "දෙවැනි පරාක්‍රමබාහු රජුගේ 13 වැනි සියවසේ අගනුවර, දළදා මන්දිරය සහ දඹදෙණි කතිකාවත හා සිංහල ධර්ම සාහිත්‍ය පුනරුදයේ කේන්ද්‍රස්ථානයයි.",
+      "summary_en": "13th-century capital of King Parākramabāhu II, centre of the Dambadeniya Katikāvata monastic reform and classical Sinhala literary revival.",
+      "ontology_concepts": ["dhamma", "sila", "panna", "sangha"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය LXXXII–LXXXIX පරිච්ඡේද දෙවැනි පරාක්‍රමබාහු රජු දඹදෙණියට දළදාව වැඩමවීම, ශාසන සංශෝධනය සහ ග්‍රන්ථකරණය විස්තර කරයි.",
+          "text_en": "Cūḷavaṃsa LXXXII–LXXXIX chronicles the transfer of the Tooth Relic to Jambuddoṇi (Dambadeniya) and royal scholarly patronage.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 82–89", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_yapahuwa",
+      "name_si": "යාපහුව පර්වත රාජධානිය",
+      "name_en": "Yapahuwa Rock Citadel",
+      "aliases": ["Subhapabbata", "Yapahuwa", "යාපහුව"],
+      "district_id": "kurunegala",
+      "category": "capital",
+      "lat": 7.8303,
+      "lng": 80.3125,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["medieval_to_living"],
+      "summary_si": "පළමුවැනි බුවනෙකබාහු රජුගේ 13 වැනි සියවසේ බලකොටු අගනුවර සහ අලංකෘත ගල් පඩිපෙළ සහිත පැරණි දළදා මන්දිර පරිශ්‍රයයි.",
+      "summary_en": "13th-century rock fortress capital (Subhapabbata) of King Bhuvanaikabāhu I, renowned for its carved stone stairway leading to the Tooth Relic sanctuary.",
+      "ontology_concepts": ["buddha", "saddha"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XC පරිච්ඡේදය බුවනෙකබාහු I සුභපබ්බත (යාපහුව) රාජධානිය හා දළදා ආරක්ෂාව වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. XC records Bhuvanaikabāhu I's reign at Subhapabbata and the subsequent Pāṇḍyan raid on the Tooth Relic.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 90", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        },
+        {
+          "tier": "epigraphy",
+          "text_si": "යාපහුව පර්වත බලකොටුවේ ගල් පඩිපෙළ, ප්‍රාකාර සහ පූර්ව බ්‍රාහ්මී ලෙන් ලිපි පුරාවිද්‍යාත්මකව තහවුරු වී ඇත.",
+          "text_en": "Archaeological remains preserve both early Brāhmī cave inscriptions and the 13th-century ornamental stone citadel stairway.",
+          "citations": [
+            { "work": "Department of Archaeology / CCF", "locator": "Yapahuwa Heritage Site", "url": "https://ccf.gov.lk/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_kurunegala",
+      "name_si": "කුරුණෑගල (ඇතුගල්පුර) රාජධානිය",
+      "name_en": "Kurunegala (Hatthigiripura) Capital",
+      "aliases": ["Hastishailapura", "Athugalpura", "කුරුණෑගල"],
+      "district_id": "kurunegala",
+      "category": "capital",
+      "lat": 7.4863,
+      "lng": 80.3647,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "14 වැනි සියවසේ සිව්වැනි පරාක්‍රමබාහු රජුගේ රාජධානියයි; පන්සිය පනස් ජාතක පොත් වහන්සේ සිංහලයට පරිවර්තනය කරවීම හා දළදා සිරිත ලියවීම මෙම යුගයට සම්බන්ධය.",
+      "summary_en": "14th-century royal centre under Parākramabāhu IV, famed for commissioning the complete Sinhala translation of the 550 Jātaka tales and the Daladā Sirita.",
+      "ontology_concepts": ["dhamma", "dana", "sila", "panna"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XC.80–87 සිව්වැනි පරාක්‍රමබාහු රජු පාලි ජාතක අටුවාව සිංහලයට පරිවර්තනය කරවා රට පුරා බෙදා හැරීම වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa 90.80–87 credits King Parākramabāhu IV at Hatthigiripura with commissioning the Sinhala Jātaka corpus.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 90.80–87", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_gampola",
+      "name_si": "ගම්පොළ (ලංකාතිලක හා ගඩලාදෙණිය)",
+      "name_en": "Gampola (Laṅkātilaka & Gaḍalādeṇiya)",
+      "aliases": ["Gangasiripura", "Lankatilaka", "Gadaladeniya", "ගම්පොළ"],
+      "district_id": "kandy",
+      "category": "capital",
+      "lat": 7.1644,
+      "lng": 80.5698,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["medieval_to_living"],
+      "summary_si": "14 වැනි සියවසේ ගම්පොළ යුගයේ සිංහල හා දෙමළ ද්විභාෂා පර්වත ශිලා ලේඛන සහිත ලංකාතිලක සහ ගඩලාදෙණිය විහාර කලාපයයි.",
+      "summary_en": "14th-century Gampola kingdom sanctuary precinct featuring the dated bilingual Sinhala–Tamil rock inscriptions of Laṅkātilaka and Gaḍalādeṇiya (1344 CE).",
+      "ontology_concepts": ["buddha", "dana", "sangha"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "1344 ක්‍රි.ව. ලංකාතිලක පර්වත ලිපිය බුවනෙකබාහු IV සමයේ සේනාලංකාධිකාර ඇමැතිවරයාගේ විහාර ඉදිකිරීම හා ඉඩම් ප්‍රදාන සෘජුවම ලේඛනගත කරයි.",
+          "text_en": "The 1344 CE Laṅkātilaka rock inscription directly records temple foundation and land endowments under Bhuvanaikabāhu IV.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Lankatilaka / Gampola records", "url": "https://db.inscriptions.lk/search?q=Lankatilaka" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_kotte",
+      "name_si": "ශ්‍රී ජයවර්ධනපුර කෝට්ටේ රාජධානිය",
+      "name_en": "Sri Jayawardenepura Kotte Capital",
+      "aliases": ["Jayawardhanapura", "Kotte", "කෝට්ටේ"],
+      "district_id": "colombo",
+      "category": "capital",
+      "lat": 6.8906,
+      "lng": 79.9035,
+      "coord_precision": "complex",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "15 වැනි සියවසේ සයවැනි පරාක්‍රමබාහු රජුගේ රාජධානිය, දළදා මන්දිරය සහ පිරිවෙන් අධ්‍යාපන-සන්දේශ සාහිත්‍ය යුගයේ අගනුවරයි.",
+      "summary_en": "15th-century capital of Parākramabāhu VI, seat of the Tooth Relic Temple and golden age of pirivena scholarship (Totagamuwa, Keragala, Pepiliyana).",
+      "ontology_concepts": ["dhamma", "panna", "sangha"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XCI පරිච්ඡේදය ජයවර්ධනපුරයේ තෙමහල් දළදා මන්දිරය සහ සයවැනි පරාක්‍රමබාහු රජුගේ ශාසන සේවය වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. XCI describes the three-storey Tooth Relic sanctuary and monastic patronage at Jayawardhanapura Kotte.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 91", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_delgamuwa",
+      "name_si": "දෙල්ගමුව රජමහා විහාරය (කුරහන්ගල)",
+      "name_en": "Delgamuwa Rāja Mahā Vihāra",
+      "aliases": ["Delgamuwa", "Sabaragamuwa", "දෙල්ගමුව"],
+      "district_id": "ratnapura",
+      "category": "sacred_site",
+      "lat": 6.7945,
+      "lng": 80.3712,
+      "coord_precision": "exact",
+      "primary_tier": "chronicle",
+      "eras": ["medieval_to_living"],
+      "summary_si": "16 වැනි සියවසේ සීතාවක යුගයේදී කුරහන්ගලක් තුළ සඟවා දළදා වහන්සේ ආරක්ෂා කළ ඓතිහාසික සබරගමු පූජාභූමියයි.",
+      "summary_en": "16th-century Sabaragamuwa sanctuary where the Tooth Relic was safeguarded inside a concealed grinding stone before King Vimaladharmasūriya I transferred it to Kandy.",
+      "ontology_concepts": ["buddha", "saddha"],
+      "claims": [
+        {
+          "tier": "chronicle",
+          "text_si": "චූළවංසය XCIV පරිච්ඡේදය දෙල්ගමු විහාරයේ සිට පළමුවැනි විමලධර්මසූරිය රජු දළදා වහන්සේ මහනුවරට වැඩමවීම වාර්තා කරයි.",
+          "text_en": "Cūḷavaṃsa Ch. XCIV records King Vimaladharmasūriya I bringing the Tooth Relic from Labujagāma (Delgamuwa) to Kandy.",
+          "citations": [
+            { "work": "Cūḷavaṃsa (Geiger/Rickmers)", "locator": "Ch. 94", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_rajagala",
+      "name_si": "රජගල පුරාණ ආරණ්‍යය (ගිරිකුම්භීල)",
+      "name_en": "Rajagala Monastery & Brāhmī Inscriptions",
+      "aliases": ["Rassagala", "Girikumbhila", "රජගල"],
+      "district_id": "ampara",
+      "category": "inscription",
+      "lat": 7.4981,
+      "lng": 81.6139,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["early_anuradhapura", "classic_kingdoms"],
+      "summary_si": "මිහිඳු හිමියන් හා ඉට්ඨිය තෙරණුවන්ගේ ධාතු තැන්පත් චෛත්‍යය සඳහන් ක්‍රි.පූ. 2 වැනි සියවසේ පූර්ව බ්‍රාහ්මී ශිලා ලිපිය පිහිටි නැගෙනහිර කඳුකර ආරාමයයි.",
+      "summary_en": "Vast eastern mountain monastery preserving the landmark 2nd-c. BCE Brāhmī inscription naming the stūpa of Theras Mahinda and Iṭṭhiya who came to Laṅkā.",
+      "ontology_concepts": ["arahant", "sangha", "bhikkhu", "dhamma"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "රජගල පූර්ව බ්‍රාහ්මී ශිලා ලිපිය ('යෙ ඉම දිප පටමය ඉදිය අගතන ඉඩික තෙර මහිද තෙරහ තුබෙ') මිහිඳු හිමියන් පිළිබඳ වංසකථාවෙන් පරිබාහිර සෘජු අභිලේඛන සාක්ෂියකි.",
+          "text_en": "The Rajagala early Brāhmī rock inscription provides direct epigraphic attestation of Theras Iṭṭhiya and Mahinda independently of the later chronicles.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Rajagala / Mahida records", "url": "https://db.inscriptions.lk/search?q=Rajagala" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_situlpahuwa",
+      "name_si": "සිතුල්පව්ව (චිත්තලපබ්බත) ආරණ්‍යය",
+      "name_en": "Situlpahuwa (Cittalapabbata)",
+      "aliases": ["Cittalapabbata", "Sithulpawwa", "සිතුල්පව්ව"],
+      "district_id": "hambantota",
+      "category": "forest_monastery",
+      "lat": 6.3944,
+      "lng": 81.4633,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["early_anuradhapura", "classic_kingdoms", "medieval_to_living"],
+      "summary_si": "කාවන්තිස්ස රජ සමයේ සිට පැවතෙන රුහුණේ මහා භාවනා ආරණ්‍ය සංකීර්ණය හා පූර්ව බ්‍රාහ්මී ලෙන් ලිපි භූමියයි.",
+      "summary_en": "Great southern meditation sanctuary (Cittalapabbata) attested in early Brāhmī cave inscriptions and classical Pāli commentaries (Visuddhimagga).",
+      "ontology_concepts": ["samadhi", "jhana", "arahant", "sati"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "සිතුල්පව්ව පර්වත හා ලෙන් ආශ්‍රිත පූර්ව බ්‍රාහ්මී ශිලා ලිපි ක්‍රි.පූ. 2 වැනි සියවසේ සිට පැවති සංඝ ප්‍රදාන සනාථ කරයි.",
+          "text_en": "Early Brāhmī cave inscriptions across the Situlpahuwa outcrops document continuous monastic endowments from the 2nd c. BCE.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Situlpahuwa records", "url": "https://db.inscriptions.lk/search?q=Situlpahuwa" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_dimbulagala",
+      "name_si": "දිඹුලාගල (උදුම්බරගිරි) ආරණ්‍යය",
+      "name_en": "Dimbulagala (Udumbaragiri)",
+      "aliases": ["Udumbaragiri", "Dimbulagala", "දිඹුලාගල"],
+      "district_id": "polonnaruwa",
+      "category": "forest_monastery",
+      "lat": 7.8617,
+      "lng": 81.1197,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["early_anuradhapura", "medieval_to_living"],
+      "summary_si": "පූර්ව බ්‍රාහ්මී ලෙන් ලිපි සහ 12 වැනි සියවසේ මහා කාශ්‍යප හිමියන්ගේ පොළොන්නරු ශාසන සංශෝධනයට නායකත්වය දුන් වනවාසී කේන්ද්‍රයයි.",
+      "summary_en": "Ancient forest hermitage with early Brāhmī caves and 12th-century Polonnaruwa inscriptions, home to Elder Mahā Kassapa's monastic reform leadership.",
+      "ontology_concepts": ["sila", "samadhi", "bhikkhu", "sangha"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "දිඹුලාගල මාරාවීදිය හා නාමල් පොකුණ ලෙන් ලිපි පූර්ව බ්‍රාහ්මී යුගයේ සිට පොළොන්නරු සමය දක්වා වනවාසී භික්ෂු පරපුර සනාථ කරයි.",
+          "text_en": "Brāhmī and medieval inscriptions at Māravīdiya and Nāmal Pokuṇa document long-term forest-monk occupation.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Dimbulagala records", "url": "https://db.inscriptions.lk/search?q=Dimbulagala" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_tonigala",
+      "name_si": "තෝනිගල පර්වත ශිලා ලිපිය",
+      "name_en": "Tonigala Rock Inscription (4th c. CE)",
+      "aliases": ["Tonigala", "Sri Meghavanna", "තෝනිගල"],
+      "district_id": "anuradhapura",
+      "category": "inscription",
+      "lat": 8.3292,
+      "lng": 80.6650,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["classic_kingdoms"],
+      "summary_si": "ක්‍රි.ව. 4 වැනි සියවසේ ශ්‍රී මේඝවර්ණ රජ සමයේ වී-ධාන්‍ය තැන්පතු පොලියෙන් අරියවංස දේශනා උත්සවය පැවැත්වීම සටහන් කරන ඓතිහාසික ආර්ථික-ශාසන ලිපියයි.",
+      "summary_en": "4th-century CE inscription of King Sirimeghavaṇṇa recording a grain-bank endowment whose annual interest funded the Ariyavaṃsa sutta recitation festival.",
+      "ontology_concepts": ["dhamma", "dana", "sangha"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "තෝනිගල ලිපිය වී, උඳු සහ මුං තැන්පතු පොලියෙන් වාර්ෂික අරියවංස පූජාව පවත්වන ආකාරය සඳහන් 4 වැනි සියවසේ සෘජු අභිලේඛනයකි.",
+          "text_en": "Direct 4th-century epigraphic evidence of guild-managed grain deposits funding the annual Ariyavaṃsa monastic festival.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Tonigala inscription", "url": "https://db.inscriptions.lk/search?q=Tonigala" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_kudumbigala",
+      "name_si": "කුඩුම්බිගල වනවාසී ආරණ්‍යය",
+      "name_en": "Kudumbigala Forest Sanctuary",
+      "aliases": ["Kudumbigala", "කුඩුම්බිගල"],
+      "district_id": "ampara",
+      "category": "forest_monastery",
+      "lat": 6.6625,
+      "lng": 81.7667,
+      "coord_precision": "complex",
+      "primary_tier": "epigraphy",
+      "eras": ["early_anuradhapura", "medieval_to_living"],
+      "summary_si": "පූර්ව බ්‍රාහ්මී ලෙන් ලිපි රැසක් සහිත ගිනිකොනදිග පුරාණ භාවනා ආරණ්‍ය සංකීර්ණයයි.",
+      "summary_en": "Southeastern rock-shelter meditation hermitage preserving numerous early Brāhmī cave-dedication inscriptions.",
+      "ontology_concepts": ["sati", "samadhi", "bhikkhu"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "කුඩුම්බිගල කටාරම් කෙටූ ලෙන්වල ඇති පූර්ව බ්‍රාහ්මී ලිපි ක්‍රි.පූ. යුගයේ ගිනිකොනදිග සංඝ ප්‍රදාන සනාථ කරයි.",
+          "text_en": "Early Brāhmī drip-ledge inscriptions document ancient monastic habitation in southeastern Sri Lanka.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Kudumbigala records", "url": "https://db.inscriptions.lk/search?q=Kudumbigala" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_buduruvagala",
+      "name_si": "බුදුරුවගල පර්වත ප්‍රතිමා පරිශ්‍රය",
+      "name_en": "Buduruvagala Rock Sculptures",
+      "aliases": ["Buduruvagala", "බුදුරුවගල"],
+      "district_id": "monaragala",
+      "category": "monument",
+      "lat": 6.6914,
+      "lng": 81.0786,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["classic_kingdoms"],
+      "summary_si": "ක්‍රි.ව. 9–10 සියවස්වලට අයත් මීටර් 15ක් උස හිටි බුද්ධ ප්‍රතිමාව සහ බෝධිසත්ව මූර්ති හතක් නෙළා ඇති පුරාවිද්‍යා කලා භූමියයි.",
+      "summary_en": "9th–10th c. CE monumental rock-cut relief group (seven figures centered on a 15 m standing Buddha flanked by Bodhisattva triads), attesting Mahāyāna art traditions in Sri Lanka.",
+      "ontology_concepts": ["buddha", "karuna", "metta"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "පුරාවිද්‍යාත්මක මූර්ති ශෛලිය හා පරිසර සාක්ෂි 9–10 සියවස්වල ලංකාවේ මහායාන බෝධිසත්ව කලා සම්ප්‍රදාය පැවති බවට භෞතික සාක්ෂි සපයයි.",
+          "text_en": "Iconographic and archaeological study dates the seven rock-cut figures to the 9th–10th centuries CE.",
+          "citations": [
+            { "work": "Department of Archaeology / Sri Lanka Heritage", "locator": "Buduruvagala", "url": "https://www.srilanka.travel/what-to-do/pilgrimage" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lk_bambaragala",
+      "name_si": "තෙල්දෙණිය බඹරගල ලෙන් විහාරය",
+      "name_en": "Teldeniya Bambaragala Caves",
+      "aliases": ["Bambaragala", "Teldeniya", "බඹරගල"],
+      "district_id": "kandy",
+      "category": "inscription",
+      "lat": 7.3025,
+      "lng": 80.7528,
+      "coord_precision": "exact",
+      "primary_tier": "epigraphy",
+      "eras": ["early_anuradhapura", "medieval_to_living"],
+      "summary_si": "මධ්‍යම කඳුකරයේ පූර්ව බ්‍රාහ්මී 'චතුදිශ සංඝ' ලෙන් ලිපි පිහිටි පුරාණ ආරණ්‍යයයි. (නූතන උපන් ස්ථාන යෝජනා වෙනම සාක්ෂි විමසුමෙහි පරීක්ෂා කෙරේ).",
+      "summary_en": "Ancient hill-country cave monastery preserving early Brāhmī cave-donation inscriptions to the Saṅgha of the four quarters (modern birthplace claims are evaluated separately in the Evidence Lab).",
+      "ontology_concepts": ["sangha", "dana"],
+      "claims": [
+        {
+          "tier": "epigraphy",
+          "text_si": "බඹරගල පූර්ව බ්‍රාහ්මී ලෙන් ලිපි සංඝයා උදෙසා කළ ලෙන් පූජා වාර්තා කරයි; එහි ශාක්‍යමුනි උපත පිළිබඳ සඳහනක් නොමැත.",
+          "text_en": "Early Brāhmī inscriptions at Bambaragala record standard cave donations to the Saṅgha without referencing the Buddha's birth.",
+          "citations": [
+            { "work": "Inscriptions of Sri Lanka (IAHS)", "locator": "Bambaragala / catu-diśa index", "url": "https://db.inscriptions.lk/search?q=Bambaragala" }
+          ]
+        }
+      ]
     }
   ]
 }

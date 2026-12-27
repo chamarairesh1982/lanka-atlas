@@ -100,6 +100,73 @@ export interface DistrictReconciliation {
   note_en: string;
 }
 
+export interface EvidenceLabAudit {
+  id: string;
+  title_si: string;
+  title_en: string;
+  linked_site_id: string;
+  proposal_si: string;
+  proposal_en: string;
+  epigraphy_si: string;
+  epigraphy_en: string;
+  chronicle_si: string;
+  chronicle_en: string;
+  confirm_criteria_si: string;
+  confirm_criteria_en: string;
+  citations: Citation[];
+}
+
+export interface EvidenceLabData {
+  schema_version: number;
+  intro_si: string;
+  intro_en: string;
+  audits: EvidenceLabAudit[];
+}
+
+export interface AranyaEntry {
+  id: string;
+  name: string;
+  address: string;
+  district_id: string;
+  ds: string;
+  balamandala: string;
+}
+
+export interface AranyaDirectoryData {
+  schema_version: number;
+  snapshot_date: string;
+  source_url: string;
+  coord_status: string;
+  note_si: string;
+  note_en: string;
+  count: number;
+  entries: AranyaEntry[];
+}
+
+export interface DistrictGeoFeature {
+  type: 'Feature';
+  properties: {
+    id: string;
+    name_si: string;
+    name_en: string;
+    province_si: string;
+    province_en: string;
+    temple_directory_rows: number;
+    aranya_rows: number;
+  };
+  geometry: {
+    type: 'Polygon' | 'MultiPolygon';
+    coordinates: number[][][] | number[][][][];
+  };
+}
+
+export interface DistrictsGeoJSON {
+  type: 'FeatureCollection';
+  license: string;
+  source_url: string;
+  features: DistrictGeoFeature[];
+}
+
 export interface AtlasManifest {
   schema_version: number;
   verified: boolean;
@@ -108,8 +175,10 @@ export interface AtlasManifest {
     routes: number;
     route_stops: number;
     districts: number;
+    district_geojson_features: number;
     evidence_claims: number;
     primary_citations: number;
+    evidence_lab_audits: number;
     mahavamsa_linked_sites: number;
     ontology_linked_sites: number;
     temple_directory_rows: number;

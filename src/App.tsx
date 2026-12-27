@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
+  FlaskConical,
   Info,
   Layers,
   List,
@@ -10,14 +11,17 @@ import {
   Search,
   SlidersHorizontal,
   Sun,
+  Trees,
 } from 'lucide-react';
 import {
+  ARANYA_DIRECTORY,
   ATLAS_DISTRICTS,
   ATLAS_MANIFEST,
   ATLAS_ROUTES,
   ATLAS_SITES,
   DISTRICT_BY_ID,
   DISTRICT_RECONCILIATION,
+  EVIDENCE_LAB,
   SITE_BY_ID,
   filterSites,
 } from './data';
@@ -27,6 +31,8 @@ import { MapView } from './MapView';
 import { SvgAtlasView } from './SvgAtlasView';
 import { SiteInspector } from './SiteInspector';
 import { DistrictPanel } from './DistrictPanel';
+import { AranyaDrawer } from './AranyaDrawer';
+import { EvidenceLabDrawer } from './EvidenceLabDrawer';
 import { RouteBar } from './RouteBar';
 import { AboutModal } from './AboutModal';
 
@@ -71,6 +77,8 @@ export function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [showJourneys, setShowJourneys] = useState(false);
   const [showDistricts, setShowDistricts] = useState(false);
+  const [showAranya, setShowAranya] = useState(false);
+  const [showLab, setShowLab] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -88,12 +96,14 @@ export function App() {
       const isInput =
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
         target?.isContentEditable;
       if ((e.key === '/' && !isInput) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault();
         searchInputRef.current?.focus();
       } else if (e.key === 'Escape') {
         if (showAbout) setShowAbout(false);
+        else if (showLab) setShowLab(false);
         else if (showFilters) setShowFilters(false);
         else if (showJourneys) setShowJourneys(false);
         else if (searchFocused) {
@@ -106,7 +116,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showAbout, showFilters, showJourneys, searchFocused, selectedSite]);
+  }, [showAbout, showLab, showFilters, showJourneys, searchFocused, selectedSite]);
 
   useEffect(() => {
     if (!isRoutePlaying || !activeRoute) return;
@@ -127,7 +137,10 @@ export function App() {
     const stop = activeRoute.stops[routeStopIdx];
     if (!stop) return;
     const site = SITE_BY_ID.get(stop.site_id);
-    if (site) setSelectedSite(site);
+    if (site) {
+      setShowLab(false);
+      setSelectedSite(site);
+    }
   }, [activeRoute, routeStopIdx]);
 
   const filteredSites = useMemo(
@@ -143,6 +156,7 @@ export function App() {
   );
 
   const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all';
+  const hasRightSheet = Boolean(selectedSite) || showLab;
 
   const handleLaunchRoute = useCallback((route: SacredRoute) => {
     setEra('all');
@@ -152,6 +166,8 @@ export function App() {
     setQuery('');
     setShowJourneys(false);
     setShowDistricts(false);
+    setShowAranya(false);
+    setShowLab(false);
     setActiveRoute(route);
     setRouteStopIdx(0);
     setIsRoutePlaying(false);
@@ -174,9 +190,21 @@ export function App() {
   }, []);
 
   const handleSelectSite = useCallback((site: AtlasSite) => {
+    setShowLab(false);
     setSelectedSite(site);
     setSearchFocused(false);
     setShowFilters(false);
+  }, []);
+
+  const handleLocateFromLab = useCallback((siteId: string) => {
+    const site = SITE_BY_ID.get(siteId);
+    if (!site) return;
+    setEra('all');
+    setTier('all');
+    setDistrictId('all');
+    setOnlySolosmasthana(false);
+    setShowLab(false);
+    setSelectedSite(site);
   }, []);
 
   const handleFallbackToSvg = useCallback(() => {
@@ -186,14 +214,14 @@ export function App() {
   const showSearchResults = searchFocused && query.trim().length > 0;
 
   return (
-    <div className={`atlas-viewport${selectedSite ? ' has-sheet' : ''}`}>
+    <div className={`atlas-viewport${hasRightSheet ? ' has-sheet' : ''}`}>
       {/* Full-Bleed Primary Atlas Surface */}
       <main id="atlas-main" className="canvas-layer">
         {viewMode === 'map' && (
           <MapView
             sites={filteredSites}
-            districts={ATLAS_DISTRICTS}
             selectedSite={selectedSite}
+            selectedDistrictId={districtId}
             activeRoute={activeRoute}
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
@@ -208,8 +236,8 @@ export function App() {
         {viewMode === 'svg' && (
           <SvgAtlasView
             sites={filteredSites}
-            districts={ATLAS_DISTRICTS}
             selectedSite={selectedSite}
+            selectedDistrictId={districtId}
             activeRoute={activeRoute}
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
@@ -415,6 +443,17 @@ export function App() {
         <div className="util-group">
           <button
             type="button"
+            className={`util-btn${showLab ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowLab((v) => !v);
+              setSelectedSite(null);
+            }}
+            title={t.labTitle}
+          >
+            <FlaskConical size={13} /> <span>{t.labBtn}</span>
+          </button>
+          <button
+            type="button"
             className="util-btn"
             onClick={() => setLang((l) => (l === 'si' ? 'en' : 'si'))}
           >
@@ -441,8 +480,8 @@ export function App() {
         </div>
       </div>
 
-      {/* Left District Drawer (only when toggled) */}
-      {showDistricts && (
+      {/* Left Drawers: 25 Districts OR 617 Arañña Directory */}
+      {showDistricts && !showAranya && (
         <DistrictPanel
           districts={ATLAS_DISTRICTS}
           reconciliation={DISTRICT_RECONCILIATION}
@@ -453,8 +492,27 @@ export function App() {
         />
       )}
 
-      {/* Right Archival Monograph Sheet (only when a site is selected) */}
-      <SiteInspector site={selectedSite} lang={lang} onClose={() => setSelectedSite(null)} />
+      {showAranya && (
+        <AranyaDrawer
+          directory={ARANYA_DIRECTORY}
+          districts={ATLAS_DISTRICTS}
+          initialDistrictId={districtId}
+          lang={lang}
+          onClose={() => setShowAranya(false)}
+        />
+      )}
+
+      {/* Right Archival Sheet: Evidence Lab OR Site Monograph */}
+      {showLab ? (
+        <EvidenceLabDrawer
+          lab={EVIDENCE_LAB}
+          lang={lang}
+          onLocateSite={handleLocateFromLab}
+          onClose={() => setShowLab(false)}
+        />
+      ) : (
+        <SiteInspector site={selectedSite} lang={lang} onClose={() => setSelectedSite(null)} />
+      )}
 
       {/* Bottom Floating Dock — Era Scrubber OR Active Journey Stepper */}
       <div className="floating-bottom-dock">
@@ -527,11 +585,24 @@ export function App() {
               className={`dock-action${showDistricts ? ' is-active' : ''}`}
               onClick={() => {
                 setShowDistricts((v) => !v);
+                setShowAranya(false);
                 setShowFilters(false);
               }}
             >
               <Layers size={13} />
               <span>{t.districtsToggle}</span>
+            </button>
+            <button
+              type="button"
+              className={`dock-action${showAranya ? ' is-active' : ''}`}
+              onClick={() => {
+                setShowAranya((v) => !v);
+                setShowDistricts(false);
+                setShowFilters(false);
+              }}
+            >
+              <Trees size={13} />
+              <span>{t.aranyaBtn}</span>
             </button>
           </nav>
         )}

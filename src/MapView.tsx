@@ -2,14 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Maximize2 } from 'lucide-react';
-import type { AtlasSite, DistrictSummary, Lang, SacredRoute, Theme } from './types';
-import { getRouteCoordinates } from './data';
+import type { AtlasSite, Lang, SacredRoute, Theme } from './types';
+import {
+  ANURADHAPURA_PRECINCT_IDS,
+  DISTRICTS_GEOJSON,
+  getRouteCoordinates,
+} from './data';
 import { SHORT_MAP_LABELS, TIER_META, UI_STRINGS, pickText } from './strings';
 
 interface MapViewProps {
   sites: AtlasSite[];
-  districts: DistrictSummary[];
   selectedSite: AtlasSite | null;
+  selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
   activeStopIndex: number;
   showDistricts: boolean;
@@ -22,13 +26,14 @@ interface MapViewProps {
 
 const DEFAULT_CENTER: [number, number] = [80.72, 7.88];
 const DEFAULT_ZOOM = 6.95;
+const PRECINCT_EXPAND_ZOOM = 10.6;
 
 // Spatially spaced anchor landmarks whose concise cartographic labels stay visible at island zoom
 const ANCHOR_LANDMARKS = new Set([
   'lk_nagadipa',
-  'lk_anuradhapura',
   'lk_seruwila',
   'lk_sigiriya',
+  'lk_polonnaruwa',
   'lk_dalada_maligawa',
   'lk_kelaniya',
   'lk_dighavapi',
@@ -119,8 +124,8 @@ function createBasemapStyle(theme: Theme): maplibregl.StyleSpecification {
 
 export function MapView({
   sites,
-  districts,
   selectedSite,
+  selectedDistrictId,
   activeRoute,
   activeStopIndex,
   showDistricts,
@@ -133,10 +138,11 @@ export function MapView({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
-  const districtMarkersRef = useRef<maplibregl.Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
-  const [isZoomedIn, setIsZoomedIn] = useState(false);
+  const [currentZoom, setCurrentZoom] = useState(DEFAULT_ZOOM);
   const t = UI_STRINGS[lang];
+
+  const isZoomedIn = currentZoom > DEFAULT_ZOOM + 0.6;
 
   // Initialize MapLibre once
   useEffect(() => {
@@ -160,7 +166,7 @@ export function MapView({
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
       map.on('load', () => setMapReady(true));
       map.on('zoomend', () => {
-        setIsZoomedIn(map.getZoom() > DEFAULT_ZOOM + 0.6);
+        setCurrentZoom(map.getZoom());
       });
       mapRef.current = map;
     } catch {
@@ -170,7 +176,6 @@ export function MapView({
 
     return () => {
       markersRef.current.forEach((m) => m.remove());
-      districtMarkersRef.current.forEach((m) => m.remove());
       map.remove();
       mapRef.current = null;
       setMapReady(false);
@@ -190,6 +195,100 @@ export function MapView({
       map.off('styledata', onStyle);
     };
   }, [theme]);
+
+  // Render 25-District GeoJSON Choropleth polygons
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const srcId = 'lanka-districts-source';
+    const fillId = 'lanka-districts-fill';
+    const lineId = 'lanka-districts-line';
+    const selLineId = 'lanka-districts-selected';
+
+    const cleanup = () => {
+      if (map.getLayer(selLineId)) map.removeLayer(selLineId);
+      if (map.getLayer(lineId)) map.removeLayer(lineId);
+      if (map.getLayer(fillId)) map.removeLayer(fillId);
+      if (map.getSource(srcId)) map.removeSource(srcId);
+    };
+
+    cleanup();
+    if (!showDistricts) return;
+
+    map.addSource(srcId, {
+      type: 'geojson',
+      data: DISTRICTS_GEOJSON as unknown as GeoJSON.GeoJSON,
+    });
+
+    map.addLayer({
+      id: fillId,
+      type: 'fill',
+      source: srcId,
+      paint: {
+        'fill-color': [
+          'interpolate',
+          ['linear'],
+          ['get', 'temple_directory_rows'],
+          0,
+          theme === 'dark' ? '#25211c' : '#f2ead9',
+          150,
+          theme === 'dark' ? '#3d3326' : '#e3cea9',
+          500,
+          theme === 'dark' ? '#6b4c2d' : '#cf9c67',
+          950,
+          theme === 'dark' ? '#945232' : '#b4623e',
+          1600,
+          theme === 'dark' ? '#b85038' : '#8d3522',
+        ],
+        'fill-opacity': theme === 'dark' ? 0.52 : 0.56,
+      },
+    });
+
+    map.addLayer({
+      id: lineId,
+      type: 'line',
+      source: srcId,
+      paint: {
+        'line-color': theme === 'dark' ? '#8c7e6a' : '#7b6c58',
+        'line-width': 1,
+        'line-opacity': 0.85,
+      },
+    });
+
+    map.addLayer({
+      id: selLineId,
+      type: 'line',
+      source: srcId,
+      filter: ['==', ['get', 'id'], selectedDistrictId === 'all' ? '' : selectedDistrictId],
+      paint: {
+        'line-color': theme === 'dark' ? '#e8c47a' : '#7e2a18',
+        'line-width': 2.6,
+      },
+    });
+
+    const onClick = (e: maplibregl.MapLayerMouseEvent) => {
+      const id = e.features?.[0]?.properties?.id as string | undefined;
+      if (id) onSelectDistrict(id);
+    };
+    const onEnter = () => {
+      map.getCanvas().style.cursor = 'pointer';
+    };
+    const onLeave = () => {
+      map.getCanvas().style.cursor = '';
+    };
+
+    map.on('click', fillId, onClick);
+    map.on('mouseenter', fillId, onEnter);
+    map.on('mouseleave', fillId, onLeave);
+
+    return () => {
+      map.off('click', fillId, onClick);
+      map.off('mouseenter', fillId, onEnter);
+      map.off('mouseleave', fillId, onLeave);
+      cleanup();
+    };
+  }, [showDistricts, selectedDistrictId, theme, mapReady, onSelectDistrict]);
 
   // Render route polyline layer
   useEffect(() => {
@@ -246,7 +345,7 @@ export function MapView({
     });
   }, [activeRoute, mapReady]);
 
-  // Render cartographic site markers
+  // Render cartographic site markers + Anuradhapura Sacred Precinct Cluster
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -259,7 +358,45 @@ export function MapView({
       activeRoute.stops.forEach((st, idx) => routeStopMap.set(st.site_id, idx + 1));
     }
 
-    for (const site of sites) {
+    const precinctSites = sites.filter((s) => ANURADHAPURA_PRECINCT_IDS.has(s.id));
+    const selectedIsInPrecinct = Boolean(
+      selectedSite && ANURADHAPURA_PRECINCT_IDS.has(selectedSite.id),
+    );
+    const shouldClusterPrecinct =
+      currentZoom < PRECINCT_EXPAND_ZOOM &&
+      precinctSites.length > 1 &&
+      !selectedIsInPrecinct &&
+      !activeRoute;
+
+    const sitesToRender = shouldClusterPrecinct
+      ? sites.filter((s) => !ANURADHAPURA_PRECINCT_IDS.has(s.id))
+      : sites;
+
+    // Render single Anuradhapura Sacred Precinct cluster badge at island zoom
+    if (shouldClusterPrecinct) {
+      const clusterEl = document.createElement('button');
+      clusterEl.type = 'button';
+      clusterEl.className = 'precinct-cluster-pin';
+      clusterEl.setAttribute('aria-label', t.precinctBadge(precinctSites.length));
+      clusterEl.innerHTML = `<span class="precinct-count">${precinctSites.length}</span><span class="precinct-label">${t.precinctBadge(
+        precinctSites.length,
+      )}</span>`;
+      clusterEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        map.flyTo({
+          center: [80.3965, 8.354],
+          zoom: 13.4,
+          duration: 900,
+          essential: true,
+        });
+      });
+      const cm = new maplibregl.Marker({ element: clusterEl, anchor: 'center' })
+        .setLngLat([80.3964, 8.352])
+        .addTo(map);
+      markersRef.current.push(cm);
+    }
+
+    for (const site of sitesToRender) {
       const isSelected = selectedSite?.id === site.id;
       const stopNum = routeStopMap.get(site.id);
       const isActiveStop =
@@ -311,45 +448,25 @@ export function MapView({
         .addTo(map);
       markersRef.current.push(marker);
     }
-  }, [sites, selectedSite, activeRoute, activeStopIndex, showDistricts, lang, onSelectSite]);
-
-  // Render district bubble overlays
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-
-    districtMarkersRef.current.forEach((m) => m.remove());
-    districtMarkersRef.current = [];
-
-    if (!showDistricts) return;
-
-    for (const d of districts) {
-      const size = Math.max(24, Math.min(50, 18 + Math.sqrt(d.temple_directory_rows) * 0.78));
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'district-bubble';
-      el.style.width = `${size}px`;
-      el.style.height = `${size}px`;
-      el.title = `${pickText(lang, d.name_si, d.name_en)}: ${d.temple_directory_rows.toLocaleString()} · ${d.aranya_rows} Aranya`;
-      el.textContent = String(d.temple_directory_rows);
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        onSelectDistrict(d.id);
-      });
-
-      const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
-        .setLngLat([d.lng, d.lat])
-        .addTo(map);
-      districtMarkersRef.current.push(marker);
-    }
-  }, [districts, showDistricts, lang, onSelectDistrict]);
+  }, [
+    sites,
+    selectedSite,
+    activeRoute,
+    activeStopIndex,
+    showDistricts,
+    currentZoom,
+    lang,
+    t,
+    onSelectSite,
+  ]);
 
   // Smooth flyTo when user selects a site
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selectedSite) return;
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const targetZoom = Math.max(map.getZoom(), 9.6);
+    const minTargetZoom = ANURADHAPURA_PRECINCT_IDS.has(selectedSite.id) ? 13.2 : 9.6;
+    const targetZoom = Math.max(map.getZoom(), minTargetZoom);
     if (prefersReduced) {
       map.jumpTo({ center: [selectedSite.lng, selectedSite.lat], zoom: targetZoom });
     } else {

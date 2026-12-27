@@ -288,6 +288,90 @@
           }
         }
       ]
+    },
+    {
+      "id": "route_tooth_relic",
+      "name_si": "ශ්‍රී දළදා ගමන් මග (අනුරාධපුරය → මහනුවර)",
+      "name_en": "Sacred Tooth Relic Migration (5th–16th c. CE)",
+      "era": "medieval_to_living",
+      "evidence_tier": "chronicle",
+      "color": "#a5422c",
+      "summary_si": "5 වැනි සියවසේ අභයගිරි ෆාහියන් වාර්තාවේ සිට පොළොන්නරුව, බෙලිගල, දඹදෙණිය, යාපහුව, කෝට්ටේ සහ දෙල්ගමුව හරහා මහනුවර දක්වා රාජධානි මාරු වීමත් සමඟ දළදා වහන්සේ වැඩමවූ ඓතිහාසික මාර්ගය.",
+      "summary_en": "1,100-year royal custodianship route of the Sacred Tooth Relic from 5th-century Abhayagiri through Polonnaruwa, Beligala, Dambadeniya, Yapahuwa, Kotte, and Delgamuwa to Kandy.",
+      "stops": [
+        {
+          "site_id": "lk_abhayagiri",
+          "step_si": "අභයගිරිය — 5 වැනි සියවසේ ෆාහියන් වාර්තාව",
+          "step_en": "Abhayagiri — Faxian's 5th-c. Eyewitness Record",
+          "note_si": "අනුරාධපුරයේ රාජකීය දළදා මන්දිරයේ සිට අභයගිරියට පෙරහරින් වැඩමවීම.",
+          "note_en": "Earliest dated eyewitness description of the annual Tooth Relic festival in Anurādhapura.",
+          "citation": { "work": "Faxian", "locator": "Ch. XXXVIII", "url": "https://www.gutenberg.org/cache/epub/2124/pg2124-images.html" }
+        },
+        {
+          "site_id": "lk_polonnaruwa",
+          "step_si": "පොළොන්නරුව දළදා මළුව (අටදාගෙය හා හැටදාගෙය)",
+          "step_en": "Polonnaruwa Daladā Quadrangle",
+          "note_si": "විජයබාහු I, පරාක්‍රමබාහු I සහ නිශ්ශංකමල්ල රජවරුන්ගේ දළදා මන්දිර සංකීර්ණය.",
+          "note_en": "Stone-inscribed Aṭadāge and Häṭadāge relic sanctuaries of the Polonnaruwa period.",
+          "citation": { "work": "UNESCO World Heritage", "locator": "Site 201", "url": "https://whc.unesco.org/en/list/201/" }
+        },
+        {
+          "site_id": "lk_beligala",
+          "step_si": "බෙලිගල පර්වත ආරක්ෂක මන්දිරය",
+          "step_en": "Beligala Hilltop Refuge",
+          "note_si": "තුන්වැනි විජයබාහු රජු කඳු මුදුනේ දළදා හා පාත්‍රා ධාතූන් සුරැකීම.",
+          "note_en": "Vijayabāhu III safeguards the Tooth and Bowl relics atop Billasela (Beligala).",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 81", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_nugawela",
+          "step_si": "නුගවෙල — ගම්මැදි නවාතැන් සම්ප්‍රදාය (ජනප්‍රවාද)",
+          "step_en": "Nugawela — Regional Wayside Folklore Stop",
+          "note_si": "බෙලිගල සිට දඹදෙණියට වැඩමවන අතර නැවතී බෝ පැළයක් රෝපණය කළ බවට ගමේ කතාව.",
+          "note_en": "Local village memory records a rest and Bodhi planting along the Beligala–Dambadeniya procession.",
+          "citation": { "work": "Punyabhoomi Regional Note", "locator": "Nugawela (2023)", "url": "https://punyabhoomi.lk/temple/nugawelapuranaviharaya-org-lk/" }
+        },
+        {
+          "site_id": "lk_dambadeniya",
+          "step_si": "දඹදෙණිය රාජධානිය",
+          "step_en": "Dambadeniya Capital",
+          "note_si": "දෙවැනි පරාක්‍රමබාහු රජුගේ රාජකීය දළදා මන්දිරය හා මහා පූජා.",
+          "note_en": "Parākramabāhu II establishes the relic palace in Jambuddoṇi.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 82–89", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_yapahuwa",
+          "step_si": "යාපහුව පර්වත බලකොටුව",
+          "step_en": "Yapahuwa Rock Citadel",
+          "note_si": "පළමුවැනි බුවනෙකබාහු රජ සමයේ අලංකෘත ගල් පඩිපෙළ දළදා මන්දිරය.",
+          "note_en": "Fortified hilltop Tooth Relic sanctuary of Bhuvanaikabāhu I.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 90", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_kotte",
+          "step_si": "ශ්‍රී ජයවර්ධනපුර කෝට්ටේ",
+          "step_en": "Sri Jayawardenepura Kotte",
+          "note_si": "සයවැනි පරාක්‍රමබාහු රජුගේ තෙමහල් දළදා මන්දිරය.",
+          "note_en": "Three-storey Tooth Relic sanctuary of 15th-century Kotte.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 91", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_delgamuwa",
+          "step_si": "දෙල්ගමුව රජමහා විහාරය",
+          "step_en": "Delgamuwa Sanctuary",
+          "note_si": "16 වැනි සියවසේ කුරහන්ගල තුළ සඟවා ආරක්ෂා කළ සබරගමු පූජාභූමිය.",
+          "note_en": "Concealed sanctuary safeguarding the Tooth Relic during the Sitawaka era.",
+          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 94", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+        },
+        {
+          "site_id": "lk_dalada_maligawa",
+          "step_si": "මහනුවර ශ්‍රී දළදා මාලිගාව",
+          "step_en": "Sri Daladā Māligāwa, Kandy",
+          "note_si": "පළමුවැනි විමලධර්මසූරිය රජුගේ සිට අද දක්වා අඛණ්ඩ දළදා තේවාව පවත්වන පූජාභූමිය.",
+          "note_en": "Living sanctuary maintaining unbroken daily liturgical services since the Kandyan kingdom.",
+          "citation": { "work": "Sri Daladā Māligāwa Official", "locator": "Weekly Service", "url": "https://sridaladamaligawa.lk/weekly-service/" }
+        }
+      ]
     }
   ]
 }
