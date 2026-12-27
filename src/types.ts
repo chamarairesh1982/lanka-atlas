@@ -60,6 +60,7 @@ export interface AtlasSite {
   mahavamsa_id?: string;
   summary_si: string;
   summary_en: string;
+  summary_ta?: string;
   ontology_concepts: string[];
   epigraphy_excerpt?: EpigraphyExcerpt;
   claims: EvidenceClaim[];
@@ -78,11 +79,13 @@ export interface SacredRoute {
   id: string;
   name_si: string;
   name_en: string;
+  name_ta?: string;
   era: Exclude<EraId, 'all'>;
   evidence_tier: EvidenceTier;
   color: string;
   summary_si: string;
   summary_en: string;
+  summary_ta?: string;
   stops: RouteStop[];
 }
 
@@ -233,6 +236,28 @@ export interface HistoricalTimelineData {
   reigns: ReignSnapshot[];
 }
 
+export interface HydraulicCanal {
+  id: string;
+  name_si: string;
+  name_en: string;
+  name_ta?: string;
+  era_si: string;
+  era_en: string;
+  era_ta?: string;
+  color: string;
+  linked_site_id: string;
+  citation: Citation;
+  coordinates: [number, number][];
+}
+
+export interface HydraulicCanalsData {
+  schema_version: number;
+  note_si: string;
+  note_en: string;
+  note_ta?: string;
+  canals: HydraulicCanal[];
+}
+
 export interface AtlasManifest {
   schema_version: number;
   verified: boolean;
@@ -246,6 +271,9 @@ export interface AtlasManifest {
     primary_citations: number;
     evidence_lab_audits: number;
     regional_profiles: number;
+    timeline_reigns?: number;
+    epigraphy_specimens?: number;
+    hydraulic_canals?: number;
     mahavamsa_linked_sites: number;
     ontology_linked_sites: number;
     temple_directory_rows: number;

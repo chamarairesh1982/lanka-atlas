@@ -1,38 +1,40 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "verified": true,
   "counts": {
-    "sites": 80,
+    "sites": 100,
     "routes": 7,
     "route_stops": 45,
     "districts": 25,
     "district_geojson_features": 25,
-    "evidence_claims": 95,
-    "primary_citations": 102,
+    "evidence_claims": 116,
+    "primary_citations": 123,
     "evidence_lab_audits": 6,
     "regional_profiles": 61,
     "timeline_reigns": 8,
-    "epigraphy_specimens": 12,
+    "epigraphy_specimens": 18,
+    "hydraulic_canals": 3,
     "mahavamsa_linked_sites": 17,
-    "ontology_linked_sites": 80,
+    "ontology_linked_sites": 88,
     "temple_directory_rows": 12377,
     "aranya_directory_rows": 617,
     "aranya_geocoded_rows": 14,
     "claims_by_tier": {
-      "epigraphy": 47,
-      "chronicle": 37,
-      "ritual": 6,
+      "epigraphy": 61,
+      "chronicle": 40,
+      "ritual": 10,
       "folklore": 5
     }
   },
   "files": {
-    "atlas-sites.json": "7597dc829496e11c7546211183f7f8cf0028cd8d8f1489a8a965fe32ef904a2f",
-    "atlas-routes.json": "319db33239f1b4e83f36206ee93d7cdef41a6e98888c9d6db5334ebbe1f9bbfb",
+    "atlas-sites.json": "114fccb47e04c9655016e023910398061f876422e67f8b220fa1dc6fb122a3cf",
+    "atlas-routes.json": "cb7615527ff4f85e4624d45c442c1541fc9e9239c927e11cc4fb391686a5eee3",
     "districts-summary.json": "8b84eae4b41951281edf824162fbec6474de811cc578d86771c4679ada696f48",
     "sri-lanka-districts.geo.json": "ef37b2c4cba7ca80a18d1b5f2dd89c31b521bf11fe0a4320b55aad4d08611dc4",
     "aranya-directory.json": "fea823304be718877789f0fc13c7aadbbfb49cdd881e5fb29073a7d7ff68175b",
     "regional-profiles.json": "a7171648656007f021ca18c24c63b52a5e4de941fe83a39c36885fd3e9ef9a34",
     "evidence-lab.json": "785e853f205ae8b2b52a6811bc668a1d0b2dea4e7e1769fbd46b2caab8af24a1",
-    "historical-timeline.json": "5aff2d83b329fed638b23afde11f6591f3b496e89de795eefc1ffbc1be961c9e"
+    "historical-timeline.json": "5aff2d83b329fed638b23afde11f6591f3b496e89de795eefc1ffbc1be961c9e",
+    "hydraulic-canals.json": "b0193bb87686d808efeef2bf8ad4d25e006217ed4885e7f27a2efbba4facd9ae"
   }
 }

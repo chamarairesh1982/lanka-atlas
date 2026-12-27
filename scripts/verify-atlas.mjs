@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
 const publicDataDir = path.join(rootDir, 'public', 'data');
+const publicDownloadsDir = path.join(rootDir, 'public', 'downloads');
 
 const SRI_LANKA_BOUNDS = {
   minLat: 5.85,
@@ -61,6 +62,7 @@ const aranyaFile = readJson('aranya-directory.json');
 const profilesFile = readJson('regional-profiles.json');
 const labFile = readJson('evidence-lab.json');
 const timelineFile = readJson('historical-timeline.json');
+const canalsFile = readJson('hydraulic-canals.json');
 
 const { sites } = sitesFile.data;
 const { routes } = routesFile.data;
@@ -70,6 +72,7 @@ const { entries: aranyaEntries } = aranyaFile.data;
 const { profiles } = profilesFile.data;
 const { audits: labAudits } = labFile.data;
 const { regions: histRegions, reigns: histReigns } = timelineFile.data;
+const { canals: hydraulicCanals } = canalsFile.data;
 
 if (!Array.isArray(districts) || districts.length !== 25) {
   fail(`Expected exactly 25 districts, got ${districts?.length}`);
@@ -255,6 +258,30 @@ if (!Array.isArray(histReigns) || histReigns.length < 6) {
   }
 }
 
+if (!Array.isArray(hydraulicCanals) || hydraulicCanals.length < 3) {
+  fail('Expected at least 3 verified ancient hydraulic canals');
+} else {
+  for (const c of hydraulicCanals) {
+    if (!siteIds.has(c.linked_site_id)) {
+      fail(`Canal ${c.id} references unknown linked_site_id ${c.linked_site_id}`);
+    }
+    if (!Array.isArray(c.coordinates) || c.coordinates.length < 2) {
+      fail(`Canal ${c.id} must have >= 2 coordinate pairs`);
+    } else {
+      for (const [lng, lat] of c.coordinates) {
+        if (
+          lat < SRI_LANKA_BOUNDS.minLat ||
+          lat > SRI_LANKA_BOUNDS.maxLat ||
+          lng < SRI_LANKA_BOUNDS.minLng ||
+          lng > SRI_LANKA_BOUNDS.maxLng
+        ) {
+          fail(`Canal ${c.id} coordinate out of bounds: (${lat}, ${lng})`);
+        }
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('❌ Atlas verification FAILED:');
   for (const err of errors) console.error('  -', err);
@@ -269,13 +296,14 @@ const LAZY_SHARDS = [
   'regional-profiles.json',
   'evidence-lab.json',
   'historical-timeline.json',
+  'hydraulic-canals.json',
 ];
 for (const shard of LAZY_SHARDS) {
   fs.copyFileSync(path.join(dataDir, shard), path.join(publicDataDir, shard));
 }
 
 const manifest = {
-  schema_version: 3,
+  schema_version: 4,
   verified: true,
   counts: {
     sites: sites.length,
@@ -289,6 +317,7 @@ const manifest = {
     regional_profiles: profiles.length,
     timeline_reigns: histReigns.length,
     epigraphy_specimens: sites.filter((s) => Boolean(s.epigraphy_excerpt)).length,
+    hydraulic_canals: hydraulicCanals.length,
     mahavamsa_linked_sites: mahavamsaLinkedCount,
     ontology_linked_sites: ontologyLinkedCount,
     temple_directory_rows: totalTemples,
@@ -305,6 +334,7 @@ const manifest = {
     'regional-profiles.json': profilesFile.sha256,
     'evidence-lab.json': labFile.sha256,
     'historical-timeline.json': timelineFile.sha256,
+    'hydraulic-canals.json': canalsFile.sha256,
   },
 };
 
@@ -314,6 +344,105 @@ fs.writeFileSync(
   'utf8',
 );
 
+// Auto-generate Open-Data Research Exports (GeoJSON, CSV, BibTeX, Manifest)
+fs.mkdirSync(publicDownloadsDir, { recursive: true });
+
+const sitesGeoJson = {
+  type: 'FeatureCollection',
+  name: 'Lanka Atlas Verified Heritage Sites',
+  generated_from: 'https://lanka-atlas.web.app/',
+  features: sites.map((s) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
+    properties: {
+      id: s.id,
+      name_en: s.name_en,
+      name_si: s.name_si,
+      name_ta: s.name_ta || '',
+      district_id: s.district_id,
+      category: s.category,
+      primary_tier: s.primary_tier,
+      coord_precision: s.coord_precision,
+      eras: s.eras,
+      summary_en: s.summary_en,
+      summary_si: s.summary_si,
+      summary_ta: s.summary_ta || '',
+      epigraphy_source: s.epigraphy_excerpt?.source_id || null,
+      citations: s.claims.flatMap((cl) => cl.citations.map((ci) => `${ci.work} (${ci.locator}): ${ci.url}`)),
+    },
+  })),
+};
+fs.writeFileSync(
+  path.join(publicDownloadsDir, 'lanka-atlas-sites.geojson'),
+  JSON.stringify(sitesGeoJson, null, 2) + '\n',
+  'utf8',
+);
+
+const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+const csvLines = [
+  'id,name_en,name_si,name_ta,district_id,category,primary_tier,coord_precision,lat,lng,eras,claims_count,primary_citation_urls',
+  ...sites.map((s) =>
+    [
+      s.id,
+      s.name_en,
+      s.name_si,
+      s.name_ta || '',
+      s.district_id,
+      s.category,
+      s.primary_tier,
+      s.coord_precision,
+      s.lat,
+      s.lng,
+      s.eras.join('|'),
+      s.claims.length,
+      s.claims.flatMap((c) => c.citations.map((ci) => ci.url)).join(' ; '),
+    ]
+      .map(csvEsc)
+      .join(','),
+  ),
+];
+fs.writeFileSync(
+  path.join(publicDownloadsDir, 'lanka-atlas-sites.csv'),
+  '\uFEFF' + csvLines.join('\n') + '\n',
+  'utf8',
+);
+
+const bibSeen = new Map();
+let bibIdx = 1;
+const collectCitation = (cit, siteRef) => {
+  const key = `${cit.work}|||${cit.url}`;
+  if (!bibSeen.has(key)) {
+    bibSeen.set(key, { id: `lanka_atlas_ref_${String(bibIdx++).padStart(3, '0')}`, cit, refs: new Set([siteRef]) });
+  } else {
+    bibSeen.get(key).refs.add(siteRef);
+  }
+};
+for (const s of sites) {
+  for (const cl of s.claims) {
+    for (const ci of cl.citations) collectCitation(ci, s.id);
+  }
+}
+for (const r of routes) {
+  for (const st of r.stops) collectCitation(st.citation, r.id);
+}
+for (const c of hydraulicCanals) {
+  collectCitation(c.citation, c.id);
+}
+const bibTex = [
+  '% Lanka Atlas — Primary Source Bibliography (Auto-generated by verify-atlas.mjs)',
+  '% Live Atlas: https://lanka-atlas.web.app/',
+  '',
+  ...Array.from(bibSeen.values()).map(
+    ({ id, cit, refs }) =>
+      `@misc{${id},\n  title = {${cit.work.replace(/[{}]/g, '')}},\n  note = {${cit.locator.replace(/[{}]/g, '')}; Cited in: ${Array.from(refs).slice(0, 6).join(', ')}},\n  howpublished = {\\url{${cit.url}}}\n}`,
+  ),
+].join('\n\n') + '\n';
+fs.writeFileSync(path.join(publicDownloadsDir, 'lanka-atlas-bibliography.bib'), bibTex, 'utf8');
+fs.copyFileSync(
+  path.join(dataDir, 'manifest.json'),
+  path.join(publicDownloadsDir, 'lanka-atlas-manifest.json'),
+);
+
 console.log(
-  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} claims (${totalCitations} citations), ${labAudits.length} lab audits, ${profiles.length} regional profiles, ${districts.length} GeoJSON districts (${totalTemples} temple rows, ${aranyaEntries.length} aranyas [${geocodedAranyas} geocoded]).`,
+  `✅ Atlas verified: ${sites.length} sites, ${routes.length} routes (${totalRouteStops} stops), ${totalClaims} claims (${totalCitations} citations), ${manifest.counts.epigraphy_specimens} epigraphy specimens, ${hydraulicCanals.length} hydraulic canals, ${labAudits.length} lab audits, ${profiles.length} regional profiles, ${districts.length} GeoJSON districts (${totalTemples} temple rows, ${aranyaEntries.length} aranyas [${geocodedAranyas} geocoded]).`,
 );

@@ -1,4 +1,4 @@
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, Download, X } from 'lucide-react';
 import type { AtlasManifest, Lang } from './types';
 import { TIER_META, UI_STRINGS, pickText } from './strings';
 
@@ -85,6 +85,25 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
               </div>
             );
           })}
+        </div>
+
+        <div className="open-data-box">
+          <h3 className="ledger-heading">{t.openDataTitle}</h3>
+          <p className="open-data-desc">{t.openDataDesc}</p>
+          <div className="open-data-links">
+            <a href="./downloads/lanka-atlas-sites.geojson" download className="download-pill">
+              <Download size={12} /> GeoJSON (100 sites)
+            </a>
+            <a href="./downloads/lanka-atlas-sites.csv" download className="download-pill">
+              <Download size={12} /> CSV (UTF-8)
+            </a>
+            <a href="./downloads/lanka-atlas-bibliography.bib" download className="download-pill">
+              <Download size={12} /> BibTeX (.bib)
+            </a>
+            <a href="./downloads/lanka-atlas-manifest.json" download className="download-pill">
+              <Download size={12} /> SHA-256 Manifest
+            </a>
+          </div>
         </div>
 
         <div className="sha-box">

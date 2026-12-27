@@ -6,6 +6,7 @@ import type {
   AtlasSite,
   DistrictsGeoJSON,
   HistoricalRegion,
+  HydraulicCanalsData,
   Lang,
   SacredRoute,
   Theme,
@@ -17,6 +18,7 @@ interface MapViewProps {
   sites: AtlasSite[];
   districtsGeo: DistrictsGeoJSON | null;
   historicalRegions: HistoricalRegion[] | null;
+  hydraulicCanals: HydraulicCanalsData | null;
   highlightSiteIds: Set<string> | null;
   focusCoord: { lat: number; lng: number; label: string } | null;
   selectedSite: AtlasSite | null;
@@ -25,6 +27,7 @@ interface MapViewProps {
   activeStopIndex: number;
   showDistricts: boolean;
   showRegions: boolean;
+  showCanals: boolean;
   lang: Lang;
   theme: Theme;
   onSelectSite: (site: AtlasSite) => void;
@@ -134,6 +137,7 @@ export function MapView({
   sites,
   districtsGeo,
   historicalRegions,
+  hydraulicCanals,
   highlightSiteIds,
   focusCoord,
   selectedSite,
@@ -142,6 +146,7 @@ export function MapView({
   activeStopIndex,
   showDistricts,
   showRegions,
+  showCanals,
   lang,
   theme,
   onSelectSite,
@@ -391,6 +396,64 @@ export function MapView({
       },
     });
   }, [activeRoute, mapReady]);
+
+  // Render Ancient Hydraulic Feeder Canals overlay
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const srcId = 'lanka-canals-source';
+    const glowId = 'lanka-canals-glow';
+    const lineId = 'lanka-canals-line';
+
+    const cleanup = () => {
+      if (map.getLayer(lineId)) map.removeLayer(lineId);
+      if (map.getLayer(glowId)) map.removeLayer(glowId);
+      if (map.getSource(srcId)) map.removeSource(srcId);
+    };
+
+    cleanup();
+    if (!showCanals || !hydraulicCanals) return;
+
+    map.addSource(srcId, {
+      type: 'geojson',
+      data: {
+        type: 'FeatureCollection',
+        features: hydraulicCanals.canals.map((c) => ({
+          type: 'Feature',
+          properties: { id: c.id, color: c.color, linked_site_id: c.linked_site_id },
+          geometry: { type: 'LineString', coordinates: c.coordinates },
+        })),
+      },
+    });
+
+    map.addLayer({
+      id: glowId,
+      type: 'line',
+      source: srcId,
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': 8,
+        'line-opacity': theme === 'dark' ? 0.34 : 0.24,
+      },
+    });
+
+    map.addLayer({
+      id: lineId,
+      type: 'line',
+      source: srcId,
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': 2.8,
+        'line-dasharray': [4, 2],
+        'line-opacity': 0.96,
+      },
+    });
+
+    return cleanup;
+  }, [showCanals, hydraulicCanals, theme, mapReady]);
 
   // Render cartographic site markers + Anuradhapura Sacred Precinct Cluster
   useEffect(() => {

@@ -106,7 +106,9 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
             ? `${site.name_en} · ${site.name_si}`
             : pickText(lang, site.name_en, site.name_si)}
         </p>
-        <p className="monograph-lead">{pickText(lang, site.summary_si, site.summary_en)}</p>
+        <p className="monograph-lead">
+          {pickText(lang, site.summary_si, site.summary_en, site.summary_ta)}
+        </p>
 
         <div className="monograph-meta-strip">
           <div>

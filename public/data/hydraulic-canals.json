@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "note_si": "මෙම වාරි ඇළ මාර්ග රේඛා ශ්‍රී ලංකාවේ ප්‍රධාන පුරාණ ජල පෝෂක පද්ධති තුනේ (ජය ගඟ, ඇළහැර-මින්නේරිය-කන්තලේ, මිනිපේ-සොරබොර) සංකේතාත්මක භූගෝලීය ගමන් පථයන් පෙන්වයි.",
+  "note_en": "Schematic geographic alignments of Sri Lanka’s three primary ancient inter-basin hydraulic feeder cascades connecting major reservoirs (wewa) documented by Brohier (1934) and the Mahāvaṃsa.",
+  "note_ta": "இலங்கையின் மூன்று முதன்மைப் பண்டைய நீர்ப்பாசனக் கால்வாய் அமைப்புகளின் (ஜயகங்கை, எலஹெர–கந்தளாய், மினிபே–சொரபொர) வரைபடப் பாதைகள்.",
+  "canals": [
+    {
+      "id": "canal_jaya_ganga",
+      "name_si": "ජය ගඟ / යෝධ ඇළ (කලා වැව → තිසා වැව)",
+      "name_en": "Jaya Gaṅga / Yōda Äla (87 km, 1:10,000 gradient)",
+      "name_ta": "ஜயகங்கை / யோத எல (87 கி.மீ, 1:10,000 சாய்வு)",
+      "era_si": "ක්‍රි.ව. 5 වන සියවස (ධාතුසේන රජු)",
+      "era_en": "5th c. CE (King Dhātusena)",
+      "era_ta": "கி.பி. 5ஆம் நூற்றாண்டு (மன்னன் தாதுசேனன்)",
+      "color": "#1b6d7c",
+      "linked_site_id": "lk_yoda_ela",
+      "citation": {
+        "work": "R. L. Brohier, Ancient Irrigation Works in Ceylon (1934)",
+        "locator": "Part II — Jaya Ganga (Kala Wewa to Tissa Wewa)",
+        "url": "https://en.wikipedia.org/wiki/Yoda_Ela"
+      },
+      "coordinates": [
+        [
+          80.5419,
+          8.0197
+        ],
+        [
+          80.525,
+          8.065
+        ],
+        [
+          80.495,
+          8.118
+        ],
+        [
+          80.47,
+          8.172
+        ],
+        [
+          80.442,
+          8.225
+        ],
+        [
+          80.415,
+          8.275
+        ],
+        [
+          80.3886,
+          8.3389
+        ]
+      ]
+    },
+    {
+      "id": "canal_elahera_kantalai",
+      "name_si": "ඇළහැර – මින්නේරිය – කන්තලේ වාරි පද්ධතිය",
+      "name_en": "Älahära – Minnēriya – Kantalai Feeder Cascade",
+      "name_ta": "எலஹெர – மின்னேரியா – கந்தளாய் நீர்ப்பாசனத் தொடர்",
+      "era_si": "ක්‍රි.ව. 1–7 සියවස් (වසභ, මහසෙන්, අග්ගබෝධි II)",
+      "era_en": "1st–7th c. CE (Vasabha, Mahāsena & Aggabodhi II)",
+      "era_ta": "கி.பி. 1–7ஆம் நூ. (வசபன், மகாசேனன், அக்கபோதி II)",
+      "color": "#1e7b63",
+      "linked_site_id": "lk_elahera",
+      "citation": {
+        "work": "R. L. Brohier, Ancient Irrigation Works in Ceylon / Cūḷavaṃsa",
+        "locator": "Amban Ganga Diversion — Elahera to Kantale",
+        "url": "https://en.wikipedia.org/wiki/Elahera_Anicut"
+      },
+      "coordinates": [
+        [
+          80.7858,
+          7.7372
+        ],
+        [
+          80.84,
+          7.835
+        ],
+        [
+          80.885,
+          7.935
+        ],
+        [
+          80.9036,
+          8.0342
+        ],
+        [
+          80.945,
+          8.155
+        ],
+        [
+          80.975,
+          8.26
+        ],
+        [
+          80.9964,
+          8.3669
+        ]
+      ]
+    },
+    {
+      "id": "canal_minipe_mahaweli",
+      "name_si": "මිනිපේ – මහවැලි – සොරබොර වාරි පද්ධතිය",
+      "name_en": "Minipe Anicut – Mahaweli – Sorabora Diversion",
+      "name_ta": "மினிபே அணைக்கட்டு – மகாவலி – சொரபொர நீர்ப்பாசனம்",
+      "era_si": "ක්‍රි.ව. 5–12 සියවස් (දාසෙන්කැලි / ධාතුසේන – පරාක්‍රමබාහු I)",
+      "era_en": "5th–12th c. CE (Dhātusena to Parākramabāhu I)",
+      "era_ta": "கி.பி. 5–12ஆம் நூ. (தாதுசேனன் – முதலாம் பராக்கிரமபாகு)",
+      "color": "#2c6f9e",
+      "linked_site_id": "lk_sorabora",
+      "citation": {
+        "work": "Cūḷavaṃsa & R. L. Brohier (1934)",
+        "locator": "Minipe Ela & Mahaweli Left/Right Bank Ancient Diversions",
+        "url": "https://en.wikipedia.org/wiki/Sorabora_Wewa"
+      },
+      "coordinates": [
+        [
+          80.985,
+          7.215
+        ],
+        [
+          80.995,
+          7.265
+        ],
+        [
+          81.005,
+          7.315
+        ],
+        [
+          81.0128,
+          7.3389
+        ],
+        [
+          81.028,
+          7.45
+        ],
+        [
+          81.045,
+          7.59
+        ],
+        [
+          81.11,
+          7.72
+        ]
+      ]
+    }
+  ]
+}

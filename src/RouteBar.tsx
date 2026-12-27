@@ -55,12 +55,12 @@ export function RouteBar({
     <div
       className="route-stepper"
       role="region"
-      aria-label={pickText(lang, route.name_si, route.name_en)}
+      aria-label={pickText(lang, route.name_si, route.name_en, route.name_ta)}
     >
       <div className="route-stepper-top">
         <div className="route-stepper-title">
           <span className="route-swatch" style={{ background: route.color }} />
-          <span>{pickText(lang, route.name_si, route.name_en)}</span>
+          <span>{pickText(lang, route.name_si, route.name_en, route.name_ta)}</span>
           <span className="plate-count">{t.stopOf(stopIndex + 1, route.stops.length)}</span>
         </div>
         <div className="route-stepper-controls">

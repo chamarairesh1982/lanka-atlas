@@ -83,7 +83,9 @@
             "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
           }
         }
-      ]
+      ],
+      "name_ta": "மகாவம்சத்தின் மூன்று இலங்கை வருகைகள்",
+      "summary_ta": "மகாவம்சத்தின் முதலாம் அத்தியாயத்தில் பதிவு செய்யப்பட்ட மஹியங்கனை, நாகதீபம், களனி, சிவனொளிபாதம் மற்றும் திகவாபி வழித்தடம்."
     },
     {
       "id": "route_mahinda_mission",
@@ -143,7 +145,9 @@
             "url": "https://vipassana.org/resources/mahavamsa/mhv17.html"
           }
         }
-      ]
+      ],
+      "name_ta": "மகிந்த தேரர் வருகை & மகாவிகாரை நிறுவல்",
+      "summary_ta": "கி.மு. 3ஆம் நூற்றாண்டில் மிகிந்தலை முதல் அநுராதபுர மகாவிகாரை மற்றும் தூபாராமம் வரையிலான வரலாற்றுப் பாதை."
     },
     {
       "id": "route_bodhi_voyage",
@@ -203,7 +207,9 @@
             "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
           }
         }
-      ]
+      ],
+      "name_ta": "சங்கமித்தை தேரி & புனித ஜய ஸ்ரீ மகா போதி பாதை",
+      "summary_ta": "வடக்கு தம்பகொளபட்டுன துறைமுகம் முதல் அநுராதபுர மகா மேகவனம் வரையிலான புனித போதி கிளைப் பயண வழி."
     },
     {
       "id": "route_relic_and_canon",
@@ -287,7 +293,9 @@
             "url": "https://sridaladamaligawa.lk/weekly-service/"
           }
         }
-      ]
+      ],
+      "name_ta": "தாது மரபு, திரிபிடக எழுத்தாக்கம் & தலைநகரங்கள்",
+      "summary_ta": "மகாமம், சேருவில, அநுராதபுரம் மற்றும் மாத்தளை அலுவிஹாரை இணைக்கும் வரலாற்று மரபுப் பாதை."
     },
     {
       "id": "route_tooth_relic",
@@ -305,7 +313,11 @@
           "step_en": "Abhayagiri — Faxian's 5th-c. Eyewitness Record",
           "note_si": "අනුරාධපුරයේ රාජකීය දළදා මන්දිරයේ සිට අභයගිරියට පෙරහරින් වැඩමවීම.",
           "note_en": "Earliest dated eyewitness description of the annual Tooth Relic festival in Anurādhapura.",
-          "citation": { "work": "Faxian", "locator": "Ch. XXXVIII", "url": "https://www.gutenberg.org/cache/epub/2124/pg2124-images.html" }
+          "citation": {
+            "work": "Faxian",
+            "locator": "Ch. XXXVIII",
+            "url": "https://www.gutenberg.org/cache/epub/2124/pg2124-images.html"
+          }
         },
         {
           "site_id": "lk_polonnaruwa",
@@ -313,7 +325,11 @@
           "step_en": "Polonnaruwa Daladā Quadrangle",
           "note_si": "විජයබාහු I, පරාක්‍රමබාහු I සහ නිශ්ශංකමල්ල රජවරුන්ගේ දළදා මන්දිර සංකීර්ණය.",
           "note_en": "Stone-inscribed Aṭadāge and Häṭadāge relic sanctuaries of the Polonnaruwa period.",
-          "citation": { "work": "UNESCO World Heritage", "locator": "Site 201", "url": "https://whc.unesco.org/en/list/201/" }
+          "citation": {
+            "work": "UNESCO World Heritage",
+            "locator": "Site 201",
+            "url": "https://whc.unesco.org/en/list/201/"
+          }
         },
         {
           "site_id": "lk_beligala",
@@ -321,7 +337,11 @@
           "step_en": "Beligala Hilltop Refuge",
           "note_si": "තුන්වැනි විජයබාහු රජු කඳු මුදුනේ දළදා හා පාත්‍රා ධාතූන් සුරැකීම.",
           "note_en": "Vijayabāhu III safeguards the Tooth and Bowl relics atop Billasela (Beligala).",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 81", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 81",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_nugawela",
@@ -329,7 +349,11 @@
           "step_en": "Nugawela — Regional Wayside Folklore Stop",
           "note_si": "බෙලිගල සිට දඹදෙණියට වැඩමවන අතර නැවතී බෝ පැළයක් රෝපණය කළ බවට ගමේ කතාව.",
           "note_en": "Local village memory records a rest and Bodhi planting along the Beligala–Dambadeniya procession.",
-          "citation": { "work": "Punyabhoomi Regional Note", "locator": "Nugawela (2023)", "url": "https://punyabhoomi.lk/temple/nugawelapuranaviharaya-org-lk/" }
+          "citation": {
+            "work": "Punyabhoomi Regional Note",
+            "locator": "Nugawela (2023)",
+            "url": "https://punyabhoomi.lk/temple/nugawelapuranaviharaya-org-lk/"
+          }
         },
         {
           "site_id": "lk_dambadeniya",
@@ -337,7 +361,11 @@
           "step_en": "Dambadeniya Capital",
           "note_si": "දෙවැනි පරාක්‍රමබාහු රජුගේ රාජකීය දළදා මන්දිරය හා මහා පූජා.",
           "note_en": "Parākramabāhu II establishes the relic palace in Jambuddoṇi.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 82–89", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 82–89",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_yapahuwa",
@@ -345,7 +373,11 @@
           "step_en": "Yapahuwa Rock Citadel",
           "note_si": "පළමුවැනි බුවනෙකබාහු රජ සමයේ අලංකෘත ගල් පඩිපෙළ දළදා මන්දිරය.",
           "note_en": "Fortified hilltop Tooth Relic sanctuary of Bhuvanaikabāhu I.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 90", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 90",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_kotte",
@@ -353,7 +385,11 @@
           "step_en": "Sri Jayawardenepura Kotte",
           "note_si": "සයවැනි පරාක්‍රමබාහු රජුගේ තෙමහල් දළදා මන්දිරය.",
           "note_en": "Three-storey Tooth Relic sanctuary of 15th-century Kotte.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 91", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 91",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_delgamuwa",
@@ -361,7 +397,11 @@
           "step_en": "Delgamuwa Sanctuary",
           "note_si": "16 වැනි සියවසේ කුරහන්ගල තුළ සඟවා ආරක්ෂා කළ සබරගමු පූජාභූමිය.",
           "note_en": "Concealed sanctuary safeguarding the Tooth Relic during the Sitawaka era.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 94", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 94",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_dalada_maligawa",
@@ -369,9 +409,15 @@
           "step_en": "Sri Daladā Māligāwa, Kandy",
           "note_si": "පළමුවැනි විමලධර්මසූරිය රජුගේ සිට අද දක්වා අඛණ්ඩ දළදා තේවාව පවත්වන පූජාභූමිය.",
           "note_en": "Living sanctuary maintaining unbroken daily liturgical services since the Kandyan kingdom.",
-          "citation": { "work": "Sri Daladā Māligāwa Official", "locator": "Weekly Service", "url": "https://sridaladamaligawa.lk/weekly-service/" }
+          "citation": {
+            "work": "Sri Daladā Māligāwa Official",
+            "locator": "Weekly Service",
+            "url": "https://sridaladamaligawa.lk/weekly-service/"
+          }
         }
-      ]
+      ],
+      "name_ta": "புனித தந்த தாதுவின் வரலாற்றுப் பயணம் (கி.பி. 5–16ஆம் நூ.)",
+      "summary_ta": "அநுராதபுரம், பொலன்னறுவை, தம்பதெனியா, யாப்பஹுவ, குருநாகல், கம்பளை, கோட்டை, தெல்கமுவ வழியாகக் கண்டி வரை."
     },
     {
       "id": "route_hydraulic_civilization",
@@ -389,7 +435,11 @@
           "step_en": "Kalāwewa — King Dhātusena's Source Reservoir",
           "note_si": "රජරට අන්තර්-ද්‍රෝණි ජල පද්ධතියේ ප්‍රධාන ජල ප්‍රභවය.",
           "note_en": "Primary headwater reservoir feeding the 5th-century inter-basin canal.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 38.45", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 38.45",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_yoda_ela",
@@ -397,7 +447,11 @@
           "step_en": "Jaya Ganga / Yoda Ela Contour Canal (87 km)",
           "note_si": "සියුම් ගුරුත්ව බෑවුමකින් ගම් වැව් පෝෂණය කරමින් අනුරාධපුරයට ජලය ගෙන යාම.",
           "note_en": "Contour canal maintaining ~10 cm/km gradient while feeding cascade village tanks.",
-          "citation": { "work": "UNESCO World Heritage", "locator": "Site 200 Hydraulic System", "url": "https://whc.unesco.org/en/list/200/" }
+          "citation": {
+            "work": "UNESCO World Heritage",
+            "locator": "Site 200 Hydraulic System",
+            "url": "https://whc.unesco.org/en/list/200/"
+          }
         },
         {
           "site_id": "lk_tissa_wewa",
@@ -405,7 +459,11 @@
           "step_en": "Tissa Wewa, Anurādhapura",
           "note_si": "රාජකීය උයන් සහ මහාවිහාර නාගරික ජල පද්ධතියේ අවසාන ගමනාන්තය.",
           "note_en": "Terminal urban reservoir supplying Anurādhapura's gardens and monastic precincts.",
-          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 20", "url": "https://vipassana.org/resources/mahavamsa/mhv20.html" }
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 20",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv20.html"
+          }
         },
         {
           "site_id": "lk_padaviya",
@@ -413,7 +471,11 @@
           "step_en": "Padaviya Tank & Bund Pillar Inscription",
           "note_si": "වැව් බැම්මේ ශිලා ලිපියෙන් ප්‍රතිසංස්කරණය තහවුරු කෙරෙන උතුරු මහා ජලාශය.",
           "note_en": "Northern mega-tank with a 12th-century restoration pillar on the bund.",
-          "citation": { "work": "IAHS Epigraphy", "locator": "Padaviya records", "url": "https://db.inscriptions.lk/search?q=Padaviya" }
+          "citation": {
+            "work": "IAHS Epigraphy",
+            "locator": "Padaviya records",
+            "url": "https://db.inscriptions.lk/search?q=Padaviya"
+          }
         },
         {
           "site_id": "lk_kantalai",
@@ -421,7 +483,11 @@
           "step_en": "Kantalai Tank (Gaṅgātaḷāka)",
           "note_si": "7 වැනි සියවසේ නැගෙනහිර තැනිතලා ජල සැපයුම් කේන්ද්‍රය.",
           "note_en": "7th-century eastern dry-zone reservoir.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 42.67", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 42.67",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_minneriya",
@@ -429,7 +495,11 @@
           "step_en": "Minneriya Reservoir (King Mahāsena)",
           "note_si": "4 වැනි සියවසේ මණිහීර වැව.",
           "note_en": "4th-century dry-zone hydraulic milestone attributed to Mahāsena.",
-          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 37.47", "url": "https://buddhadust.net/resources/pdf/geiger/mahavamsa.pdf" }
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 37.47",
+            "url": "https://buddhadust.net/resources/pdf/geiger/mahavamsa.pdf"
+          }
         },
         {
           "site_id": "lk_parakrama_samudra",
@@ -437,7 +507,11 @@
           "step_en": "Parākrama Samudra, Polonnaruwa",
           "note_si": "වැව් පහක් ඒකාබද්ධ කළ 12 වැනි සියවසේ මහා සමුද්‍රය.",
           "note_en": "12th-century consolidation of five reservoirs under Parākramabāhu I.",
-          "citation": { "work": "Cūḷavaṃsa", "locator": "Ch. 68", "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html" }
+          "citation": {
+            "work": "Cūḷavaṃsa",
+            "locator": "Ch. 68",
+            "url": "https://books.lakdiva.org.lk/culavamsa/vol_2.html"
+          }
         },
         {
           "site_id": "lk_sorabora",
@@ -445,9 +519,15 @@
           "step_en": "Sorabora Wewa (Granite Rock Sluice)",
           "note_si": "ස්වාභාවික ගල හාරා සෑදූ සොරොව්ව සහ ඌව ජනප්‍රවාදය.",
           "note_en": "Unique granite-cut sluice reservoir near Mahiyangana.",
-          "citation": { "work": "Sri Lanka Irrigation Heritage", "locator": "Sorabora Wewa", "url": "https://www.srilanka.travel/" }
+          "citation": {
+            "work": "Sri Lanka Irrigation Heritage",
+            "locator": "Sorabora Wewa",
+            "url": "https://www.srilanka.travel/"
+          }
         }
-      ]
+      ],
+      "name_ta": "பண்டைய நீர்ப்பாசன நாகரிக அச்சு (குளங்கள் & கால்வாய்கள்)",
+      "summary_ta": "அபயவெவ, திஸ்ஸவெவ, கலாவெவ, யோத எல, எலஹெர, மின்னேரியா, கந்தளாய் மற்றும் பராக்கிரம சமுத்திரம் இணைக்கும் பொறியியல் வலை."
     },
     {
       "id": "route_ancient_ports",
@@ -465,7 +545,11 @@
           "step_en": "Mantai (Mahātittha) Emporium Port",
           "note_si": "අනුරාධපුර රාජධානිය ඉන්දියන් සාගර වෙළෙඳාමට සම්බන්ධ කළ ප්‍රධාන වරාය.",
           "note_en": "Ancient northwestern port linking Anurādhapura to Indian Ocean trade.",
-          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 7 & Ch. 33", "url": "https://vipassana.org/resources/mahavamsa/mhv07.html" }
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 7 & Ch. 33",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv07.html"
+          }
         },
         {
           "site_id": "lk_dambakola_patuna",
@@ -473,7 +557,11 @@
           "step_en": "Dambakola Patuna (Jambukola)",
           "note_si": "සංඝමිත්තා තෙරණිය හා බෝධි ශාඛාව ගොඩබෑ උතුරු වරාය.",
           "note_en": "Northern landing port of the Bodhi mission.",
-          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 19", "url": "https://vipassana.org/resources/mahavamsa/mhv19.html" }
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 19",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv19.html"
+          }
         },
         {
           "site_id": "lk_kantarodai",
@@ -481,7 +569,11 @@
           "step_en": "Kantarodai Coral-Stone Stūpas",
           "note_si": "යාපනය අර්ධද්වීපයේ පැරණි බෞද්ධ ආරාමික කැණීම් භූමිය.",
           "note_en": "Early Anurādhapura-era stūpa cluster in Jaffna.",
-          "citation": { "work": "Department of Archaeology", "locator": "Kantarodai", "url": "https://www.srilanka.travel/" }
+          "citation": {
+            "work": "Department of Archaeology",
+            "locator": "Kantarodai",
+            "url": "https://www.srilanka.travel/"
+          }
         },
         {
           "site_id": "lk_tiriyaya",
@@ -489,7 +581,11 @@
           "step_en": "Tiriyāya Girikaṇḍika Cetiya",
           "note_si": "7–8 සියවස්වල නාවික වෙළෙඳ සමූහයාගේ සංස්කෘත ශිලා ලිපිය.",
           "note_en": "7th–8th c. Sanskrit rock inscription of maritime merchant guilds.",
-          "citation": { "work": "Siddham Epigraphy", "locator": "IN03187", "url": "https://siddham.network/inscription/in03187/?section=metadata" }
+          "citation": {
+            "work": "Siddham Epigraphy",
+            "locator": "IN03187",
+            "url": "https://siddham.network/inscription/in03187/?section=metadata"
+          }
         },
         {
           "site_id": "lk_velgam_vehera",
@@ -497,7 +593,11 @@
           "step_en": "Velgam Vehera (Tamil Buddhist Monastery)",
           "note_si": "11 වැනි සියවසේ දෙමළ ශිලා ලේඛන මගින් තහවුරු වූ බෞද්ධ විහාරය.",
           "note_en": "Historic monastery with 11th-c. Chola Tamil Buddhist endowments.",
-          "citation": { "work": "IAHS Epigraphy", "locator": "Velgam Vehera", "url": "https://db.inscriptions.lk/search?q=Velgam" }
+          "citation": {
+            "work": "IAHS Epigraphy",
+            "locator": "Velgam Vehera",
+            "url": "https://db.inscriptions.lk/search?q=Velgam"
+          }
         },
         {
           "site_id": "lk_muhudu_maha_vihara",
@@ -505,7 +605,11 @@
           "step_en": "Muhudu Mahā Vihāra (Pottuvil Coast)",
           "note_si": "නැගෙනහිර වෙරළේ වැලි කඳු අතර සංරක්ෂිත පුරාණ ආරාමය.",
           "note_en": "Eastern coastal dune sanctuary of ancient Ruhuna.",
-          "citation": { "work": "Department of Archaeology", "locator": "Muhudu Maha Vihara", "url": "https://www.srilanka.travel/" }
+          "citation": {
+            "work": "Department of Archaeology",
+            "locator": "Muhudu Maha Vihara",
+            "url": "https://www.srilanka.travel/"
+          }
         },
         {
           "site_id": "lk_devinuwara",
@@ -513,7 +617,11 @@
           "step_en": "Devinuwara (Dondra Headland)",
           "note_si": "7 වැනි සියවසේ ගල්ගේ ස්මාරකය සහ දකුණු සාගරික මධ්‍යස්ථානය.",
           "note_en": "Southernmost maritime sanctuary and medieval inscription centre.",
-          "citation": { "work": "IAHS Epigraphy", "locator": "Devinuwara", "url": "https://db.inscriptions.lk/search?q=Devinuwara" }
+          "citation": {
+            "work": "IAHS Epigraphy",
+            "locator": "Devinuwara",
+            "url": "https://db.inscriptions.lk/search?q=Devinuwara"
+          }
         },
         {
           "site_id": "lk_kelaniya",
@@ -521,9 +629,15 @@
           "step_en": "Kelaniya (Western Riverine Gateway)",
           "note_si": "කැලණි ගං මිටියාවත හා බටහිර වෙරළබඩ සම්ප්‍රදාය.",
           "note_en": "Western riverine sanctuary completing the island maritime circuit.",
-          "citation": { "work": "Mahāvaṃsa", "locator": "Ch. 1.71–76", "url": "https://vipassana.org/resources/mahavamsa/mhv01.html" }
+          "citation": {
+            "work": "Mahāvaṃsa",
+            "locator": "Ch. 1.71–76",
+            "url": "https://vipassana.org/resources/mahavamsa/mhv01.html"
+          }
         }
-      ]
+      ],
+      "name_ta": "பண்டைய கடல் துறைமுகங்கள் & கடற்கரைப் பாரம்பரியச் சுற்று",
+      "summary_ta": "தம்பகொளபட்டுன, கந்தரோடை, மாந்தை, வெல்கம் விகாரை, திருக்கோணமலை, முஹுது மகா விகாரை மற்றும் தெவிநுவர இணைக்கும் கடல் வணிக வழி."
     }
   ]
 }

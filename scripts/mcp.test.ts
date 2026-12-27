@@ -44,7 +44,7 @@ function callMcp(requests: object[]): Promise<Record<string, unknown>[]> {
 }
 
 describe('Lanka Atlas read-only MCP stdio server', () => {
-  it('initializes, lists 6 read-only tools, and returns grounded JSON payloads', async () => {
+  it('initializes, lists 7 read-only tools, and returns grounded JSON payloads', async () => {
     const res = await callMcp([
       { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
       { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
@@ -79,19 +79,27 @@ describe('Lanka Atlas read-only MCP stdio server', () => {
         method: 'tools/call',
         params: { name: 'list_evidence_audits', arguments: {} },
       },
+      {
+        jsonrpc: '2.0',
+        id: 9,
+        method: 'tools/call',
+        params: { name: 'list_epigraphy_and_canals', arguments: {} },
+      },
     ]);
 
-    assert.equal(res.length, 8);
+    assert.equal(res.length, 9);
     const listResult = res[1].result as { tools: Array<{ name: string; annotations: { readOnlyHint: boolean } }> };
-    assert.equal(listResult.tools.length, 6);
+    assert.equal(listResult.tools.length, 7);
     assert.ok(listResult.tools.every((t) => t.annotations.readOnlyHint === true));
 
     const parseTool = (idx: number) =>
       JSON.parse(((res[idx].result as { content: Array<{ text: string }> }).content[0]).text);
 
     const overview = parseTool(2);
-    assert.equal(overview.counts.sites, 80);
+    assert.equal(overview.counts.sites, 100);
     assert.equal(overview.counts.routes, 7);
+    assert.equal(overview.counts.epigraphy_specimens, 18);
+    assert.equal(overview.counts.hydraulic_canals, 3);
 
     const prehistory = parseTool(3);
     assert.equal(prehistory.total_matches, 7);
@@ -110,5 +118,9 @@ describe('Lanka Atlas read-only MCP stdio server', () => {
 
     const audits = parseTool(7);
     assert.equal(audits.count, 6);
+
+    const epiCanals = parseTool(8);
+    assert.equal(epiCanals.specimens_count, 18);
+    assert.equal(epiCanals.hydraulic_canals.length, 3);
   });
 });

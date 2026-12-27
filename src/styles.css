@@ -1979,6 +1979,66 @@ a {
   min-width: 0;
 }
 
+/* Epigraphy Archive Reader & Open-Data Downloads */
+.script-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.epigraphy-archive-card {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.epigraphy-card-title {
+  margin: 2px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.epigraphy-card-footer {
+  margin-top: 8px;
+}
+
+.open-data-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.open-data-desc {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.open-data-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.download-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  background: var(--paper-tint);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.download-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ==========================================================================
    Responsive Mobile
    ========================================================================== */

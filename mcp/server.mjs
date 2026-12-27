@@ -21,6 +21,7 @@ const districtsData = loadJson('districts-summary.json');
 const aranyaData = loadJson('aranya-directory.json');
 const profilesData = loadJson('regional-profiles.json');
 const labData = loadJson('evidence-lab.json');
+const canalsData = loadJson('hydraulic-canals.json');
 const manifest = loadJson('manifest.json');
 
 const SITE_BY_ID = new Map(sitesData.sites.map((s) => [s.id, s]));
@@ -69,7 +70,7 @@ const TOOLS = [
           ],
         },
         district_id: { type: 'string', description: 'Optional district ASCII id (e.g. anuradhapura, kandy)' },
-        limit: { type: 'integer', minimum: 1, maximum: 80 },
+        limit: { type: 'integer', minimum: 1, maximum: 100 },
       },
       additionalProperties: false,
     },
@@ -134,6 +135,23 @@ const TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'list_epigraphy_and_canals',
+    description:
+      'Return the 18 primary epigraphy & manuscript specimens (optionally filtered by script) and Sri Lanka’s 3 verified ancient hydraulic feeder cascades.',
+    annotations: { readOnlyHint: true, idempotentHint: true },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        script_query: {
+          type: 'string',
+          description: 'Optional script filter substring (e.g. Brahmi, Tamil, Sanskrit, Copper-Plate)',
+        },
+        include_canals: { type: 'boolean' },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 function handleToolCall(name, args = {}) {
@@ -156,7 +174,7 @@ function handleToolCall(name, args = {}) {
       const tier = args.tier || 'all';
       const category = args.category || 'all';
       const distId = args.district_id || 'all';
-      const limit = Math.min(80, Math.max(1, Number(args.limit) || 25));
+      const limit = Math.min(100, Math.max(1, Number(args.limit) || 25));
 
       const matches = sitesData.sites.filter((s) => {
         if (era !== 'all' && !s.eras.includes(era)) return false;
@@ -283,6 +301,26 @@ function handleToolCall(name, args = {}) {
       };
     }
 
+    case 'list_epigraphy_and_canals': {
+      const sq = (args.script_query || '').trim().toLowerCase();
+      const specimens = sitesData.sites
+        .filter((s) => Boolean(s.epigraphy_excerpt))
+        .filter((s) => !sq || `${s.epigraphy_excerpt.script_en} ${s.epigraphy_excerpt.phrase} ${s.name_en}`.toLowerCase().includes(sq))
+        .map((s) => ({
+          site_id: s.id,
+          name_en: s.name_en,
+          name_si: s.name_si,
+          name_ta: s.name_ta,
+          district_id: s.district_id,
+          epigraphy_excerpt: s.epigraphy_excerpt,
+        }));
+      return {
+        specimens_count: specimens.length,
+        specimens,
+        ...(args.include_canals !== false ? { hydraulic_canals: canalsData.canals } : {}),
+      };
+    }
+
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -314,7 +352,7 @@ rl.on('line', (line) => {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: 'lanka-atlas-mcp', version: '3.0.0' },
+          serverInfo: { name: 'lanka-atlas-mcp', version: '4.0.0' },
         },
       });
     } else if (method === 'tools/list') {

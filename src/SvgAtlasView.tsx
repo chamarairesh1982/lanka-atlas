@@ -4,6 +4,7 @@ import type {
   DistrictGeoFeature,
   DistrictsGeoJSON,
   HistoricalRegion,
+  HydraulicCanalsData,
   Lang,
   SacredRoute,
 } from './types';
@@ -14,12 +15,14 @@ interface SvgAtlasViewProps {
   sites: AtlasSite[];
   districtsGeo: DistrictsGeoJSON | null;
   historicalRegions: HistoricalRegion[] | null;
+  hydraulicCanals: HydraulicCanalsData | null;
   selectedSite: AtlasSite | null;
   selectedDistrictId: string | 'all';
   activeRoute: SacredRoute | null;
   activeStopIndex: number;
   showDistricts: boolean;
   showRegions: boolean;
+  showCanals: boolean;
   lang: Lang;
   onSelectSite: (site: AtlasSite) => void;
   onSelectDistrict: (districtId: string) => void;
@@ -83,12 +86,14 @@ export function SvgAtlasView({
   sites,
   districtsGeo,
   historicalRegions,
+  hydraulicCanals,
   selectedSite,
   selectedDistrictId,
   activeRoute,
   activeStopIndex,
   showDistricts,
   showRegions,
+  showCanals,
   lang,
   onSelectSite,
   onSelectDistrict,
@@ -233,6 +238,44 @@ export function SvgAtlasView({
             );
           })}
         </g>
+
+        {/* Ancient Hydraulic Feeder Canals */}
+        {showCanals && hydraulicCanals && (
+          <g>
+            {hydraulicCanals.canals.map((canal) => {
+              const d = canal.coordinates
+                .map(([lng, lat], i) => {
+                  const [x, y] = project(lat, lng);
+                  return `${i === 0 ? 'M' : 'L'}${x},${y}`;
+                })
+                .join(' ');
+              return (
+                <g key={canal.id}>
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={canal.color}
+                    strokeWidth="5"
+                    strokeOpacity="0.22"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={canal.color}
+                    strokeWidth="2.2"
+                    strokeDasharray="4 2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <title>{pickText(lang, canal.name_si, canal.name_en, canal.name_ta)}</title>
+                  </path>
+                </g>
+              );
+            })}
+          </g>
+        )}
 
         {/* Active route path */}
         {activeRoute && routePath && (

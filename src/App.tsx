@@ -10,10 +10,12 @@ import {
   Map as MapIcon,
   Moon,
   Route as RouteIcon,
+  ScrollText,
   Search,
   SlidersHorizontal,
   Sun,
   Trees,
+  Waves,
 } from 'lucide-react';
 import {
   ATLAS_DISTRICTS,
@@ -30,6 +32,7 @@ import {
   loadDistrictsGeoJSON,
   loadEvidenceLab,
   loadHistoricalTimeline,
+  loadHydraulicCanals,
   loadRegionalProfiles,
 } from './lazyData';
 import type {
@@ -41,6 +44,7 @@ import type {
   EvidenceLabData,
   EvidenceTier,
   HistoricalTimelineData,
+  HydraulicCanalsData,
   Lang,
   RegionalProfilesData,
   SacredRoute,
@@ -55,6 +59,7 @@ import { DistrictPanel } from './DistrictPanel';
 import { AranyaDrawer } from './AranyaDrawer';
 import { NearbyDrawer } from './NearbyDrawer';
 import { EvidenceLabDrawer } from './EvidenceLabDrawer';
+import { EpigraphyDrawer } from './EpigraphyDrawer';
 import { RouteBar } from './RouteBar';
 import { TimelineBar } from './TimelineBar';
 import { AboutModal } from './AboutModal';
@@ -149,6 +154,8 @@ export function App() {
   const [showTimeline, setShowTimeline] = useState(false);
   const [reignIdx, setReignIdx] = useState(1);
   const [showRegions, setShowRegions] = useState(false);
+  const [showCanals, setShowCanals] = useState(false);
+  const [showEpigraphy, setShowEpigraphy] = useState(false);
   const [showLab, setShowLab] = useState(initial.showLab);
   const [showAbout, setShowAbout] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
@@ -159,6 +166,7 @@ export function App() {
   const [regionalProfiles, setRegionalProfiles] = useState<RegionalProfilesData | null>(null);
   const [evidenceLab, setEvidenceLab] = useState<EvidenceLabData | null>(null);
   const [timelineData, setTimelineData] = useState<HistoricalTimelineData | null>(null);
+  const [hydraulicCanals, setHydraulicCanals] = useState<HydraulicCanalsData | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const t = UI_STRINGS[lang];
@@ -218,6 +226,13 @@ export function App() {
       loadEvidenceLab().then(setEvidenceLab).catch(() => {});
     }
   }, [showLab, evidenceLab]);
+
+  // Lazy-load Ancient Hydraulic Canals when toggled or Hydraulic route is active
+  useEffect(() => {
+    if ((showCanals || activeRoute?.id === 'route_hydraulic_civilization') && !hydraulicCanals) {
+      loadHydraulicCanals().then(setHydraulicCanals).catch(() => {});
+    }
+  }, [showCanals, activeRoute, hydraulicCanals]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -284,8 +299,9 @@ export function App() {
     [query, era, tier, districtId, onlySolosmasthana],
   );
 
-  const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all';
-  const hasRightSheet = Boolean(selectedSite) || showLab;
+  const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all' || showCanals;
+  const hasRightSheet = Boolean(selectedSite) || showLab || showEpigraphy;
+  const hasWideRightSheet = showLab || showEpigraphy;
   const highlightSiteIds = useMemo(() => {
     if (!showTimeline || !timelineData) return null;
     const reign = timelineData.reigns[reignIdx];
@@ -325,6 +341,7 @@ export function App() {
 
   const handleSelectSite = useCallback((site: AtlasSite) => {
     setShowLab(false);
+    setShowEpigraphy(false);
     setSelectedSite(site);
     setSearchFocused(false);
     setShowFilters(false);
@@ -338,6 +355,7 @@ export function App() {
     setDistrictId('all');
     setOnlySolosmasthana(false);
     setShowLab(false);
+    setShowEpigraphy(false);
     setSelectedSite(site);
   }, []);
 
@@ -356,7 +374,7 @@ export function App() {
   return (
     <div
       className={`atlas-viewport${hasRightSheet ? ' has-sheet' : ''}${
-        showLab ? ' has-wide-sheet' : ''
+        hasWideRightSheet ? ' has-wide-sheet' : ''
       }${Boolean(activeRoute) || showTimeline ? ' has-bottom-bar' : ''}`}
     >
       {/* Full-Bleed Primary Atlas Surface */}
@@ -366,6 +384,7 @@ export function App() {
             sites={filteredSites}
             districtsGeo={districtsGeo}
             historicalRegions={timelineData?.regions ?? null}
+            hydraulicCanals={hydraulicCanals}
             highlightSiteIds={highlightSiteIds}
             focusCoord={focusCoord}
             selectedSite={selectedSite}
@@ -374,6 +393,7 @@ export function App() {
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
             showRegions={showRegions}
+            showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
             lang={lang}
             theme={theme}
             onSelectSite={handleSelectSite}
@@ -387,12 +407,14 @@ export function App() {
             sites={filteredSites}
             districtsGeo={districtsGeo}
             historicalRegions={timelineData?.regions ?? null}
+            hydraulicCanals={hydraulicCanals}
             selectedSite={selectedSite}
             selectedDistrictId={districtId}
             activeRoute={activeRoute}
             activeStopIndex={routeStopIdx}
             showDistricts={showDistricts}
             showRegions={showRegions}
+            showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
             lang={lang}
             onSelectSite={handleSelectSite}
             onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
@@ -420,7 +442,7 @@ export function App() {
                       </small>
                     </div>
                     <p className="index-row-summary">
-                      {pickText(lang, site.summary_si, site.summary_en)}
+                      {pickText(lang, site.summary_si, site.summary_en, site.summary_ta)}
                     </p>
                     <span className="index-row-tier" style={{ color: meta.color }}>
                       <span
@@ -615,6 +637,15 @@ export function App() {
                 >
                   <span>✦ {t.solosmasthanaBadge}</span>
                 </button>
+                <button
+                  type="button"
+                  className={`filter-opt${showCanals ? ' is-active' : ''}`}
+                  style={{ gridColumn: '1 / -1' }}
+                  onClick={() => setShowCanals((v) => !v)}
+                >
+                  <Waves size={13} />
+                  <span>{t.canalsToggle}</span>
+                </button>
               </div>
             </div>
           </div>
@@ -663,9 +694,22 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`util-btn${showEpigraphy ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowEpigraphy((v) => !v);
+              setShowLab(false);
+              setSelectedSite(null);
+            }}
+            title={t.epigraphyTitle}
+          >
+            <ScrollText size={13} /> <span>{t.epigraphyBtn}</span>
+          </button>
+          <button
+            type="button"
             className={`util-btn${showLab ? ' is-active' : ''}`}
             onClick={() => {
               setShowLab((v) => !v);
+              setShowEpigraphy(false);
               setSelectedSite(null);
             }}
             title={t.labTitle}
@@ -734,8 +778,15 @@ export function App() {
         />
       )}
 
-      {/* Right Archival Sheet: Evidence Lab OR Site Monograph */}
-      {showLab ? (
+      {/* Right Archival Sheet: Epigraphy Archive OR Evidence Lab OR Site Monograph */}
+      {showEpigraphy ? (
+        <EpigraphyDrawer
+          sites={ATLAS_SITES}
+          lang={lang}
+          onLocateSite={handleLocateFromLab}
+          onClose={() => setShowEpigraphy(false)}
+        />
+      ) : showLab ? (
         <EvidenceLabDrawer
           lab={evidenceLab}
           lang={lang}
@@ -759,9 +810,9 @@ export function App() {
               >
                 <div className="journey-opt-head">
                   <span className="route-swatch" style={{ background: r.color }} />
-                  <span>{pickText(lang, r.name_si, r.name_en)}</span>
+                  <span>{pickText(lang, r.name_si, r.name_en, r.name_ta)}</span>
                 </div>
-                <p>{pickText(lang, r.summary_si, r.summary_en)}</p>
+                <p>{pickText(lang, r.summary_si, r.summary_en, r.summary_ta)}</p>
                 <span className="journey-opt-meta">
                   {r.stops.length} {pickText(lang, 'ස්ථාන', 'stops')}
                 </span>

@@ -6,17 +6,16 @@ A standalone trilingual (Sinhala / Tamil / English), citation-first historical g
 - **Repository:** https://github.com/chamarairesh1982/lanka-atlas
 - **Read-Only MCP (Stdio & Cloudflare Worker):** [mcp/README.md](mcp/README.md) · [worker/mcp-worker.mjs](worker/mcp-worker.mjs)
 
-## Verified v3.0 Inventory
+## Verified v4.0 Inventory
 
-- **80 verified sites** (95 cited claims, 102 primary receipts) across all 9 provinces—spanning **Prehistory & Protohistory (7)**, **Ancient Hydraulic Wewa & Canals**, **Maritime Ports & Forts**, **Early Brāhmī, Tamil Chola & Medieval Epigraphy (12 primary inscription & manuscript specimens)**, **Anurādhapura Sacred Precinct (11-site cluster)**, and **Later Kingdoms** (*Polonnaruwa* → *Kandy*).
-- **Trilingual UI & Toponyms:** Full **සිංහල · தமிழ் · English** switcher (`?lang=ta`, `Noto Sans Tamil`, Tamil place names across 62 sites including *Velgam Vehera / வெல்கம் விகாரை*, *Kantarōdai / கந்தரோடை*, *Kōṇēśvaram / திருக்கோணேஸ்வரம்*, and *Nallūr / நல்லூர்*).
-- **7 primary-source journeys (45 stops)** including the 9-stop *Sacred Tooth Relic Migration*, 8-stop *Ancient Hydraulic Civilization Axis*, and 8-stop *Ancient Maritime Ports & Coastal Heritage Circuit*.
-- **Printable A4 Field Monographs & Journey Sheets:** Clean `@media print` layout stripping map chrome and printing full primary footnote URLs for offline field trips and classrooms.
+- **100 verified sites** across all 9 provinces & multi-heritage traditions — spanning **Prehistory & Protohistory (7)**, **Ancient Hydraulic Wewa & Canals**, **Maritime Ports & Star Forts** (*Godavaya*, *Mantai*, *Galle Fort*, *Jaffna Fort*, *Matara Star Fort*), **Multi-Heritage Sanctuaries** (*Nallūr*, *Thirukōṇēśvaram*, *Thirukētheeśvaram*, *Munneswaram*, *Ketchimalai*, *Madhu*, *Saman Dēvālaya*), **Anurādhapura Sacred Precinct (11-site cluster)**, and **Later Kingdoms** (*Polonnaruwa* → *Kandy*).
+- **100% Trilingual (`සිංහල · தமிழ் · English`)**: Native Tamil titles (`name_ta`) and native Tamil summaries (`summary_ta`) on all **100 sites** and all **7 routes**, plus `?lang=ta` and `Noto Sans Tamil`.
+- **Interactive Epigraphy & Manuscript Archive (18 Primary Specimens):** Dedicated script-filterable reader covering Early Brāhmī, Later Brāhmī, Sanskrit Pallava-Grantha (*Kuchchaveli*, *Tiriyāya*), Chola & Kotte Tamil (*Velgam Vehera*, *Kōṇēśvaram*, *Munneswaram*), Gampola Bilingual (*Laṅkātilaka*), Royal Copper-Plate (*Panākaduwa*), and Palm-Leaf (*Mulkirigala*).
+- **Ancient Hydraulic Feeder Canals Overlay (3 Cascades):** Toggleable map & 2D SVG flow lines for *Jaya Gaṅga / Yōda Äla*, *Älahära–Minnēriya–Kantalai*, and *Minipe–Mahaweli–Sorabora*.
+- **Open-Data Research Downloads:** Auto-generated, SHA-256 verified **GeoJSON**, **UTF-8 CSV**, **BibTeX (`.bib`)**, and **Manifest JSON** exports in `public/downloads/` (one-click download inside Methodology modal).
+- **7 primary-source journeys (45 stops)** + **Printable A4 Field Monographs & Journey Sheets** (`@media print`).
 - **Historical Century/Reign Timeline (8 snapshots)** & **Tri-Siṃhala Regional Overlay** (*Rajarata · Māyāraṭa · Ruhuṇa*).
-- **25-district choropleth polygons** (ODbL 1.0 geoBoundaries LKA ADM2) lazy-loaded for MapLibre GL and the 2D archival SVG plate.
-- **Offline Field Companion (PWA):** Installable Service Worker caching all verified shards + **Nearby Sites** (GPS + city-hub Haversine distances) + **OpenStreetMap / Google Maps Directions** for exact sites.
-- **Living Directory:** 617 Arañña Senāsana (14 open-geocoded via OSM + reproducible [Wikidata CC0 SPARQL script](scripts/enrich-open-geo.mjs)) + 61 Regional Temple Profiles.
-- **Optional Evidence & Claims Lab** (6 comparative audits) + **Shareable URL deep-links** + **GitHub Field-Story Intake**.
+- **25-district choropleth polygons** (ODbL 1.0 geoBoundaries LKA ADM2) + **Offline PWA** + **Nearby Sites** + **617 Arañña Senāsana** + **61 Regional Profiles** + **Evidence Lab (6 audits)** + **7-tool Read-Only MCP (Stdio & Cloudflare HTTP Worker)** + **GitHub Actions CI**.
 
 ## Local Development, Verification & Deploy
 

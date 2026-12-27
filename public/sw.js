@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lanka-atlas-v3';
+const CACHE_NAME = 'lanka-atlas-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
   './manifest.webmanifest',
   './data/sri-lanka-districts.geo.json',
   './data/historical-timeline.json',
+  './data/hydraulic-canals.json',
   './data/evidence-lab.json',
   './data/regional-profiles.json',
   './data/aranya-directory.json',
