@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { AtlasManifest, Lang } from './types';
 import { TIER_META, UI_STRINGS, pickText } from './strings';
 
@@ -85,6 +85,27 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
               </div>
             );
           })}
+        </div>
+
+        <div className="sha-box">
+          <h3 className="ledger-heading">
+            {pickText(lang, 'සහෝදර සිතියම', 'Sister Evidence Atlas')}
+          </h3>
+          <a
+            href={`https://buddha-birthplace-atlas.web.app/?lang=${lang}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="related-link-row"
+          >
+            <span>
+              {pickText(
+                lang,
+                'බුදු උපන් බිම සාක්ෂි සිතියම (ලුම්බිණි, කිඹුල්වත්, අශෝක ලිපි හා ලංකා විමසුම්)',
+                'Buddha Birthplace Evidence Atlas (Lumbinī, Kapilavastu, Aśokan Edicts & Lanka Audits)',
+              )}
+            </span>
+            <ArrowUpRight size={14} />
+          </a>
         </div>
 
         <div className="sha-box">
