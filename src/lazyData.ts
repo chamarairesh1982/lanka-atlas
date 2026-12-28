@@ -60,7 +60,9 @@ export function loadHydraulicCanals(): Promise<HydraulicCanalsData> {
 }
 
 export function loadSiteMedia(): Promise<SiteMediaData> {
-  if (!mediaCache) mediaCache = fetchJson<SiteMediaData>('site-media.json');
+  if (!mediaCache) {
+    mediaCache = import('../data/site-media.json').then((m) => m.default as SiteMediaData);
+  }
   return mediaCache;
 }
 
