@@ -192,6 +192,9 @@ describe('Lanka Atlas v4.0 data integrity & filtering', () => {
     assert.ok(fs.existsSync(path.join(rootDir, 'worker', 'mcp-worker.mjs')));
     assert.ok(fs.existsSync(path.join(rootDir, '.github', 'workflows', 'ci.yml')));
     assert.ok(fs.existsSync(path.join(rootDir, '.github', 'workflows', 'link-check.yml')));
+    assert.ok(fs.existsSync(path.join(rootDir, 'CITATION.cff')));
+    const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+    assert.ok(indexHtml.includes('application/ld+json') && indexHtml.includes('"@type": "Dataset"'));
   });
 
   it('verifies v6.0 Monument Plates, Rulers Cross-Index, and GPX/KML Field-Trip Exports', () => {

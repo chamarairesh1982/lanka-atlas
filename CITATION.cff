@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Lanka Atlas (ලංකා සිතියම · இலங்கை வரைபடம்): Citation-First Historical Geography, Epigraphy, Hydraulic & Living Heritage Atlas of Sri Lanka"
+message: "If you use Lanka Atlas datasets, maps, epigraphy references, or MCP endpoints in research or teaching, please cite this repository."
+type: dataset
+authors:
+  - given-names: Chamara
+    family-names: Iresh
+    alias: chamarairesh1982
+repository-code: "https://github.com/chamarairesh1982/lanka-atlas"
+url: "https://lanka-atlas.web.app/"
+abstract: "A standalone trilingual (Sinhala, Tamil, English), citation-first historical geography, epigraphy, prehistoric, hydraulic, and multi-heritage atlas of Sri Lanka featuring 100 verified primary-cited sites, 18 dated epigraphy and manuscript specimens, 9 thematic journeys (62 stops), 3 ancient hydraulic feeder cascades, 62 licensed Wikimedia Commons monument plates, 25 ODbL district choropleth polygons, 617 Arañña Senāsana records, open-data GeoJSON/CSV/BibTeX exports, and a read-only MCP server."
+keywords:
+  - sri-lanka
+  - historical-geography
+  - epigraphy
+  - brahmi-inscriptions
+  - tamil-inscriptions
+  - hydraulic-civilization
+  - digital-humanities
+  - open-data
+  - geojson
+  - model-context-protocol
+license: MIT
+version: 1.0.0
+date-released: "2026-12-28"
