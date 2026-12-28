@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpRight,
   Compass,
   Crown,
   FlaskConical,
@@ -53,16 +54,19 @@ import type {
 } from './types';
 import { ERA_LABELS, TIER_META, UI_STRINGS, pickSiteName, pickText } from './strings';
 import { MapView } from './MapView';
-import { SvgAtlasView } from './SvgAtlasView';
 import { SiteInspector } from './SiteInspector';
-import { DistrictPanel } from './DistrictPanel';
-import { AranyaDrawer } from './AranyaDrawer';
-import { NearbyDrawer } from './NearbyDrawer';
-import { EvidenceLabDrawer } from './EvidenceLabDrawer';
-import { EpigraphyDrawer } from './EpigraphyDrawer';
 import { RouteBar } from './RouteBar';
-import { TimelineBar } from './TimelineBar';
-import { AboutModal } from './AboutModal';
+
+const SvgAtlasView = lazy(() => import('./SvgAtlasView').then((m) => ({ default: m.SvgAtlasView })));
+const DistrictPanel = lazy(() => import('./DistrictPanel').then((m) => ({ default: m.DistrictPanel })));
+const AranyaDrawer = lazy(() => import('./AranyaDrawer').then((m) => ({ default: m.AranyaDrawer })));
+const NearbyDrawer = lazy(() => import('./NearbyDrawer').then((m) => ({ default: m.NearbyDrawer })));
+const EvidenceLabDrawer = lazy(() => import('./EvidenceLabDrawer').then((m) => ({ default: m.EvidenceLabDrawer })));
+const EpigraphyDrawer = lazy(() => import('./EpigraphyDrawer').then((m) => ({ default: m.EpigraphyDrawer })));
+const TimelineBar = lazy(() => import('./TimelineBar').then((m) => ({ default: m.TimelineBar })));
+const AboutModal = lazy(() => import('./AboutModal').then((m) => ({ default: m.AboutModal })));
+const CompareModal = lazy(() => import('./CompareModal').then((m) => ({ default: m.CompareModal })));
+const ContributeDrawer = lazy(() => import('./ContributeDrawer').then((m) => ({ default: m.ContributeDrawer })));
 
 const ERA_ORDER: EraId[] = [
   'all',
@@ -111,6 +115,7 @@ function readInitialUrlState() {
       : null;
   const showLab = p.get('lab') === '1' && !selectedSite;
   const showDistricts = districtId !== 'all' || p.get('districts') === '1';
+  const isEmbed = p.get('embed') === '1';
 
   return {
     lang,
@@ -123,6 +128,7 @@ function readInitialUrlState() {
     selectedSite,
     showLab,
     showDistricts,
+    isEmbed,
   };
 }
 
@@ -158,7 +164,13 @@ export function App() {
   const [showEpigraphy, setShowEpigraphy] = useState(false);
   const [showLab, setShowLab] = useState(initial.showLab);
   const [showAbout, setShowAbout] = useState(false);
+  const [compareSiteId, setCompareSiteId] = useState<string | null>(null);
+  const [contributeSite, setContributeSite] = useState<AtlasSite | null>(null);
+  const [showContribute, setShowContribute] = useState(false);
+  const [isPickingCoord, setIsPickingCoord] = useState(false);
+  const [pickedCoord, setPickedCoord] = useState<{ lat: number; lng: number } | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
+  const isEmbed = initial.isEmbed;
 
   // Lazy-loaded shards
   const [districtsGeo, setDistrictsGeo] = useState<DistrictsGeoJSON | null>(null);
@@ -192,12 +204,13 @@ export function App() {
       p.set('site', selectedSite.id);
     }
     if (showLab) p.set('lab', '1');
+    if (isEmbed) p.set('embed', '1');
     const qs = p.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [lang, viewMode, era, tier, districtId, activeRoute, routeStopIdx, selectedSite, showLab]);
+  }, [lang, viewMode, era, tier, districtId, activeRoute, routeStopIdx, selectedSite, showLab, isEmbed]);
 
   // Lazy-load GeoJSON polygons when Districts, Tripartite Regions, or 2D SVG Plate is activated
   useEffect(() => {
@@ -365,6 +378,20 @@ export function App() {
     setFocusCoord({ lat: entry.lat, lng: entry.lng, label: entry.name });
   }, []);
 
+  const handlePickCoord = useCallback((lat: number, lng: number) => {
+    setPickedCoord({ lat, lng });
+    setIsPickingCoord(false);
+  }, []);
+
+  const handleOpenContribute = useCallback((site: AtlasSite) => {
+    setContributeSite(site);
+    setPickedCoord({ lat: site.lat, lng: site.lng });
+    setShowContribute(true);
+    setShowDistricts(false);
+    setShowAranya(false);
+    setShowNearby(false);
+  }, []);
+
   const handleFallbackToSvg = useCallback(() => {
     setViewMode('svg');
   }, []);
@@ -394,31 +421,35 @@ export function App() {
             showDistricts={showDistricts}
             showRegions={showRegions}
             showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
+            isPickingCoord={isPickingCoord}
             lang={lang}
             theme={theme}
             onSelectSite={handleSelectSite}
             onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
+            onPickCoord={handlePickCoord}
             onFallbackToSvg={handleFallbackToSvg}
           />
         )}
 
         {viewMode === 'svg' && (
-          <SvgAtlasView
-            sites={filteredSites}
-            districtsGeo={districtsGeo}
-            historicalRegions={timelineData?.regions ?? null}
-            hydraulicCanals={hydraulicCanals}
-            selectedSite={selectedSite}
-            selectedDistrictId={districtId}
-            activeRoute={activeRoute}
-            activeStopIndex={routeStopIdx}
-            showDistricts={showDistricts}
-            showRegions={showRegions}
-            showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
-            lang={lang}
-            onSelectSite={handleSelectSite}
-            onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
-          />
+          <Suspense fallback={null}>
+            <SvgAtlasView
+              sites={filteredSites}
+              districtsGeo={districtsGeo}
+              historicalRegions={timelineData?.regions ?? null}
+              hydraulicCanals={hydraulicCanals}
+              selectedSite={selectedSite}
+              selectedDistrictId={districtId}
+              activeRoute={activeRoute}
+              activeStopIndex={routeStopIdx}
+              showDistricts={showDistricts}
+              showRegions={showRegions}
+              showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
+              lang={lang}
+              onSelectSite={handleSelectSite}
+              onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
+            />
+          </Suspense>
         )}
 
         {viewMode === 'list' && (
@@ -459,7 +490,22 @@ export function App() {
         )}
       </main>
 
+      {/* Compact Embed Attribution Badge (when ?embed=1) */}
+      {isEmbed && (
+        <a
+          href={`https://lanka-atlas.web.app/${selectedSite ? `?site=${encodeURIComponent(selectedSite.id)}&lang=${lang}` : `?lang=${lang}`}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="embed-watermark"
+        >
+          <span>{t.brandTitle}</span>
+          <span>· {t.openFullAtlas}</span>
+          <ArrowUpRight size={13} />
+        </a>
+      )}
+
       {/* Floating Top-Left: Editorial Title Plate + Quiet Search & Filter Popover */}
+      {!isEmbed && (
       <header className="floating-brand-bar">
         <div className="brand-plate">
           <div className="brand-titles">
@@ -651,8 +697,10 @@ export function App() {
           </div>
         )}
       </header>
+      )}
 
       {/* Floating Top-Right: Minimal Utility Cluster */}
+      {!isEmbed && (
       <div className="floating-utilities">
         <div className="util-group" role="group" aria-label="View mode">
           <button
@@ -744,60 +792,85 @@ export function App() {
           </button>
         </div>
       </div>
-
-      {/* Left Drawers: 25 Districts, Living Directory, OR Nearby Sites */}
-      {showDistricts && !showAranya && !showNearby && (
-        <DistrictPanel
-          districts={ATLAS_DISTRICTS}
-          reconciliation={DISTRICT_RECONCILIATION}
-          selectedDistrictId={districtId}
-          lang={lang}
-          onSelectDistrict={setDistrictId}
-          onClose={() => setShowDistricts(false)}
-        />
       )}
 
-      {showAranya && (
-        <AranyaDrawer
-          directory={aranyaDir}
-          profiles={regionalProfiles}
-          districts={ATLAS_DISTRICTS}
-          initialDistrictId={districtId}
-          lang={lang}
-          onFocusCoordinate={handleFocusAranyaCoord}
-          onClose={() => setShowAranya(false)}
-        />
-      )}
+      {/* Left Drawers: Contribute Pin-Picker, 25 Districts, Living Directory, OR Nearby Sites */}
+      <Suspense fallback={null}>
+        {!isEmbed && showContribute && (
+          <ContributeDrawer
+            initialSite={contributeSite}
+            pickedCoord={pickedCoord}
+            isPickingCoord={isPickingCoord}
+            lang={lang}
+            onTogglePick={() => setIsPickingCoord((v) => !v)}
+            onClose={() => {
+              setShowContribute(false);
+              setIsPickingCoord(false);
+            }}
+          />
+        )}
 
-      {showNearby && (
-        <NearbyDrawer
-          sites={ATLAS_SITES}
-          lang={lang}
-          onSelectSite={handleSelectSite}
-          onClose={() => setShowNearby(false)}
-        />
-      )}
+        {!isEmbed && showDistricts && !showAranya && !showNearby && !showContribute && (
+          <DistrictPanel
+            districts={ATLAS_DISTRICTS}
+            reconciliation={DISTRICT_RECONCILIATION}
+            selectedDistrictId={districtId}
+            lang={lang}
+            onSelectDistrict={setDistrictId}
+            onClose={() => setShowDistricts(false)}
+          />
+        )}
 
-      {/* Right Archival Sheet: Epigraphy Archive OR Evidence Lab OR Site Monograph */}
-      {showEpigraphy ? (
-        <EpigraphyDrawer
-          sites={ATLAS_SITES}
-          lang={lang}
-          onLocateSite={handleLocateFromLab}
-          onClose={() => setShowEpigraphy(false)}
-        />
-      ) : showLab ? (
-        <EvidenceLabDrawer
-          lab={evidenceLab}
-          lang={lang}
-          onLocateSite={handleLocateFromLab}
-          onClose={() => setShowLab(false)}
-        />
-      ) : (
-        <SiteInspector site={selectedSite} lang={lang} onClose={() => setSelectedSite(null)} />
-      )}
+        {!isEmbed && showAranya && !showContribute && (
+          <AranyaDrawer
+            directory={aranyaDir}
+            profiles={regionalProfiles}
+            districts={ATLAS_DISTRICTS}
+            initialDistrictId={districtId}
+            lang={lang}
+            onFocusCoordinate={handleFocusAranyaCoord}
+            onClose={() => setShowAranya(false)}
+          />
+        )}
+
+        {!isEmbed && showNearby && !showContribute && (
+          <NearbyDrawer
+            sites={ATLAS_SITES}
+            lang={lang}
+            onSelectSite={handleSelectSite}
+            onClose={() => setShowNearby(false)}
+          />
+        )}
+
+        {/* Right Archival Sheet: Epigraphy Archive OR Evidence Lab OR Site Monograph */}
+        {showEpigraphy && !isEmbed ? (
+          <EpigraphyDrawer
+            sites={ATLAS_SITES}
+            lang={lang}
+            onLocateSite={handleLocateFromLab}
+            onClose={() => setShowEpigraphy(false)}
+          />
+        ) : showLab && !isEmbed ? (
+          <EvidenceLabDrawer
+            lab={evidenceLab}
+            lang={lang}
+            onLocateSite={handleLocateFromLab}
+            onClose={() => setShowLab(false)}
+          />
+        ) : (
+          <SiteInspector
+            site={selectedSite}
+            lang={lang}
+            onSelectSite={handleSelectSite}
+            onCompareSite={isEmbed ? undefined : (id) => setCompareSiteId(id)}
+            onOpenContribute={isEmbed ? undefined : handleOpenContribute}
+            onClose={() => setSelectedSite(null)}
+          />
+        )}
+      </Suspense>
 
       {/* Bottom Floating Dock — Era Scrubber OR Active Journey Stepper */}
+      {(!isEmbed || Boolean(activeRoute)) && (
       <div className="floating-bottom-dock">
         {showJourneys && !activeRoute && (
           <div className="journey-picker" role="menu" aria-label={t.routesTitle}>
@@ -843,22 +916,24 @@ export function App() {
             onClose={handleClearRoute}
           />
         ) : showTimeline ? (
-          <TimelineBar
-            timeline={timelineData}
-            reignIndex={reignIdx}
-            showRegions={showRegions}
-            lang={lang}
-            onChangeReign={setReignIdx}
-            onToggleRegions={() => {
-              setShowRegions((v) => !v);
-              setShowDistricts(false);
-            }}
-            onSelectSiteId={handleLocateFromLab}
-            onClose={() => {
-              setShowTimeline(false);
-              setShowRegions(false);
-            }}
-          />
+          <Suspense fallback={null}>
+            <TimelineBar
+              timeline={timelineData}
+              reignIndex={reignIdx}
+              showRegions={showRegions}
+              lang={lang}
+              onChangeReign={setReignIdx}
+              onToggleRegions={() => {
+                setShowRegions((v) => !v);
+                setShowDistricts(false);
+              }}
+              onSelectSiteId={handleLocateFromLab}
+              onClose={() => {
+                setShowTimeline(false);
+                setShowRegions(false);
+              }}
+            />
+          </Suspense>
         ) : (
           <nav className="era-dock" aria-label={t.erasTitle}>
                 {ERA_ORDER.map((eraId) => (
@@ -874,10 +949,21 @@ export function App() {
           </nav>
         )}
       </div>
-
-      {showAbout && (
-        <AboutModal manifest={ATLAS_MANIFEST} lang={lang} onClose={() => setShowAbout(false)} />
       )}
+
+      <Suspense fallback={null}>
+        {showAbout && (
+          <AboutModal manifest={ATLAS_MANIFEST} lang={lang} onClose={() => setShowAbout(false)} />
+        )}
+        {compareSiteId && (
+          <CompareModal
+            initialSiteId={compareSiteId}
+            lang={lang}
+            onSelectSite={handleSelectSite}
+            onClose={() => setCompareSiteId(null)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

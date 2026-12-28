@@ -34,3 +34,14 @@ jobs:
 
       - name: Typecheck & production Vite build
         run: npm run build
+
+      - name: Auto-deploy to Firebase Hosting (when secret configured)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.HAS_FIREBASE_SA == 'true'
+        env:
+          HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LANKA_ATLAS != '' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LANKA_ATLAS }}
+          channelId: live
+          projectId: lanka-atlas

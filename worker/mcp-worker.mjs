@@ -18,7 +18,7 @@ const DISTRICT_BY_ID = new Map(districtsData.districts.map((d) => [d.id, d]));
 const TOOLS = [
   {
     name: 'atlas_overview',
-    description: 'Return verified Lanka Atlas v4.0 counts, SHA-256 manifest, open-data download URLs, and scope boundaries.',
+    description: 'Return verified Lanka Atlas v5.0 counts, SHA-256 manifest, open-data download URLs, and scope boundaries.',
     annotations: { readOnlyHint: true, idempotentHint: true },
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
@@ -46,7 +46,7 @@ const TOOLS = [
   },
   {
     name: 'trace_route',
-    description: 'List all 7 primary-source historical routes or inspect a specific route_id.',
+    description: 'List all 9 primary-source historical routes or inspect a specific route_id.',
     annotations: { readOnlyHint: true, idempotentHint: true },
     inputSchema: { type: 'object', properties: { route_id: { type: 'string' } } },
   },
@@ -166,7 +166,7 @@ export default {
       const req = await request.json();
       const { id, method, params } = req;
       if (method === 'initialize') {
-        return Response.json({ jsonrpc: '2.0', id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'lanka-atlas-mcp-http', version: '4.0.0' } } }, { headers: CORS });
+        return Response.json({ jsonrpc: '2.0', id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'lanka-atlas-mcp-http', version: '5.0.0' } } }, { headers: CORS });
       }
       if (method === 'tools/list') {
         return Response.json({ jsonrpc: '2.0', id, result: { tools: TOOLS } }, { headers: CORS });

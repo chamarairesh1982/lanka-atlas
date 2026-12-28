@@ -638,6 +638,238 @@
       ],
       "name_ta": "பண்டைய கடல் துறைமுகங்கள் & கடற்கரைப் பாரம்பரியச் சுற்று",
       "summary_ta": "தம்பகொளபட்டுன, கந்தரோடை, மாந்தை, வெல்கம் விகாரை, திருக்கோணமலை, முஹுது மகா விகாரை மற்றும் தெவிநுவர இணைக்கும் கடல் வணிக வழி."
+    },
+    {
+      "id": "route_epigraphy_evolution",
+      "name_si": "ශ්‍රී ලංකා ශිලා ලේඛන හා අක්ෂර විකාශන මාර්ගය",
+      "name_en": "Evolution of Sri Lankan Scripts & Epigraphy (3rd c. BCE – 1826 CE)",
+      "name_ta": "இலங்கைக் கல்வெட்டு & எழுத்து வளர்ச்சிப் பாதை (கி.மு. 3 – 1826)",
+      "era": "classic_kingdoms",
+      "evidence_tier": "epigraphy",
+      "color": "#1b6b61",
+      "summary_si": "මුල් බ්‍රාහ්මී (මිහින්තලේ, රජගල) සිට ගොඩවාය රේගු ලිපිය, තෝණිගල ධාන්‍ය බැංකුව, කුච්චවේලි සංස්කෘත, වෙල්ගම් චෝළ දෙමළ, පනාකඩුව තඹ සන්නස, 1344 ලංකාතිලක ද්විභාෂා ලිපිය සහ 1826 මුල්කිරිගල පුස්කොළ සාක්ෂිය දක්වා.",
+      "summary_en": "Tracing 2,100 years of Sri Lankan writing from Early Brāhmī caves (Mihintale, Rajagala) through port customs (Godavaya), grain-banking (Tonigala), Sanskrit Pallava-Grantha (Kuchchaveli), Chola Tamil (Velgam Vehera), the 1082 royal copper-plate (Panākaduwa), 1344 bilingual stone (Laṅkātilaka), to the 1826 palm-leaf Mahāvaṃsa Ṭīkā (Mulkirigala).",
+      "summary_ta": "ஆரம்ப பிராமி (மிகிந்தலை, இராஜகல) முதல் கொடவாய சுங்கக் கல்வெட்டு, தோனிகல தானிய வங்கி, குச்சவெளி சமஸ்கிருதம், வெல்கம் சோழர் தமிழ், பனாகடுவ செப்பேடு, 1344 லங்காதிலக இருமொழிக் கல்வெட்டு மற்றும் 1826 முல்கிரிகல ஏட்டுச்சுவடி வரை 2,100 ஆண்டு எழுத்து வரலாறு.",
+      "stops": [
+        {
+          "site_id": "lk_mihintale",
+          "step_si": "1. මිහින්තලේ මුල් බ්‍රාහ්මී ලෙන් ලිපි (ක්‍රි.පූ. 3–2)",
+          "step_en": "1. Mihintale Early Brāhmī Cave Inscriptions (3rd–2nd c. BCE)",
+          "note_si": "“අගත අනගත චතුදිශ ශගශ” යන පුරාණ ප්‍රාකෘත-සිංහල ලෙන් ප්‍රදාන සම්ප්‍රදායේ ආරම්භය.",
+          "note_en": "Earliest dated Old Sinhala-Prakrit Brāhmī cave dedications to the Sangha of the four quarters.",
+          "citation": {
+            "work": "Inscriptions of Ceylon Vol. I (Paranavitana)",
+            "locator": "Mihintale Cave Inscriptions",
+            "url": "https://archive.org/details/inscriptionsofce01para"
+          }
+        },
+        {
+          "site_id": "lk_rajagala",
+          "step_si": "2. රජගල මහින්ද-ඉත්තිය ථෙර ස්තූප ලිපිය (ක්‍රි.පූ. 2)",
+          "step_en": "2. Rajagala Mahinda & Ittiya Stūpa Inscription (c. 200 BCE)",
+          "note_si": "මහින්ද හා ඉත්තිය තෙරුන්ගේ ධාතු නිදන් කළ ස්තූපය නම් කරන සෘජු ශිලා ලේඛන සාක්ෂිය.",
+          "note_en": "Direct contemporary Brāhmī stone witness naming Elders Mahinda and Ittiya.",
+          "citation": {
+            "work": "Inscriptions of Ceylon Vol. I (Paranavitana)",
+            "locator": "Rajagala No. 468",
+            "url": "https://archive.org/details/inscriptionsofce01para"
+          }
+        },
+        {
+          "site_id": "lk_godavaya",
+          "step_si": "3. ගොඩවාය වරාය රේගු ශිලා ලිපිය (ක්‍රි.ව. 2)",
+          "step_en": "3. Godavaya Port Customs Inscription (2nd c. CE)",
+          "note_si": "ගජබාහු I රජු ගොඩපවත වරායේ රේගු බදු විහාරයට ප්‍රදානය කළ පසු-බ්‍රාහ්මී ලිපිය.",
+          "note_en": "Later Brāhmī maritime customs-duty grant of King Gajabāhu I at Godapavata harbour.",
+          "citation": {
+            "work": "Epigraphia Zeylanica Vol. IV / INA Godavaya Report",
+            "locator": "Godavaya Rock Inscription",
+            "url": "https://nauticalarch.org/projects/godavaya-shipwreck-excavation/"
+          }
+        },
+        {
+          "site_id": "lk_tonigala",
+          "step_si": "4. තෝණිගල ධාන්‍ය බැංකු ශිලා ලිපිය (ක්‍රි.ව. 4)",
+          "step_en": "4. Tonigala Grain-Banking Rock Inscription (4th c. CE)",
+          "note_si": "වී, උඳු හා මුං ඇට වාර්ෂික පොළියට තැන්පත් කළ පුරාණ භාණ්ඩාගාර ආර්ථික ලිපිය.",
+          "note_en": "4th-century CE banking record specifying annual grain-interest endowments in paddy and beans.",
+          "citation": {
+            "work": "Epigraphia Zeylanica Vol. III (Paranavitana)",
+            "locator": "Tonigala Rock Inscription (301–328 CE)",
+            "url": "https://archive.org/details/EpigraphiaZeylanicaVol3"
+          }
+        },
+        {
+          "site_id": "lk_kuchchaveli",
+          "step_si": "5. කුච්චවේලි සංස්කෘත පල්ලව-ග්‍රන්ථ ලිපිය (ක්‍රි.ව. 7–8)",
+          "step_en": "5. Kuchchaveli Sanskrit Pallava-Grantha Inscription (7th–8th c. CE)",
+          "note_si": "නැගෙනහිර වෙරළේ සංස්කෘත මහායාන බෝධිසත්ව ප්‍රාර්ථනා ලේඛනය.",
+          "note_en": "Sanskrit verse in Pallava-Grantha script recording a coastal Mahāyāna Bodhisattva vow.",
+          "citation": {
+            "work": "Epigraphia Zeylanica Vol. III",
+            "locator": "Kuchchaveli Inscription, pp. 158–161",
+            "url": "https://archive.org/details/EpigraphiaZeylanicaVol3"
+          }
+        },
+        {
+          "site_id": "lk_velgam_vehera",
+          "step_si": "6. වෙල්ගම් වෙහෙර චෝළ දෙමළ බෞද්ධ ලිපි (ක්‍රි.ව. 11)",
+          "step_en": "6. Velgam Vehera Chola Tamil Buddhist Inscriptions (11th c. CE)",
+          "note_si": "රාජරාජප්පෙරුම්පල්ලි නමින් නම් කළ වෙල්ගම් වෙහෙරට දෙමළ බැතිමතුන් කළ පහන් පූජා.",
+          "note_en": "11th-c. CE Tamil inscriptions recording perpetual lamps endowed to Rājarājapperumpaḷḷi.",
+          "citation": {
+            "work": "Epigraphia Zeylanica Vol. V / Velgam Vehera Survey",
+            "locator": "Tamil Buddhist Inscriptions of Rājarāja I & Rājendra I",
+            "url": "https://en.wikipedia.org/wiki/Velgam_Vehera"
+          }
+        },
+        {
+          "site_id": "lk_panakaduwa",
+          "step_si": "7. පනාකඩුව රාජකීය තඹ සන්නස (ක්‍රි.ව. 1082)",
+          "step_en": "7. Panākaduwa Royal Copper-Plate Charter (c. 1082 CE)",
+          "note_si": "ශ්‍රී ලංකාවේ පැරණිතම තඹ සන්නස — බුදල්නාවන්ට I වන විජයබාහු රජුගේ කෘතගුණ ආඥාව.",
+          "note_en": "Oldest surviving royal copper-plate sannasa in Sri Lanka, issued by King Vijayabāhu I.",
+          "citation": {
+            "work": "Epigraphia Zeylanica Vol. V, Part 1",
+            "locator": "Panākaduwa Copper-Plate Charter",
+            "url": "https://en.wikipedia.org/wiki/Panakaduwa_copper_plate"
+          }
+        },
+        {
+          "site_id": "lk_lankatilaka_kandy",
+          "step_si": "8. ලංකාතිලක සිංහල-දෙමළ ද්විභාෂා ශිලා ලිපි (1344)",
+          "step_en": "8. Laṅkātilaka Bilingual Sinhala & Tamil Rock Inscriptions (1344 CE)",
+          "note_si": "ගම්පොළ යුගයේ පන්හල්ගල පර්වතයේ සිංහල හා දෙමළ දෙබසින්ම ලියූ විහාර-දේවාල ලිපි.",
+          "note_en": "Parallel 1344 CE Sinhala and Tamil inscriptions recording Gampola-era patronage and architecture.",
+          "citation": {
+            "work": "University of Ceylon Review Vol. XVIII (Paranavitana, 1960)",
+            "locator": "Lankatilaka Inscriptions",
+            "url": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara"
+          }
+        },
+        {
+          "site_id": "lk_mulkirigala",
+          "step_si": "9. මුල්කිරිගල මහාවංස ටීකා පුස්කොළ සාක්ෂිය (1826)",
+          "step_en": "9. Mulkirigala Mahāvaṃsa Ṭīkā Palm-Leaf Witness (1826 CE)",
+          "note_si": "ජෝර්ජ් ටර්නර් 1826 දී සොයාගත් පුස්කොළ පොත අශෝක හා දකුණු ආසියානු කාලනිර්ණය අගුළු හැරීය.",
+          "note_en": "Palm-leaf commentary found in 1826 that unlocked Pāli chronicle translation and South Asian chronology.",
+          "citation": {
+            "work": "George Turnour, The Mahāwaṇso (1837)",
+            "locator": "Introduction — Mulkirigala Vihāra Manuscript",
+            "url": "https://en.wikipedia.org/wiki/Mulkirigala_Raja_Maha_Vihara"
+          }
+        }
+      ]
+    },
+    {
+      "id": "route_multi_heritage",
+      "name_si": "ශ්‍රී ලංකා බහු-සංස්කෘතික හා පංච ඊශ්වරම් වෙරළබඩ චාරිකාව",
+      "name_en": "Island-Wide Multi-Heritage & Pañca Īśvaram Coastal Circuit",
+      "name_ta": "பன்முகப் பாரம்பரியம் & பஞ்ச ஈஸ்வரக் கடற்கரைச் சுற்று",
+      "era": "medieval_to_living",
+      "evidence_tier": "ritual",
+      "color": "#8f4b2a",
+      "summary_si": "නල්ලූර්, කීරිමලෙයි, තිරුකේතීශ්වරම්, මඩු සිද්ධස්ථානය, මුන්නේශ්වරම්, බේරුවල කෙච්චිමලෙයි, ගාල්ල කොටුව සහ ත්‍රිකුණාමලය කෝණේශ්වරම් යා කරන ශ්‍රී ලංකාවේ බහු-ආගමික හා සමුද්‍ර උරුම වළල්ල.",
+      "summary_en": "A coastal ring connecting Sri Lanka’s shared Hindu, Catholic, Muslim, and fortified maritime heritage: Nallūr, Keerimalai, Thirukētheeśvaram, Madhu, Munneswaram, Ketchimalai, Galle Fort, and Thirukōṇēśvaram.",
+      "summary_ta": "நல்லூர், கீரிமலை, திருக்கேதீஸ்வரம், மடு அன்னை, முன்னேஸ்வரம், கெச்சிமலை, காலி கோட்டை மற்றும் திருக்கோணேஸ்வரம் ஆகியவற்றை இணைக்கும் இலங்கையின் பன்முகப் பண்பாட்டுக் கடற்கரை வளையம்.",
+      "stops": [
+        {
+          "site_id": "lk_nallur",
+          "step_si": "1. නල්ලූර් කන්දස්වාමි කෝවිල හා යාපනය අගනුවර",
+          "step_en": "1. Nallūr Kandaswamy Kōvil & Jaffna Capital",
+          "note_si": "13–17 සියවස් යාපනය රාජධානි අගනුවර සහ උතුරු ලංකාවේ ප්‍රධාන හින්දු පුදබිම.",
+          "note_en": "Historic Āryacakravarti capital and premier Tamil Hindu sanctuary of northern Sri Lanka.",
+          "citation": {
+            "work": "Yāḻppāṇa Vaipava Mālai & Kokila Sandēśaya",
+            "locator": "Nallūr Royal Seat",
+            "url": "https://en.wikipedia.org/wiki/Nallur_Kandaswamy_temple"
+          }
+        },
+        {
+          "site_id": "lk_keerimalai",
+          "step_si": "2. කීරිමලෙයි (නකුලේශ්වරම්) උල්පත",
+          "step_en": "2. Keerimalai (Nakulēśvaram) Sacred Spring",
+          "note_si": "උතුරු හුණුගල් වෙරළේ මිරිදිය උල්පත සහ පංච ඊශ්වරම් ශිව පුදබිම.",
+          "note_en": "Karst coastal spring and northern Pañca Īśvaram Śiva sanctuary.",
+          "citation": {
+            "work": "S. Pathmanathan, Hindu Temples of Sri Lanka",
+            "locator": "Nakulēśvaram Tradition",
+            "url": "https://en.wikipedia.org/wiki/Naguleswaram_temple"
+          }
+        },
+        {
+          "site_id": "lk_thiruketheeswaram",
+          "step_si": "3. තිරුකේතීශ්වරම් (මාන්තොට)",
+          "step_en": "3. Thirukētheeśvaram (Māntai)",
+          "note_si": "7–8 සියවස් තේවාරම් ගීතිකා හා චෝළ ශිලා ලිපිවලින් තහවුරු පුරාණ වරාය ශිව පුදබිම.",
+          "note_en": "Pañca Īśvaram shrine beside Māntai port praised in 7th–8th c. Tēvāram hymns.",
+          "citation": {
+            "work": "Tēvāram Hymns & Epigraphia Zeylanica",
+            "locator": "Mātōṭṭam / Thirukētheeśvaram",
+            "url": "https://en.wikipedia.org/wiki/Ketheeswaram_temple"
+          }
+        },
+        {
+          "site_id": "lk_madhu",
+          "step_si": "4. මඩු අප ස්වාමිදුවගේ සිද්ධස්ථානය",
+          "step_en": "4. Shrine of Our Lady of Madhu",
+          "note_si": "1670 දශකයේ සිට සිංහල-දෙමළ බැතිමතුන් එක්වන ජාතික කතෝලික වන්දනා මධ්‍යස්ථානය.",
+          "note_en": "17th-century forested Catholic pilgrimage sanctuary uniting Tamil and Sinhala devotees.",
+          "citation": {
+            "work": "Diocese of Mannar Historical Archive",
+            "locator": "Our Lady of Madhu (1670s)",
+            "url": "https://en.wikipedia.org/wiki/Shrine_of_Our_Lady_of_Madhu"
+          }
+        },
+        {
+          "site_id": "lk_munneswaram",
+          "step_si": "5. මුන්නේශ්වරම් (1448 පරාක්‍රමබාහු VI ලිපිය)",
+          "step_en": "5. Munneswaram (1448 CE Kotte Royal Grant)",
+          "note_si": "කෝට්ටේ 6 වන පරාක්‍රමබාහු රජුගේ දෙමළ ශිලා ලිපියෙන් තහවුරු වූ බටහිර පංච ඊශ්වරම් පුදබිම.",
+          "note_en": "Western Pañca Īśvaram complex endowed in Parākramabāhu VI’s 1448 CE Tamil inscription.",
+          "citation": {
+            "work": "S. Pathmanathan / Epigraphia Tamilica",
+            "locator": "Munneswaram Inscription (1448 CE)",
+            "url": "https://en.wikipedia.org/wiki/Munneswaram_temple"
+          }
+        },
+        {
+          "site_id": "lk_ketchimalai",
+          "step_si": "6. බේරුවල කෙච්චිමලෙයි මස්ජිදය",
+          "step_en": "6. Ketchimalai Mosque (Beruwala)",
+          "note_si": "ඉන්දියානු සාගර අරාබි-මුස්ලිම් සමුද්‍ර වෙළෙඳ උරුමයේ සංකේතාත්මක වෙරළ පුදබිම.",
+          "note_en": "Promontory mosque marking Sri Lanka’s historic Indian Ocean Muslim maritime settlement.",
+          "citation": {
+            "work": "Lorna Dewaraja, The Muslims of Sri Lanka (1994)",
+            "locator": "Beruwala Maritime Heritage",
+            "url": "https://en.wikipedia.org/wiki/Ketchimalai_Mosque"
+          }
+        },
+        {
+          "site_id": "lk_galle_fort",
+          "step_si": "7. ගාල්ල ඕලන්ද කොටුව (UNESCO)",
+          "step_en": "7. Old Town of Galle & Fortifications (UNESCO)",
+          "note_si": "පෘතුගීසි, ඕලන්ද, දේශීය හා 1411 ත්‍රෛභාෂා වෙළෙඳ ඉතිහාසය එක්වන දකුණු වරාය නගරය.",
+          "note_en": "UNESCO fortified maritime city blending South Asian, Portuguese, Dutch, and Indian Ocean trade layers.",
+          "citation": {
+            "work": "UNESCO World Heritage Centre",
+            "locator": "Old Town of Galle (Ref. 451)",
+            "url": "https://whc.unesco.org/en/list/451/"
+          }
+        },
+        {
+          "site_id": "lk_koneswaram",
+          "step_si": "8. ත්‍රිකුණාමලය කෝණේශ්වරම් (ගෝකණ්ණ)",
+          "step_en": "8. Thirukōṇēśvaram & Swami Rock (Gokaṇṇa)",
+          "note_si": "7 වන සියවසේ සම්බන්දර් තේවාරම් පද්‍ය හා චෝළ ශිලා ලිපිවලින් තහවුරු නැගෙනහිර පුදබිම.",
+          "note_en": "Clifftop Pañca Īśvaram overlooking Trincomalee Bay, celebrated in 7th-c. Tēvāram hymns.",
+          "citation": {
+            "work": "S. Pathmanathan / Tēvāram Tirumuṟai III",
+            "locator": "Kōṇēśvaram & Gokaṇṇa Harbour",
+            "url": "https://en.wikipedia.org/wiki/Koneswaram_Temple"
+          }
+        }
+      ]
     }
   ]
 }

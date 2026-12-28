@@ -1,8 +1,21 @@
-import { useState } from 'react';
-import { ArrowUpRight, Check, Link2, Navigation, PenLine, Printer, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  Code2,
+  GitCompareArrows,
+  Link2,
+  Navigation,
+  PenLine,
+  Printer,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import type { AtlasSite, Lang } from './types';
-import { DISTRICT_BY_ID, buildContributeIssueUrl } from './data';
-import { googleMapsDirectionsUrl, osmDirectionsUrl } from './geoUtils';
+import { ATLAS_SITES, DISTRICT_BY_ID } from './data';
+import { googleMapsDirectionsUrl, haversineKm, osmDirectionsUrl } from './geoUtils';
+import { isSpeechSupported, speakText, stopSpeech } from './speech';
 import {
   CATEGORY_LABELS,
   CONCEPT_LABELS,
@@ -16,6 +29,9 @@ import {
 interface SiteInspectorProps {
   site: AtlasSite | null;
   lang: Lang;
+  onSelectSite?: (site: AtlasSite) => void;
+  onCompareSite?: (siteId: string) => void;
+  onOpenContribute?: (site: AtlasSite) => void;
   onClose: () => void;
 }
 
@@ -33,8 +49,32 @@ const BIRTHPLACE_ATLAS_SITE_MAP: Record<string, string> = {
   lk_beligala: 'lk_beligala',
 };
 
-export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
+export function SiteInspector({
+  site,
+  lang,
+  onSelectSite,
+  onCompareSite,
+  onOpenContribute,
+  onClose,
+}: SiteInspectorProps) {
   const [copied, setCopied] = useState(false);
+  const [embedCopied, setEmbedCopied] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    stopSpeech();
+    setSpeaking(false);
+    return () => stopSpeech();
+  }, [site?.id, lang]);
+
+  const nearbySites = useMemo(() => {
+    if (!site) return [];
+    return ATLAS_SITES.filter((s) => s.id !== site.id)
+      .map((s) => ({ s, km: haversineKm(site.lat, site.lng, s.lat, s.lng) }))
+      .filter((x) => x.km <= 30)
+      .sort((a, b) => a.km - b.km)
+      .slice(0, 5);
+  }, [site]);
 
   if (!site) return null;
 
@@ -49,6 +89,30 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Fallback ignored in restricted clipboard contexts
+    }
+  };
+
+  const handleCopyEmbed = async () => {
+    const embedUrl = `https://lanka-atlas.web.app/?embed=1&site=${encodeURIComponent(site.id)}&lang=${lang}`;
+    const snippet = `<iframe src="${embedUrl}" title="${site.name_en} — Lanka Atlas" width="100%" height="560" style="border:1px solid #d5cab6;border-radius:8px;" loading="lazy"></iframe>`;
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setEmbedCopied(true);
+      window.setTimeout(() => setEmbedCopied(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleToggleSpeech = () => {
+    if (speaking) {
+      stopSpeech();
+      setSpeaking(false);
+      return;
+    }
+    const text = `${pickSiteName(lang, site)}. ${pickText(lang, site.summary_si, site.summary_en, site.summary_ta)}`;
+    if (speakText(text, lang, () => setSpeaking(false))) {
+      setSpeaking(true);
     }
   };
 
@@ -70,6 +134,37 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
             {site.solosmasthana && <span className="solos-tag">· {t.solosmasthanaBadge}</span>}
           </span>
           <div className="monograph-top-actions no-print">
+            {isSpeechSupported() && (
+              <button
+                type="button"
+                className={`monograph-close${speaking ? ' is-speaking' : ''}`}
+                onClick={handleToggleSpeech}
+                aria-label={speaking ? t.stopAudioBtn : t.listenBtn}
+                title={speaking ? t.stopAudioBtn : t.listenBtn}
+              >
+                {speaking ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
+            )}
+            {onCompareSite && (
+              <button
+                type="button"
+                className="monograph-close"
+                onClick={() => onCompareSite(site.id)}
+                aria-label={t.compareBtn}
+                title={t.compareBtn}
+              >
+                <GitCompareArrows size={15} />
+              </button>
+            )}
+            <button
+              type="button"
+              className="monograph-close"
+              onClick={handleCopyEmbed}
+              aria-label={embedCopied ? t.embedCopied : t.embedBtn}
+              title={embedCopied ? t.embedCopied : t.embedBtn}
+            >
+              {embedCopied ? <Check size={15} /> : <Code2 size={15} />}
+            </button>
             <button
               type="button"
               className="monograph-close"
@@ -221,6 +316,25 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
           </section>
         )}
 
+        {nearbySites.length > 0 && onSelectSite && (
+          <section className="monograph-footer-block no-print">
+            <h3 className="ledger-heading">{t.nearbyInMonograph}</h3>
+            <div className="nearby-chip-list">
+              {nearbySites.map(({ s, km }) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className="nearby-chip-btn"
+                  onClick={() => onSelectSite(s)}
+                >
+                  <span>{pickSiteName(lang, s)}</span>
+                  <small>{km < 10 ? km.toFixed(1) : Math.round(km)} km</small>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="monograph-footer-block monograph-links-col">
           {site.coord_precision !== 'approximate_zone' && (
             <div className="directions-row">
@@ -273,16 +387,17 @@ export function SiteInspector({ site, lang, onClose }: SiteInspectorProps) {
               <ArrowUpRight size={14} />
             </a>
           )}
-          <a
-            href={buildContributeIssueUrl(site)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contribute-link-row"
-          >
-            <PenLine size={13} />
-            <span>{t.contributeBtn}</span>
-            <ArrowUpRight size={13} />
-          </a>
+          {onOpenContribute && (
+            <button
+              type="button"
+              className="contribute-link-row contribute-btn-reset no-print"
+              onClick={() => onOpenContribute(site)}
+            >
+              <PenLine size={13} />
+              <span>{t.contributeBtn}</span>
+              <ArrowUpRight size={13} />
+            </button>
+          )}
         </section>
       </div>
     </aside>

@@ -28,10 +28,12 @@ interface MapViewProps {
   showDistricts: boolean;
   showRegions: boolean;
   showCanals: boolean;
+  isPickingCoord?: boolean;
   lang: Lang;
   theme: Theme;
   onSelectSite: (site: AtlasSite) => void;
   onSelectDistrict: (districtId: string) => void;
+  onPickCoord?: (lat: number, lng: number) => void;
   onFallbackToSvg: () => void;
 }
 
@@ -147,10 +149,12 @@ export function MapView({
   showDistricts,
   showRegions,
   showCanals,
+  isPickingCoord = false,
   lang,
   theme,
   onSelectSite,
   onSelectDistrict,
+  onPickCoord,
   onFallbackToSvg,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -570,6 +574,25 @@ export function MapView({
     t,
     onSelectSite,
   ]);
+
+  // Interactive coordinate pin-picker for Community Submissions
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    if (!isPickingCoord) {
+      map.getCanvas().style.cursor = '';
+      return;
+    }
+    map.getCanvas().style.cursor = 'crosshair';
+    const onMapClick = (e: maplibregl.MapMouseEvent) => {
+      onPickCoord?.(e.lngLat.lat, e.lngLat.lng);
+    };
+    map.on('click', onMapClick);
+    return () => {
+      map.off('click', onMapClick);
+      map.getCanvas().style.cursor = '';
+    };
+  }, [isPickingCoord, mapReady, onPickCoord]);
 
   // Smooth flyTo when user selects a site
   useEffect(() => {

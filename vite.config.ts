@@ -12,6 +12,7 @@ export default defineConfig({
         manualChunks: {
           maplibre: ['maplibre-gl'],
           react: ['react', 'react-dom'],
+          'atlas-corpus': ['./data/atlas-sites.json', './data/atlas-routes.json', './data/districts-summary.json'],
         },
       },
     },

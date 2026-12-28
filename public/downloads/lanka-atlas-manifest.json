@@ -3,8 +3,8 @@
   "verified": true,
   "counts": {
     "sites": 100,
-    "routes": 7,
-    "route_stops": 45,
+    "routes": 9,
+    "route_stops": 62,
     "districts": 25,
     "district_geojson_features": 25,
     "evidence_claims": 116,
@@ -28,7 +28,7 @@
   },
   "files": {
     "atlas-sites.json": "114fccb47e04c9655016e023910398061f876422e67f8b220fa1dc6fb122a3cf",
-    "atlas-routes.json": "cb7615527ff4f85e4624d45c442c1541fc9e9239c927e11cc4fb391686a5eee3",
+    "atlas-routes.json": "2f9dbbe37487a764cf3c2cc41e42d4aa6c42c315f675b7814d3d07e35770f1a5",
     "districts-summary.json": "8b84eae4b41951281edf824162fbec6474de811cc578d86771c4679ada696f48",
     "sri-lanka-districts.geo.json": "ef37b2c4cba7ca80a18d1b5f2dd89c31b521bf11fe0a4320b55aad4d08611dc4",
     "aranya-directory.json": "fea823304be718877789f0fc13c7aadbbfb49cdd881e5fb29073a7d7ff68175b",

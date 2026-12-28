@@ -86,15 +86,20 @@ describe('Lanka Atlas v4.0 data integrity & filtering', () => {
     }
   });
 
-  it('resolves all 7 routes (including Tooth Relic, Hydraulic Civilization & Ancient Ports) to valid coordinates', () => {
-    assert.equal(ATLAS_ROUTES.length, 7);
+  it('resolves all 9 routes (including Tooth Relic, Hydraulic, Ports, Epigraphy Evolution & Multi-Heritage) to valid coordinates', () => {
+    assert.equal(ATLAS_ROUTES.length, 9);
     const toothRoute = ATLAS_ROUTES.find((r) => r.id === 'route_tooth_relic');
     const hydraulicRoute = ATLAS_ROUTES.find((r) => r.id === 'route_hydraulic_civilization');
     const portsRoute = ATLAS_ROUTES.find((r) => r.id === 'route_ancient_ports');
+    const epiRoute = ATLAS_ROUTES.find((r) => r.id === 'route_epigraphy_evolution');
+    const multiRoute = ATLAS_ROUTES.find((r) => r.id === 'route_multi_heritage');
     assert.ok(toothRoute && toothRoute.stops.length === 9);
     assert.ok(hydraulicRoute && hydraulicRoute.stops.length === 8);
     assert.ok(portsRoute && portsRoute.stops.length === 8);
+    assert.ok(epiRoute && epiRoute.stops.length === 9);
+    assert.ok(multiRoute && multiRoute.stops.length === 8);
     for (const route of ATLAS_ROUTES) {
+      assert.ok(route.name_ta && route.summary_ta, `Missing Tamil route fields on ${route.id}`);
       const coords = getRouteCoordinates(route);
       assert.equal(coords.length, route.stops.length);
     }
@@ -143,7 +148,7 @@ describe('Lanka Atlas v4.0 data integrity & filtering', () => {
   it('keeps manifest verified counts synchronized with loaded datasets', () => {
     assert.equal(ATLAS_MANIFEST.verified, true);
     assert.equal(ATLAS_MANIFEST.counts.sites, 100);
-    assert.equal(ATLAS_MANIFEST.counts.routes, 7);
+    assert.equal(ATLAS_MANIFEST.counts.routes, 9);
     assert.equal(ATLAS_MANIFEST.counts.epigraphy_specimens, 18);
     assert.equal(ATLAS_MANIFEST.counts.hydraulic_canals, 3);
     assert.equal(ATLAS_MANIFEST.counts.districts, 25);

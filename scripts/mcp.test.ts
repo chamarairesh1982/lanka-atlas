@@ -97,7 +97,7 @@ describe('Lanka Atlas read-only MCP stdio server', () => {
 
     const overview = parseTool(2);
     assert.equal(overview.counts.sites, 100);
-    assert.equal(overview.counts.routes, 7);
+    assert.equal(overview.counts.routes, 9);
     assert.equal(overview.counts.epigraphy_specimens, 18);
     assert.equal(overview.counts.hydraulic_canals, 3);
 
@@ -122,5 +122,30 @@ describe('Lanka Atlas read-only MCP stdio server', () => {
     const epiCanals = parseTool(8);
     assert.equal(epiCanals.specimens_count, 18);
     assert.equal(epiCanals.hydraulic_canals.length, 3);
+  });
+
+  it('verifies Cloudflare Worker HTTP MCP fetch handler responds to health and tools/list', async () => {
+    const workerSpec = '../worker/mcp-worker.mjs';
+    const workerMod = (await import(workerSpec)) as {
+      default: { fetch: (req: Request) => Promise<Response> };
+    };
+    const worker = workerMod.default;
+    const healthRes = await worker.fetch(new Request('https://mcp.lanka-atlas.test/health'));
+    assert.equal(healthRes.status, 200);
+    const healthJson = (await healthRes.json()) as { status: string; counts: { sites: number; routes: number } };
+    assert.equal(healthJson.status, 'ok');
+    assert.equal(healthJson.counts.sites, 100);
+    assert.equal(healthJson.counts.routes, 9);
+
+    const listRes = await worker.fetch(
+      new Request('https://mcp.lanka-atlas.test/api/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
+      }),
+    );
+    assert.equal(listRes.status, 200);
+    const listJson = (await listRes.json()) as { result: { tools: Array<{ name: string }> } };
+    assert.equal(listJson.result.tools.length, 7);
   });
 });

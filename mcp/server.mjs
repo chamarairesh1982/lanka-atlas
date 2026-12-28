@@ -352,7 +352,7 @@ rl.on('line', (line) => {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: 'lanka-atlas-mcp', version: '4.0.0' },
+          serverInfo: { name: 'lanka-atlas-mcp', version: '5.0.0' },
         },
       });
     } else if (method === 'tools/list') {

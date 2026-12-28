@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -8,9 +8,12 @@ import {
   Pause,
   Play,
   Printer,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import type { Lang, SacredRoute } from './types';
+import { isSpeechSupported, speakText, stopSpeech } from './speech';
 import { UI_STRINGS, pickText } from './strings';
 
 interface RouteBarProps {
@@ -37,9 +40,33 @@ export function RouteBar({
   onClose,
 }: RouteBarProps) {
   const [copied, setCopied] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const t = UI_STRINGS[lang];
   const stop = route.stops[stopIndex];
+
+  useEffect(() => {
+    stopSpeech();
+    setSpeaking(false);
+    return () => stopSpeech();
+  }, [route.id, stopIndex, lang]);
+
   if (!stop) return null;
+
+  const handleToggleSpeech = () => {
+    if (speaking) {
+      stopSpeech();
+      setSpeaking(false);
+      return;
+    }
+    const narration = `${pickText(lang, stop.step_si, stop.step_en)}. ${pickText(
+      lang,
+      stop.note_si,
+      stop.note_en,
+    )}`;
+    if (speakText(narration, lang, () => setSpeaking(false))) {
+      setSpeaking(true);
+    }
+  };
 
   const handleCopy = async () => {
     try {
@@ -91,6 +118,17 @@ export function RouteBar({
           >
             <ChevronRight size={14} />
           </button>
+          {isSpeechSupported() && (
+            <button
+              type="button"
+              className={`monograph-close${speaking ? ' is-speaking' : ''}`}
+              onClick={handleToggleSpeech}
+              aria-label={speaking ? t.stopAudioBtn : t.listenBtn}
+              title={speaking ? t.stopAudioBtn : t.listenBtn}
+            >
+              {speaking ? <VolumeX size={14} /> : <Volume2 size={14} />}
+            </button>
+          )}
           <button
             type="button"
             className="monograph-close"
