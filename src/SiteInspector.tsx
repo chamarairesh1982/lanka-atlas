@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
   Check,
   Code2,
   GitCompareArrows,
@@ -12,8 +14,9 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import type { AtlasSite, Lang } from './types';
+import type { AtlasSite, Lang, SiteMediaItem } from './types';
 import { ATLAS_SITES, DISTRICT_BY_ID } from './data';
+import { loadSiteMedia } from './lazyData';
 import { googleMapsDirectionsUrl, haversineKm, osmDirectionsUrl } from './geoUtils';
 import { isSpeechSupported, speakText, stopSpeech } from './speech';
 import {
@@ -29,6 +32,8 @@ import {
 interface SiteInspectorProps {
   site: AtlasSite | null;
   lang: Lang;
+  isInTrip?: boolean;
+  onToggleTrip?: (siteId: string) => void;
   onSelectSite?: (site: AtlasSite) => void;
   onCompareSite?: (siteId: string) => void;
   onOpenContribute?: (site: AtlasSite) => void;
@@ -52,6 +57,8 @@ const BIRTHPLACE_ATLAS_SITE_MAP: Record<string, string> = {
 export function SiteInspector({
   site,
   lang,
+  isInTrip = false,
+  onToggleTrip,
   onSelectSite,
   onCompareSite,
   onOpenContribute,
@@ -60,12 +67,23 @@ export function SiteInspector({
   const [copied, setCopied] = useState(false);
   const [embedCopied, setEmbedCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [mediaMap, setMediaMap] = useState<Record<string, SiteMediaItem> | null>(null);
+  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     stopSpeech();
     setSpeaking(false);
+    setImgFailed(false);
     return () => stopSpeech();
   }, [site?.id, lang]);
+
+  useEffect(() => {
+    if (site && !mediaMap) {
+      loadSiteMedia()
+        .then((d) => setMediaMap(d.media))
+        .catch(() => {});
+    }
+  }, [site, mediaMap]);
 
   const nearbySites = useMemo(() => {
     if (!site) return [];
@@ -134,6 +152,17 @@ export function SiteInspector({
             {site.solosmasthana && <span className="solos-tag">· {t.solosmasthanaBadge}</span>}
           </span>
           <div className="monograph-top-actions no-print">
+            {onToggleTrip && (
+              <button
+                type="button"
+                className={`monograph-close${isInTrip ? ' is-speaking' : ''}`}
+                onClick={() => onToggleTrip(site.id)}
+                aria-label={isInTrip ? t.savedInTrip : t.saveToTrip}
+                title={isInTrip ? t.savedInTrip : t.saveToTrip}
+              >
+                {isInTrip ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+              </button>
+            )}
             {isSpeechSupported() && (
               <button
                 type="button"
@@ -204,6 +233,29 @@ export function SiteInspector({
         <p className="monograph-lead">
           {pickText(lang, site.summary_si, site.summary_en, site.summary_ta)}
         </p>
+
+        {mediaMap?.[site.id] && !imgFailed && (
+          <figure className="monograph-plate">
+            <img
+              src={mediaMap[site.id].image_url}
+              alt={mediaMap[site.id].caption_en}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+            />
+            <figcaption className="plate-caption">
+              <span>{mediaMap[site.id].caption_en}</span>
+              <a
+                href={mediaMap[site.id].commons_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="plate-credit"
+              >
+                {mediaMap[site.id].author} · {mediaMap[site.id].license} ↗
+              </a>
+            </figcaption>
+          </figure>
+        )}
 
         <div className="monograph-meta-strip">
           <div>

@@ -30,7 +30,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Deploy to Firebase Hosting (when service account secret is set)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.FIREBASE_SERVICE_ACCOUNT_LANKA_ATLAS != ''
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_FIREBASE_SA == 'true'
+        env:
+          HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LANKA_ATLAS != '' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

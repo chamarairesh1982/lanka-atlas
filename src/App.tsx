@@ -1,6 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
+  BookOpen,
+  Bookmark,
   Compass,
   Crown,
   FlaskConical,
@@ -35,6 +37,7 @@ import {
   loadHistoricalTimeline,
   loadHydraulicCanals,
   loadRegionalProfiles,
+  loadRulersIndex,
 } from './lazyData';
 import type {
   AranyaDirectoryData,
@@ -48,6 +51,7 @@ import type {
   HydraulicCanalsData,
   Lang,
   RegionalProfilesData,
+  RulersIndexData,
   SacredRoute,
   Theme,
   ViewMode,
@@ -67,6 +71,10 @@ const TimelineBar = lazy(() => import('./TimelineBar').then((m) => ({ default: m
 const AboutModal = lazy(() => import('./AboutModal').then((m) => ({ default: m.AboutModal })));
 const CompareModal = lazy(() => import('./CompareModal').then((m) => ({ default: m.CompareModal })));
 const ContributeDrawer = lazy(() => import('./ContributeDrawer').then((m) => ({ default: m.ContributeDrawer })));
+const TripDrawer = lazy(() => import('./TripDrawer').then((m) => ({ default: m.TripDrawer })));
+const RulersDrawer = lazy(() => import('./RulersDrawer').then((m) => ({ default: m.RulersDrawer })));
+
+const TRIP_STORAGE_KEY = 'lanka_atlas_trip_v1';
 
 const ERA_ORDER: EraId[] = [
   'all',
@@ -116,6 +124,10 @@ function readInitialUrlState() {
   const showLab = p.get('lab') === '1' && !selectedSite;
   const showDistricts = districtId !== 'all' || p.get('districts') === '1';
   const isEmbed = p.get('embed') === '1';
+  const tripParam = p.get('trip');
+  const urlTripIds = tripParam
+    ? tripParam.split(',').filter((id) => SITE_BY_ID.has(id))
+    : null;
 
   return {
     lang,
@@ -129,6 +141,7 @@ function readInitialUrlState() {
     showLab,
     showDistricts,
     isEmbed,
+    urlTripIds,
   };
 }
 
@@ -162,6 +175,18 @@ export function App() {
   const [showRegions, setShowRegions] = useState(false);
   const [showCanals, setShowCanals] = useState(false);
   const [showEpigraphy, setShowEpigraphy] = useState(false);
+  const [showRulers, setShowRulers] = useState(false);
+  const [activeRulerId, setActiveRulerId] = useState<string | null>(null);
+  const [showTrip, setShowTrip] = useState(Boolean(initial.urlTripIds && initial.urlTripIds.length > 0));
+  const [tripIds, setTripIds] = useState<string[]>(() => {
+    if (initial.urlTripIds && initial.urlTripIds.length > 0) return initial.urlTripIds;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(TRIP_STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter((id) => typeof id === 'string' && SITE_BY_ID.has(id)) : [];
+    } catch {
+      return [];
+    }
+  });
   const [showLab, setShowLab] = useState(initial.showLab);
   const [showAbout, setShowAbout] = useState(false);
   const [compareSiteId, setCompareSiteId] = useState<string | null>(null);
@@ -179,6 +204,7 @@ export function App() {
   const [evidenceLab, setEvidenceLab] = useState<EvidenceLabData | null>(null);
   const [timelineData, setTimelineData] = useState<HistoricalTimelineData | null>(null);
   const [hydraulicCanals, setHydraulicCanals] = useState<HydraulicCanalsData | null>(null);
+  const [rulersIndex, setRulersIndex] = useState<RulersIndexData | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const t = UI_STRINGS[lang];
@@ -247,6 +273,22 @@ export function App() {
     }
   }, [showCanals, activeRoute, hydraulicCanals]);
 
+  // Lazy-load Rulers & Primary Corpora index
+  useEffect(() => {
+    if (showRulers && !rulersIndex) {
+      loadRulersIndex().then(setRulersIndex).catch(() => {});
+    }
+  }, [showRulers, rulersIndex]);
+
+  // Persist custom field trip in localStorage
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(tripIds));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [tripIds]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -313,13 +355,17 @@ export function App() {
   );
 
   const hasActiveFacet = tier !== 'all' || onlySolosmasthana || districtId !== 'all' || showCanals;
-  const hasRightSheet = Boolean(selectedSite) || showLab || showEpigraphy;
-  const hasWideRightSheet = showLab || showEpigraphy;
+  const hasRightSheet = Boolean(selectedSite) || showLab || showEpigraphy || showRulers;
+  const hasWideRightSheet = showLab || showEpigraphy || showRulers;
   const highlightSiteIds = useMemo(() => {
+    if (activeRulerId && rulersIndex) {
+      const entry = rulersIndex.entries.find((e) => e.id === activeRulerId);
+      if (entry) return new Set(entry.site_ids);
+    }
     if (!showTimeline || !timelineData) return null;
     const reign = timelineData.reigns[reignIdx];
     return reign ? new Set(reign.highlight_site_ids) : null;
-  }, [showTimeline, timelineData, reignIdx]);
+  }, [activeRulerId, rulersIndex, showTimeline, timelineData, reignIdx]);
 
   const handleLaunchRoute = useCallback((route: SacredRoute) => {
     setEra('all');
@@ -355,6 +401,7 @@ export function App() {
   const handleSelectSite = useCallback((site: AtlasSite) => {
     setShowLab(false);
     setShowEpigraphy(false);
+    setShowRulers(false);
     setSelectedSite(site);
     setSearchFocused(false);
     setShowFilters(false);
@@ -369,7 +416,25 @@ export function App() {
     setOnlySolosmasthana(false);
     setShowLab(false);
     setShowEpigraphy(false);
+    setShowRulers(false);
     setSelectedSite(site);
+  }, []);
+
+  const handleToggleTripSite = useCallback((siteId: string) => {
+    setTripIds((prev) =>
+      prev.includes(siteId) ? prev.filter((id) => id !== siteId) : [...prev, siteId],
+    );
+  }, []);
+
+  const handleMoveTripSite = useCallback((index: number, delta: -1 | 1) => {
+    setTripIds((prev) => {
+      const target = index + delta;
+      if (target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      const [item] = next.splice(index, 1);
+      next.splice(target, 0, item);
+      return next;
+    });
   }, []);
 
   const handleFocusAranyaCoord = useCallback((entry: AranyaEntry) => {
@@ -734,6 +799,7 @@ export function App() {
               setShowNearby((v) => !v);
               setShowDistricts(false);
               setShowAranya(false);
+              setShowTrip(false);
               setShowJourneys(false);
             }}
             title={t.nearbyTitle}
@@ -742,9 +808,41 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`util-btn${showTrip ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowTrip((v) => !v);
+              setShowNearby(false);
+              setShowDistricts(false);
+              setShowAranya(false);
+              setShowContribute(false);
+            }}
+            title={t.tripTitle}
+          >
+            <Bookmark size={13} />{' '}
+            <span>
+              {t.tripBtn}
+              {tripIds.length > 0 ? ` (${tripIds.length})` : ''}
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`util-btn${showRulers ? ' is-active' : ''}`}
+            onClick={() => {
+              setShowRulers((v) => !v);
+              setShowEpigraphy(false);
+              setShowLab(false);
+              setSelectedSite(null);
+            }}
+            title={t.rulersTitle}
+          >
+            <BookOpen size={13} /> <span>{t.rulersBtn}</span>
+          </button>
+          <button
+            type="button"
             className={`util-btn${showEpigraphy ? ' is-active' : ''}`}
             onClick={() => {
               setShowEpigraphy((v) => !v);
+              setShowRulers(false);
               setShowLab(false);
               setSelectedSite(null);
             }}
@@ -758,6 +856,7 @@ export function App() {
             onClick={() => {
               setShowLab((v) => !v);
               setShowEpigraphy(false);
+              setShowRulers(false);
               setSelectedSite(null);
             }}
             title={t.labTitle}
@@ -833,7 +932,7 @@ export function App() {
           />
         )}
 
-        {!isEmbed && showNearby && !showContribute && (
+        {!isEmbed && showNearby && !showContribute && !showTrip && (
           <NearbyDrawer
             sites={ATLAS_SITES}
             lang={lang}
@@ -842,8 +941,32 @@ export function App() {
           />
         )}
 
-        {/* Right Archival Sheet: Epigraphy Archive OR Evidence Lab OR Site Monograph */}
-        {showEpigraphy && !isEmbed ? (
+        {!isEmbed && showTrip && !showContribute && (
+          <TripDrawer
+            tripIds={tripIds}
+            lang={lang}
+            onSelectSite={handleSelectSite}
+            onMoveSite={handleMoveTripSite}
+            onRemoveSite={handleToggleTripSite}
+            onClearTrip={() => setTripIds([])}
+            onClose={() => setShowTrip(false)}
+          />
+        )}
+
+        {/* Right Archival Sheet: Rulers Index OR Epigraphy Archive OR Evidence Lab OR Site Monograph */}
+        {showRulers && !isEmbed ? (
+          <RulersDrawer
+            data={rulersIndex}
+            activeEntryId={activeRulerId}
+            lang={lang}
+            onSelectEntry={setActiveRulerId}
+            onLocateSite={handleLocateFromLab}
+            onClose={() => {
+              setShowRulers(false);
+              setActiveRulerId(null);
+            }}
+          />
+        ) : showEpigraphy && !isEmbed ? (
           <EpigraphyDrawer
             sites={ATLAS_SITES}
             lang={lang}
@@ -861,6 +984,8 @@ export function App() {
           <SiteInspector
             site={selectedSite}
             lang={lang}
+            isInTrip={Boolean(selectedSite && tripIds.includes(selectedSite.id))}
+            onToggleTrip={isEmbed ? undefined : handleToggleTripSite}
             onSelectSite={handleSelectSite}
             onCompareSite={isEmbed ? undefined : (id) => setCompareSiteId(id)}
             onOpenContribute={isEmbed ? undefined : handleOpenContribute}

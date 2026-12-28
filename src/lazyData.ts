@@ -5,6 +5,8 @@ import type {
   HistoricalTimelineData,
   HydraulicCanalsData,
   RegionalProfilesData,
+  RulersIndexData,
+  SiteMediaData,
 } from './types';
 
 let geoCache: Promise<DistrictsGeoJSON> | null = null;
@@ -13,6 +15,8 @@ let profilesCache: Promise<RegionalProfilesData> | null = null;
 let labCache: Promise<EvidenceLabData> | null = null;
 let timelineCache: Promise<HistoricalTimelineData> | null = null;
 let canalsCache: Promise<HydraulicCanalsData> | null = null;
+let mediaCache: Promise<SiteMediaData> | null = null;
+let rulersCache: Promise<RulersIndexData> | null = null;
 
 function shardUrl(filename: string): string {
   const base = import.meta.env.BASE_URL || './';
@@ -53,4 +57,14 @@ export function loadHistoricalTimeline(): Promise<HistoricalTimelineData> {
 export function loadHydraulicCanals(): Promise<HydraulicCanalsData> {
   if (!canalsCache) canalsCache = fetchJson<HydraulicCanalsData>('hydraulic-canals.json');
   return canalsCache;
+}
+
+export function loadSiteMedia(): Promise<SiteMediaData> {
+  if (!mediaCache) mediaCache = fetchJson<SiteMediaData>('site-media.json');
+  return mediaCache;
+}
+
+export function loadRulersIndex(): Promise<RulersIndexData> {
+  if (!rulersCache) rulersCache = fetchJson<RulersIndexData>('rulers-index.json');
+  return rulersCache;
 }

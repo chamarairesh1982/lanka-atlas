@@ -2228,6 +2228,98 @@ a {
   color: var(--accent);
 }
 
+/* v6.0: Licensed Monument Plates, Trip Planner & Rulers Cross-Index */
+.monograph-plate {
+  margin: 0 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-tint);
+}
+
+.monograph-plate img {
+  display: block;
+  width: 100%;
+  max-height: 215px;
+  object-fit: cover;
+  background: var(--paper-tint);
+}
+
+.plate-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.plate-credit {
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.plate-credit:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.trip-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.trip-stop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trip-stop-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+}
+
+.trip-stop-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.ruler-site-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.ruler-site-pill {
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.is-highlighted-card {
+  background: var(--accent-soft);
+  padding: 12px 10px;
+  border-radius: 6px;
+}
+
 /* ==========================================================================
    Responsive Mobile
    ========================================================================== */

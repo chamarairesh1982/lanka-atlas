@@ -15,6 +15,7 @@ import {
   filterSites,
   getRouteCoordinates,
 } from '../src/data.ts';
+import { buildGpx, buildKml } from '../src/tripExport.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -189,5 +190,21 @@ describe('Lanka Atlas v4.0 data integrity & filtering', () => {
     }
     assert.ok(fs.existsSync(path.join(rootDir, 'worker', 'mcp-worker.mjs')));
     assert.ok(fs.existsSync(path.join(rootDir, '.github', 'workflows', 'ci.yml')));
+    assert.ok(fs.existsSync(path.join(rootDir, '.github', 'workflows', 'link-check.yml')));
+  });
+
+  it('verifies v6.0 Monument Plates, Rulers Cross-Index, and GPX/KML Field-Trip Exports', () => {
+    const media = loadData('site-media.json');
+    const rulers = loadData('rulers-index.json');
+    assert.ok(media.count >= 40, `Expected >= 40 verified monument plates, got ${media.count}`);
+    assert.ok(rulers.entries.length >= 14);
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', 'data', 'site-media.json')));
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', 'data', 'rulers-index.json')));
+
+    const sampleSites = [SITE_BY_ID.get('lk_sigiriya')!, SITE_BY_ID.get('lk_polonnaruwa')!];
+    const gpx = buildGpx(sampleSites, 'Test Trip');
+    const kml = buildKml(sampleSites, 'Test Trip');
+    assert.ok(gpx.includes('<gpx version="1.1"') && gpx.includes('<wpt ') && gpx.includes('<rte>'));
+    assert.ok(kml.includes('<kml ') && kml.includes('<Placemark>') && kml.includes('<LineString>'));
   });
 });

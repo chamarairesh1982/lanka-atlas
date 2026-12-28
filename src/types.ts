@@ -258,6 +258,41 @@ export interface HydraulicCanalsData {
   canals: HydraulicCanal[];
 }
 
+export interface SiteMediaItem {
+  image_url: string;
+  caption_en: string;
+  author: string;
+  license: string;
+  commons_url: string;
+}
+
+export interface SiteMediaData {
+  schema_version: number;
+  source_note: string;
+  count: number;
+  media: Record<string, SiteMediaItem>;
+}
+
+export interface RulerIndexEntry {
+  id: string;
+  kind: 'ruler' | 'corpus';
+  period_si: string;
+  period_en: string;
+  period_ta?: string;
+  name_si: string;
+  name_en: string;
+  name_ta?: string;
+  summary_si: string;
+  summary_en: string;
+  summary_ta?: string;
+  site_ids: string[];
+}
+
+export interface RulersIndexData {
+  schema_version: number;
+  entries: RulerIndexEntry[];
+}
+
 export interface AtlasManifest {
   schema_version: number;
   verified: boolean;
@@ -274,6 +309,8 @@ export interface AtlasManifest {
     timeline_reigns?: number;
     epigraphy_specimens?: number;
     hydraulic_canals?: number;
+    site_media_plates?: number;
+    rulers_index_entries?: number;
     mahavamsa_linked_sites: number;
     ontology_linked_sites: number;
     temple_directory_rows: number;

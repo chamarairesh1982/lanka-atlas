@@ -63,6 +63,8 @@ const profilesFile = readJson('regional-profiles.json');
 const labFile = readJson('evidence-lab.json');
 const timelineFile = readJson('historical-timeline.json');
 const canalsFile = readJson('hydraulic-canals.json');
+const mediaFile = readJson('site-media.json');
+const rulersFile = readJson('rulers-index.json');
 
 const { sites } = sitesFile.data;
 const { routes } = routesFile.data;
@@ -73,6 +75,8 @@ const { profiles } = profilesFile.data;
 const { audits: labAudits } = labFile.data;
 const { regions: histRegions, reigns: histReigns } = timelineFile.data;
 const { canals: hydraulicCanals } = canalsFile.data;
+const { media: siteMediaMap } = mediaFile.data;
+const { entries: rulersEntries } = rulersFile.data;
 
 if (!Array.isArray(districts) || districts.length !== 25) {
   fail(`Expected exactly 25 districts, got ${districts?.length}`);
@@ -282,6 +286,23 @@ if (!Array.isArray(hydraulicCanals) || hydraulicCanals.length < 3) {
   }
 }
 
+if (!Array.isArray(rulersEntries) || rulersEntries.length < 10) {
+  fail('Expected at least 10 entries in rulers-index.json');
+} else {
+  for (const r of rulersEntries) {
+    for (const sid of r.site_ids || []) {
+      if (!siteIds.has(sid)) fail(`Ruler/Corpus ${r.id} references unknown site_id ${sid}`);
+    }
+  }
+}
+
+for (const [sid, m] of Object.entries(siteMediaMap || {})) {
+  if (!siteIds.has(sid)) fail(`site-media.json references unknown site_id ${sid}`);
+  if (!/^https:\/\//.test(m.image_url || '') || !/^https:\/\//.test(m.commons_url || '')) {
+    fail(`Malformed media URLs for ${sid}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error('❌ Atlas verification FAILED:');
   for (const err of errors) console.error('  -', err);
@@ -297,13 +318,15 @@ const LAZY_SHARDS = [
   'evidence-lab.json',
   'historical-timeline.json',
   'hydraulic-canals.json',
+  'site-media.json',
+  'rulers-index.json',
 ];
 for (const shard of LAZY_SHARDS) {
   fs.copyFileSync(path.join(dataDir, shard), path.join(publicDataDir, shard));
 }
 
 const manifest = {
-  schema_version: 4,
+  schema_version: 5,
   verified: true,
   counts: {
     sites: sites.length,
@@ -318,6 +341,8 @@ const manifest = {
     timeline_reigns: histReigns.length,
     epigraphy_specimens: sites.filter((s) => Boolean(s.epigraphy_excerpt)).length,
     hydraulic_canals: hydraulicCanals.length,
+    site_media_plates: Object.keys(siteMediaMap || {}).length,
+    rulers_index_entries: rulersEntries.length,
     mahavamsa_linked_sites: mahavamsaLinkedCount,
     ontology_linked_sites: ontologyLinkedCount,
     temple_directory_rows: totalTemples,
@@ -335,6 +360,8 @@ const manifest = {
     'evidence-lab.json': labFile.sha256,
     'historical-timeline.json': timelineFile.sha256,
     'hydraulic-canals.json': canalsFile.sha256,
+    'site-media.json': mediaFile.sha256,
+    'rulers-index.json': rulersFile.sha256,
   },
 };
 

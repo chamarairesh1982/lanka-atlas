@@ -6,15 +6,15 @@ A standalone trilingual (Sinhala / Tamil / English), citation-first historical g
 - **Repository:** https://github.com/chamarairesh1982/lanka-atlas
 - **Read-Only MCP (Stdio & Cloudflare Worker):** [mcp/README.md](mcp/README.md) · [worker/mcp-worker.mjs](worker/mcp-worker.mjs)
 
-## Verified v5.0 Inventory
+## Verified v6.0 Inventory
 
-- **100 verified sites** across all 9 provinces & multi-heritage traditions — spanning **Prehistory & Protohistory (7)**, **Ancient Hydraulic Wewa & Canals**, **Maritime Ports & Star Forts** (*Godavaya*, *Mantai*, *Galle Fort*, *Jaffna Fort*, *Matara Star Fort*), **Multi-Heritage Sanctuaries** (*Nallūr*, *Thirukōṇēśvaram*, *Thirukētheeśvaram*, *Munneswaram*, *Ketchimalai*, *Madhu*, *Saman Dēvālaya*), **Anurādhapura Sacred Precinct (11-site cluster)**, and **Later Kingdoms** (*Polonnaruwa* → *Kandy*).
-- **100% Trilingual (`සිංහල · தமிழ் · English`)**: Native Tamil titles (`name_ta`) and native Tamil summaries (`summary_ta`) on all **100 sites** and all **9 routes**, plus `?lang=ta` and `Noto Sans Tamil`.
-- **9 primary-source journeys (62 stops)** — including *Evolution of Sri Lankan Scripts & Epigraphy* (9 stops) and *Island-Wide Multi-Heritage & Pañca Īśvaram Coastal Circuit* (8 stops).
-- **Connected Exploration & Audio Guide:** Side-by-side **Compare Two Sites** modal, **Nearby Verified Sites (≤ 30 km)** inside every Monograph, zero-backend **Web Speech Audio Guide** in Monographs & Journeys, and **Printable A4 Field Sheets**.
-- **Embeddable Widget (`?embed=1`) & Map Pin-Picker:** Chrome-free `<iframe>` embed mode with one-click copy, plus an in-app **Submit Source / Village Story** drawer with interactive map coordinate picking.
+- **100 verified sites** across all 9 provinces & multi-heritage traditions — paired with **47 live-verified, CC/Public Domain Wikimedia Commons monument plates** (`author`, `license`, and Commons attribution).
+- **100% Trilingual (`සිංහල · தமிழ் · English`)**: Native Tamil titles (`name_ta`) and native Tamil summaries (`summary_ta`) on all **100 sites** and all **9 routes (62 stops)**, plus `?lang=ta` and `Noto Sans Tamil`.
+- **Field-Trip Itinerary Planner (`My Trip`):** Bookmark any combination of sites (persisted locally & shareable via `?trip=...`), compute leg & total distances, print an A4 field packet, and export **`.gpx`** or **`.kml`** files for OsmAnd / Google My Maps.
+- **Rulers & Primary-Text Cross-Index (14 entries):** Click historical kings (*Devānampiya Tissa*, *Duṭṭhagāmaṇī*, *Vasabha*, *Mahāsena*, *Dhātusena*, *Vijayabāhu I*, *Parākramabāhu I*, *Parākramabāhu VI*) or primary corpora (*Early Brāhmī*, *Epigraphia Zeylanica*, *Tēvāram*, *Brohier*, *Faxian*) to highlight all linked monuments on the map.
+- **Connected Exploration, Audio Guide & Embed Mode:** Side-by-side **Compare Two Sites**, **Nearby Verified Sites (≤ 30 km)**, **Web Speech Audio Guide**, chrome-free **`?embed=1` widget**, and **in-app Map Coordinate Pin-Picker**.
 - **Interactive Epigraphy Archive (18 Specimens) + Ancient Hydraulic Canals (3 Cascades) + Open-Data Downloads (GeoJSON / CSV / BibTeX / Manifest).**
-- **Code-Split Performance + Offline PWA + 7-Tool Read-Only MCP (Stdio & Cloudflare Worker) + GitHub Actions CI/CD.**
+- **Weekly Citation Link-Health Audit (`link-check.yml`) + Code-Split Offline PWA + 7-Tool Read-Only MCP (Stdio & Cloudflare Worker) + GitHub Actions CI/CD.**
 
 ## Local Development, Verification & Deploy
 
