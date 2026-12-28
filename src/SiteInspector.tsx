@@ -317,7 +317,9 @@ export function SiteInspector({
                       />
                       <span>{pickText(lang, cMeta.si, cMeta.en, cMeta.ta)}</span>
                     </div>
-                    <p className="ledger-body">{pickText(lang, claim.text_si, claim.text_en)}</p>
+                    <p className="ledger-body">
+                      {pickText(lang, claim.text_si, claim.text_en, claim.text_ta)}
+                    </p>
                     <div className="footnote-links">
                       {claim.citations.map((cit, cIdx) => {
                         refCounter += 1;

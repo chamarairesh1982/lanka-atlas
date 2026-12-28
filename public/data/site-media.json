@@ -1,336 +1,441 @@
 {
   "schema_version": 1,
-  "source_note": "Licensed CC-BY / CC-BY-SA / Public Domain monument plates retrieved live via Wikimedia REST & Commons APIs with explicit author and license attribution.",
-  "count": 47,
+  "source_note": "Licensed CC-BY / CC-BY-SA / Public Domain monument plates retrieved live via Wikimedia Commons imageinfo API with explicit author and license attribution.",
+  "count": 62,
   "media": {
     "lk_sigiriya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/640px-Sigiriya_%28141688197%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/500px-Sigiriya_%28141688197%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Sigiriya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Wrobell",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg"
     },
     "lk_anuradhapura": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ruwanweli_Maha_Saaya.jpg/640px-Ruwanweli_Maha_Saaya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ruwanweli_Maha_Saaya.jpg/500px-Ruwanweli_Maha_Saaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Anuradhapura",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Ruwanweli_Maha_Saaya.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Thisaru Tharuka",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Maha_Saaya.jpg"
     },
     "lk_ruwanwelisaya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg/640px-SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg/500px-SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Ruwanwelisaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg"
     },
     "lk_sri_maha_bodhi": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg/640px-Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg/500px-Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Jaya Sri Maha Bodhi",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "A Derivative Work by MediaJet, from Images Credited above.",
+      "license": "CC BY 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_Jaya_Sri_Maha_Bodhi_Anuradhapura_Sri_Lanka.jpg"
     },
     "lk_thuparama": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg/640px-SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg/500px-SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Thuparamaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img34_Thuparamaya_Stupa.jpg"
     },
     "lk_abhayagiri": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg/640px-SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg/500px-SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Abhayagiri Vihāra",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img31_Abhayagiriya_Stupa.jpg"
     },
     "lk_jetavana": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jetavanaramaya_Stupa_profile.jpg/640px-Jetavanaramaya_Stupa_profile.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jetavanaramaya_Stupa_profile.jpg/500px-Jetavanaramaya_Stupa_profile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Jetavanaramaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Jetavanaramaya_Stupa_profile.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Wimukthi Bandara",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Jetavanaramaya_Stupa_profile.jpg"
+    },
+    "lk_lovamahapaya": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/SL_Anuradhapura_asv2020-01_img09_Lovamahapaya.jpg/500px-SL_Anuradhapura_asv2020-01_img09_Lovamahapaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Lovamahapaya",
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img09_Lovamahapaya.jpg"
+    },
+    "lk_mirisavetiya": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/SL_Anuradhapura_asv2020-01_img35_Mirisawetiya_Stupa.jpg/500px-SL_Anuradhapura_asv2020-01_img35_Mirisawetiya_Stupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Mirisawetiya Vihara",
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img35_Mirisawetiya_Stupa.jpg"
     },
     "lk_mihintale": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mihintale_Rock.jpg/640px-Mihintale_Rock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mihintale_Rock.jpg/500px-Mihintale_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Mihintale",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Mihintale_Rock.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Dennis Sylvester Hurd",
+      "license": "CC0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock.jpg"
     },
     "lk_dambulla": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/640px-Dambulla-buddhastupa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/500px-Dambulla-buddhastupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Dambulla cave temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Dambulla-buddhastupa.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Lankapic",
+      "license": "CC BY 2.5",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Dambulla-buddhastupa.jpg"
     },
     "lk_polonnaruwa": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Polonnaruwa_01.jpg/640px-Polonnaruwa_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Polonnaruwa_01.jpg/500px-Polonnaruwa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Polonnaruwa",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Polonnaruwa_01.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Polonnaruwa_01.jpg"
     },
     "lk_polonnaruwa_gal_vihara": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg/640px-%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg/500px-%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Gal Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Singhalawap",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:%E0%B6%8B%E0%B6%AD%E0%B7%8A%E0%B6%AD%E0%B6%BB%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%B8%E0%B6%BA_%E0%B6%9A%E0%B7%85%E0%B7%94_%E0%B6%9C%E0%B6%BD_%E0%B6%B1%E0%B7%99%E0%B6%BD%E0%B7%8F.jpg"
     },
     "lk_dalada_maligawa": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg/640px-SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg/500px-SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Temple of the Tooth",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg"
     },
     "lk_sri_pada": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Sri_Pada.JPG/640px-Sri_Pada.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Sri_Pada.JPG/500px-Sri_Pada.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Adam's Peak",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Sri_Pada.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Bourgeois",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sri_Pada.JPG"
     },
     "lk_kelaniya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kelaniya_AS1.JPG/640px-Kelaniya_AS1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kelaniya_AS1.JPG/500px-Kelaniya_AS1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Kelaniya Raja Maha Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Kelaniya_AS1.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "AtulaSiriwardane at English Wikipedia",
+      "license": "Public domain",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kelaniya_AS1.JPG"
     },
     "lk_mahiyangana": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mahiyangana_Dagoba.jpg/640px-Mahiyangana_Dagoba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mahiyangana_Dagoba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "caption_en": "Mahiyangana Raja Maha Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Mahiyangana_Dagoba.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "eiko",
+      "license": "CC BY-SA 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Mahiyangana_Dagoba.jpg"
+    },
+    "lk_muthiyangana": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/SL_Badulla_asv2020-01_img15_Muthiyangana_Temple.jpg/500px-SL_Badulla_asv2020-01_img15_Muthiyangana_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Muthiyangana Raja Maha Vihara",
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Badulla_asv2020-01_img15_Muthiyangana_Temple.jpg"
     },
     "lk_kataragama": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kataragama_Maha_Devale.jpg/640px-Kataragama_Maha_Devale.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kataragama_Maha_Devale.jpg/500px-Kataragama_Maha_Devale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Kataragama Temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Ghostface Buddha",
+      "license": "CC BY-SA 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg"
+    },
+    "lk_magama": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Tissamaharama_Stupa.JPG/500px-Tissamaharama_Stupa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Tissamaharama Raja Maha Vihara",
+      "author": "Shehanw",
+      "license": "CC BY 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Tissamaharama_Stupa.JPG"
+    },
+    "lk_kurunegala": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kurunegala_City_from_the_Sky.jpg/500px-Kurunegala_City_from_the_Sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Kurunegala",
+      "author": "Sandaruwan Rajapaksha 2003",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kurunegala_City_from_the_Sky.jpg"
+    },
+    "lk_gampola": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gampola_Town_-_Sri_Lanka.jpg/500px-Gampola_Town_-_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Gampola",
+      "author": "PRAVEEN230",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Gampola_Town_-_Sri_Lanka.jpg"
+    },
+    "lk_kotte": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Diyawanna_Lake_-_October_2017_%281_of_3%29.jpg/500px-Diyawanna_Lake_-_October_2017_%281_of_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Sri Jayawardenepura Kotte",
+      "author": "Rehman Abubakr",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Diyawanna_Lake_-_October_2017_(1_of_3).jpg"
     },
     "lk_ritigala": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ritigala.jpg/640px-Ritigala.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Ritigala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "caption_en": "Ritigala",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Ritigala.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "jaliyaj",
+      "license": "CC BY 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ritigala.jpg"
+    },
+    "lk_dimbulagala": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Dimbulagala_Temple.JPG/500px-Dimbulagala_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Dimbulagala Raja Maha Vihara",
+      "author": "Astronomyinertia",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Dimbulagala_Temple.JPG"
     },
     "lk_avukana": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Buda_de_Avukana_-_03.jpg/640px-Buda_de_Avukana_-_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Buda_de_Avukana_-_03.jpg/500px-Buda_de_Avukana_-_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Avukana Buddha statue",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Buda_de_Avukana_-_03.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Carlos Delgado",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Buda_de_Avukana_-_03.jpg"
     },
     "lk_maligawila": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Standing_Buddha_Statue_Maligawila.jpg/640px-Standing_Buddha_Statue_Maligawila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Standing_Buddha_Statue_Maligawila.jpg/500px-Standing_Buddha_Statue_Maligawila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Maligawila Buddha statue",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Standing_Buddha_Statue_Maligawila.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "S.G.Seyone",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Standing_Buddha_Statue_Maligawila.jpg"
     },
     "lk_buduruvagala": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Buduruvagala.JPG/640px-Buduruvagala.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Buduruvagala.JPG/500px-Buduruvagala.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Buduruvagala",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Buduruvagala.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Vishvax (talk) (Uploads)",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Buduruvagala.JPG"
     },
     "lk_embekke": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Embekka_Devalaya_01.JPG/640px-Embekka_Devalaya_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Embekka_Devalaya_01.JPG/500px-Embekka_Devalaya_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Embekka Devalaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Embekka_Devalaya_01.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Cherubino",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Embekka_Devalaya_01.JPG"
     },
     "lk_degaldoruwa": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg/640px-SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg/500px-SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Degaldoruwa Raja Maha Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "A.Savin",
+      "license": "FAL",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img49_Degaldoruwa_Temple.jpg"
     },
     "lk_lankatilaka_kandy": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lankathilaka_Vhihara_-_Le_temple.JPG/640px-Lankathilaka_Vhihara_-_Le_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lankathilaka_Vhihara_-_Le_temple.JPG/500px-Lankathilaka_Vhihara_-_Le_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Lankatilaka Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Lankathilaka_Vhihara_-_Le_temple.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "BluesyPete",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Lankathilaka_Vhihara_-_Le_temple.JPG"
     },
     "lk_gadaladeniya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gadaladeniya_Viharaya_02.JPG/640px-Gadaladeniya_Viharaya_02.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gadaladeniya_Viharaya_02.JPG/500px-Gadaladeniya_Viharaya_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Gadaladeniya Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Gadaladeniya_Viharaya_02.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Cherubino",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Gadaladeniya_Viharaya_02.JPG"
     },
     "lk_nalanda_gedige": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Nalanda_Gedige.jpg/640px-Nalanda_Gedige.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Nalanda_Gedige.jpg/500px-Nalanda_Gedige.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Nalanda Gedige",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Nalanda_Gedige.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Anton Croos",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Nalanda_Gedige.jpg"
     },
     "lk_medirigiriya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Medirigiriya_watadageya_1.jpg/640px-Medirigiriya_watadageya_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Medirigiriya_watadageya_1.jpg/500px-Medirigiriya_watadageya_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Medirigiriya Vatadage",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Medirigiriya_watadageya_1.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Chindemaya at English Wikipedia",
+      "license": "Public domain",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Medirigiriya_watadageya_1.jpg"
     },
     "lk_mulkirigala": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mulkirigala.jpg/640px-Mulkirigala.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Mulkirigala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "caption_en": "Mulkirigala Raja Maha Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Mulkirigala.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Sharada deshan",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Mulkirigala.jpg"
+    },
+    "lk_muhudu_maha_vihara": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Muhudu_Maha_Vihara_1.jpg/500px-Muhudu_Maha_Vihara_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Muhudu Maha Vihara",
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Muhudu_Maha_Vihara_1.jpg"
     },
     "lk_galle_fort": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/640px-Galle_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/500px-Galle_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Galle Fort",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Galle_Fort.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Rovin Shanila",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Galle_Fort.jpg"
     },
     "lk_jaffna_fort": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Jaffna_Fort_%281%29.jpg/640px-Jaffna_Fort_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Jaffna_Fort_%281%29.jpg/500px-Jaffna_Fort_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Jaffna Fort",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Jaffna_Fort_(1).jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Rehman Abubakr",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Jaffna_Fort_(1).jpg"
     },
     "lk_star_fort_matara": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Dutch_Star_Fort%2C_Matara_0691.jpg/640px-Dutch_Star_Fort%2C_Matara_0691.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Dutch_Star_Fort%2C_Matara_0691.jpg/500px-Dutch_Star_Fort%2C_Matara_0691.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Star Fort, Matara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Dutch_Star_Fort%2C_Matara_0691.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Michael Gunther",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Dutch_Star_Fort,_Matara_0691.jpg"
     },
     "lk_nallur": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Nallur_Kandasamy_front_entrance.jpg/640px-Nallur_Kandasamy_front_entrance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Nallur_Kandasamy_front_entrance.jpg/500px-Nallur_Kandasamy_front_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Nallur Kandaswamy temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Nallur_Kandasamy_front_entrance.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Gane Kumaraswamy",
+      "license": "CC BY-SA 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Nallur_Kandasamy_front_entrance.jpg"
     },
     "lk_koneswaram": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Spiritual_16.jpg/640px-Spiritual_16.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Spiritual_16.jpg/500px-Spiritual_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Koneswaram Temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Spiritual_16.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Shamli071",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Spiritual_16.jpg"
     },
     "lk_munneswaram": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Munneswaram.jpg/640px-Munneswaram.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Munneswaram.jpg/500px-Munneswaram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Munneswaram temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Munneswaram.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Leon Meerson",
+      "license": "CC BY-SA 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Munneswaram.jpg"
     },
     "lk_keerimalai": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Overgrown_Statues.jpg/640px-Overgrown_Statues.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Overgrown_Statues.jpg/500px-Overgrown_Statues.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Naguleswaram temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Overgrown_Statues.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Indi Samarajiva",
+      "license": "CC BY 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Overgrown_Statues.jpg"
+    },
+    "lk_ketchimalai": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ketchimalai_Mosque-_Beruwala%2C_Sri_Lanka.jpg/500px-Ketchimalai_Mosque-_Beruwala%2C_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Beruwala",
+      "author": "yimhafiz",
+      "license": "CC BY 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ketchimalai_Mosque-_Beruwala,_Sri_Lanka.jpg"
     },
     "lk_madhu": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Madhu_Church_%28Madu_Church%2910.jpg/640px-Madhu_Church_%28Madu_Church%2910.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Madhu_Church_%28Madu_Church%2910.jpg/500px-Madhu_Church_%28Madu_Church%2910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Shrine of Our Lady of Madhu",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Madhu_Church_(Madu_Church)10.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "lakpuratravels",
+      "license": "CC BY 2.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Madhu_Church_(Madu_Church)10.jpg"
     },
     "lk_velgam_vehera": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG/640px-%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG/500px-%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Velgam Vehera",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Singhalawap",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:%E0%B7%80%E0%B7%99%E0%B6%BD%E0%B7%8A%E0%B6%9C%E0%B6%B8%E0%B7%8A%E0%B7%80%E0%B7%99%E0%B7%84%E0%B7%99%E0%B6%BB_%E0%B6%AF%E0%B7%8F%E0%B6%9C%E0%B7%90%E0%B6%B6.JPG"
+    },
+    "lk_kuchchaveli": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kuchchaveli_DS_Division.jpg/500px-Kuchchaveli_DS_Division.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Kuchchaveli Divisional Secretariat",
+      "author": "Mayooranathan",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kuchchaveli_DS_Division.jpg"
     },
     "lk_parakrama_samudra": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Reflection_of_the_sky_in_Parakrama_Samudraya.jpg/640px-Reflection_of_the_sky_in_Parakrama_Samudraya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Reflection_of_the_sky_in_Parakrama_Samudraya.jpg/500px-Reflection_of_the_sky_in_Parakrama_Samudraya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Parakrama Samudra",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Reflection_of_the_sky_in_Parakrama_Samudraya.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Udeshika Jayapali",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Reflection_of_the_sky_in_Parakrama_Samudraya.jpg"
     },
     "lk_minneriya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Minneriya_wewa.JPG/640px-Minneriya_wewa.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Minneriya_wewa.JPG/500px-Minneriya_wewa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Minneriya Tank",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Minneriya_wewa.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Cherubino",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Minneriya_wewa.JPG"
     },
-    "lk_kala_wewa": {
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/General_View_of_Kala_Wewa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "caption_en": "Kala Wewa",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:General_View_of_Kala_Wewa.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+    "lk_tissa_wewa": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tissa_Wewa%2C_Anuradhapura_089.jpg/500px-Tissa_Wewa%2C_Anuradhapura_089.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Tissa Wewa (Anuradhapura)",
+      "author": "Michael Gunther",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Tissa_Wewa,_Anuradhapura_089.jpg"
+    },
+    "lk_kantalai": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Kantalai_Tank%2C_Sri_Lanka.jpg/500px-Kantalai_Tank%2C_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Kantale Dam",
+      "author": "Anuradha Dullewe Wijeyeratne",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Kantalai_Tank,_Sri_Lanka.jpg"
+    },
+    "lk_maduru_oya": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/A_Hill_in_Maduru_Oya.jpg/500px-A_Hill_in_Maduru_Oya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Maduru Oya National Park",
+      "author": "AntanO",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:A_Hill_in_Maduru_Oya.jpg"
     },
     "lk_sorabora": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Sorabora_1.jpg/640px-Sorabora_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Sorabora_1.jpg/500px-Sorabora_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Sorabora Wewa",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-Sorabora_1.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sorabora_1.jpg"
+    },
+    "lk_fahien_lena": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pahiyangala.JPG/500px-Pahiyangala.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Fa Hien Cave",
+      "author": "Rapa123",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Pahiyangala.JPG"
     },
     "lk_seruwila": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Seruvila_Mangala_Raja_Maha_Viharaya.jpg/640px-Seruvila_Mangala_Raja_Maha_Viharaya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Seruvila_Mangala_Raja_Maha_Viharaya.jpg/500px-Seruvila_Mangala_Raja_Maha_Viharaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Seruwila Mangala Raja Maha Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Seruvila_Mangala_Raja_Maha_Viharaya.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Seruvila_Mangala_Raja_Maha_Viharaya.jpg"
     },
     "lk_situlpahuwa": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sithulpawwa.JPG/640px-Sithulpawwa.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sithulpawwa.JPG/500px-Sithulpawwa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Sithulpawwa Rajamaha Viharaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Sithulpawwa.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Shehanw",
+      "license": "CC BY 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Sithulpawwa.JPG"
     },
     "lk_somawathiya": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/20230115_Somawathiya_Chaitya_%286%29.jpg/640px-20230115_Somawathiya_Chaitya_%286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/20230115_Somawathiya_Chaitya_%286%29.jpg/500px-20230115_Somawathiya_Chaitya_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Somawathiya Chaitya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:3840px-20230115_Somawathiya_Chaitya_(6).jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail"
+      "author": "Plpm2021",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:20230115_Somawathiya_Chaitya_(6).jpg"
     },
     "lk_ridi_vihara": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Ridi_Viharaya_3.JPG/640px-Ridi_Viharaya_3.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Ridi_Viharaya_3.JPG/500px-Ridi_Viharaya_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Ridi Viharaya",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Ridi_Viharaya_3.JPG%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Astronomyinertia",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ridi_Viharaya_3.JPG"
     },
     "lk_panduwasnuwara": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Panduwasnuwara_archaeological_site_3.jpg/640px-Panduwasnuwara_archaeological_site_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Panduwasnuwara_archaeological_site_3.jpg/500px-Panduwasnuwara_archaeological_site_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Panduwasnuwara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Panduwasnuwara_archaeological_site_3.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Panduwasnuwara_archaeological_site_3.jpg"
+    },
+    "lk_saman_devalaya": {
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Maha_Saman_Devalaya.jpg/500px-Maha_Saman_Devalaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "caption_en": "Maha Saman Devalaya",
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Maha_Saman_Devalaya.jpg"
     },
     "lk_nagadipa": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Nainathivunakaviharai_2.jpg/640px-Nainathivunakaviharai_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Nainathivunakaviharai_2.jpg/500px-Nainathivunakaviharai_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Nagadeepa Purana Vihara",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Nainathivunakaviharai_2.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "derivative work: Taprobanus (talk) NainathivuNahaVihara.JPG: Regunathan Umapathy",
+      "license": "Public domain",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Nainathivunakaviharai_2.jpg"
     },
     "lk_aluvihara": {
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Matale_aluviharaya.jpg/640px-Matale_aluviharaya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Matale_aluviharaya.jpg/500px-Matale_aluviharaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "caption_en": "Aluvihare Rock Temple",
-      "author": "Wikimedia Commons contributor",
-      "license": "CC / Public Domain (Wikimedia Commons)",
-      "commons_url": "https://commons.wikimedia.org/wiki/File:Matale_aluviharaya.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dapi%26utm_content%3Dthumbnail_unscaled"
+      "author": "Zsandeep",
+      "license": "CC BY-SA 3.0",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Matale_aluviharaya.jpg"
     }
   }
 }

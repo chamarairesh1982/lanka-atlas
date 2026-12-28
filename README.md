@@ -8,8 +8,8 @@ A standalone trilingual (Sinhala / Tamil / English), citation-first historical g
 
 ## Verified v6.0 Inventory
 
-- **100 verified sites** across all 9 provinces & multi-heritage traditions — paired with **47 live-verified, CC/Public Domain Wikimedia Commons monument plates** (`author`, `license`, and Commons attribution).
-- **100% Trilingual (`සිංහල · தமிழ் · English`)**: Native Tamil titles (`name_ta`) and native Tamil summaries (`summary_ta`) on all **100 sites** and all **9 routes (62 stops)**, plus `?lang=ta` and `Noto Sans Tamil`.
+- **100 verified sites** across all 9 provinces & multi-heritage traditions — paired with **62 live-verified, CC/FAL/Public Domain Wikimedia Commons monument plates** (`author`, `license`, and Commons attribution).
+- **100% Trilingual (`සිංහල · தமிழ் · English`)**: Native Tamil titles (`name_ta`), summaries (`summary_ta`), and **all 116 detailed evidence claims (`text_ta`)** across all **100 sites** and **9 routes (62 stops)**, plus `?lang=ta` and `Noto Sans Tamil`.
 - **Field-Trip Itinerary Planner (`My Trip`):** Bookmark any combination of sites (persisted locally & shareable via `?trip=...`), compute leg & total distances, print an A4 field packet, and export **`.gpx`** or **`.kml`** files for OsmAnd / Google My Maps.
 - **Rulers & Primary-Text Cross-Index (14 entries):** Click historical kings (*Devānampiya Tissa*, *Duṭṭhagāmaṇī*, *Vasabha*, *Mahāsena*, *Dhātusena*, *Vijayabāhu I*, *Parākramabāhu I*, *Parākramabāhu VI*) or primary corpora (*Early Brāhmī*, *Epigraphia Zeylanica*, *Tēvāram*, *Brohier*, *Faxian*) to highlight all linked monuments on the map.
 - **Connected Exploration, Audio Guide & Embed Mode:** Side-by-side **Compare Two Sites**, **Nearby Verified Sites (≤ 30 km)**, **Web Speech Audio Guide**, chrome-free **`?embed=1` widget**, and **in-app Map Coordinate Pin-Picker**.

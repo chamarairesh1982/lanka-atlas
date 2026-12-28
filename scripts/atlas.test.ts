@@ -83,6 +83,7 @@ describe('Lanka Atlas v4.0 data integrity & filtering', () => {
       assert.ok(site.claims.length > 0);
       for (const claim of site.claims) {
         assert.ok(claim.citations.length > 0, `Uncited claim on ${site.id}`);
+        assert.ok(claim.text_ta && claim.text_ta.trim().length > 0, `Missing Tamil text_ta on ${site.id}`);
       }
     }
   });

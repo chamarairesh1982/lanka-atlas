@@ -31,6 +31,7 @@ export interface EvidenceClaim {
   tier: EvidenceTier;
   text_si: string;
   text_en: string;
+  text_ta?: string;
   citations: Citation[];
 }
 

@@ -802,9 +802,10 @@ export function App() {
               setShowTrip(false);
               setShowJourneys(false);
             }}
+            aria-label={t.nearbyTitle}
             title={t.nearbyTitle}
           >
-            <LocateFixed size={13} /> <span>{t.nearbyBtn}</span>
+            <LocateFixed size={14} /> <span className="util-tool-label">{t.nearbyBtn}</span>
           </button>
           <button
             type="button"
@@ -816,13 +817,12 @@ export function App() {
               setShowAranya(false);
               setShowContribute(false);
             }}
+            aria-label={t.tripTitle}
             title={t.tripTitle}
           >
-            <Bookmark size={13} />{' '}
-            <span>
-              {t.tripBtn}
-              {tripIds.length > 0 ? ` (${tripIds.length})` : ''}
-            </span>
+            <Bookmark size={14} />
+            <span className="util-tool-label">{t.tripBtn}</span>
+            {tripIds.length > 0 && <b className="util-count-badge">{tripIds.length}</b>}
           </button>
           <button
             type="button"
@@ -833,9 +833,10 @@ export function App() {
               setShowLab(false);
               setSelectedSite(null);
             }}
+            aria-label={t.rulersTitle}
             title={t.rulersTitle}
           >
-            <BookOpen size={13} /> <span>{t.rulersBtn}</span>
+            <BookOpen size={14} /> <span className="util-tool-label">{t.rulersBtn}</span>
           </button>
           <button
             type="button"
@@ -846,9 +847,10 @@ export function App() {
               setShowLab(false);
               setSelectedSite(null);
             }}
+            aria-label={t.epigraphyTitle}
             title={t.epigraphyTitle}
           >
-            <ScrollText size={13} /> <span>{t.epigraphyBtn}</span>
+            <ScrollText size={14} /> <span className="util-tool-label">{t.epigraphyBtn}</span>
           </button>
           <button
             type="button"
@@ -859,9 +861,10 @@ export function App() {
               setShowRulers(false);
               setSelectedSite(null);
             }}
+            aria-label={t.labTitle}
             title={t.labTitle}
           >
-            <FlaskConical size={13} /> <span>{t.labBtn}</span>
+            <FlaskConical size={14} /> <span className="util-tool-label">{t.labBtn}</span>
           </button>
           <button
             type="button"
