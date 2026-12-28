@@ -103,6 +103,14 @@ export function AboutModal({ manifest, lang, onClose }: AboutModalProps) {
             <a href="./downloads/lanka-atlas-manifest.json" download className="download-pill">
               <Download size={12} /> SHA-256 Manifest
             </a>
+            <a
+              href="https://lanka-atlas-mcp.chamara-iresh.workers.dev/health"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="download-pill"
+            >
+              <ArrowUpRight size={12} /> Live MCP API
+            </a>
           </div>
         </div>
 

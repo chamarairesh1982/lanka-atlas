@@ -3,8 +3,9 @@
 A standalone trilingual (Sinhala / Tamil / English), citation-first historical geography, epigraphy, hydraulic, maritime, and living-heritage atlas of Sri Lanka—installable offline as a PWA, printable as A4 archival field sheets, and backed by both stdio and HTTP read-only MCP endpoints.
 
 - **Live Site (Firebase Hosting):** https://lanka-atlas.web.app/
+- **Live Public HTTPS MCP Endpoint (Cloudflare Workers):** `https://lanka-atlas-mcp.chamara-iresh.workers.dev/api/mcp` ([health](https://lanka-atlas-mcp.chamara-iresh.workers.dev/health))
 - **Repository:** https://github.com/chamarairesh1982/lanka-atlas
-- **Read-Only MCP (Stdio & Cloudflare Worker):** [mcp/README.md](mcp/README.md) · [worker/mcp-worker.mjs](worker/mcp-worker.mjs)
+- **MCP Docs (Stdio & Cloudflare Worker):** [mcp/README.md](mcp/README.md) · [worker/mcp-worker.mjs](worker/mcp-worker.mjs)
 
 ## Verified v6.0 Inventory
 
