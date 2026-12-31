@@ -40,19 +40,6 @@ interface SiteInspectorProps {
   onClose: () => void;
 }
 
-const BIRTHPLACE_ATLAS_SITE_MAP: Record<string, string> = {
-  lk_bambaragala: 'lk_bambaragala',
-  lk_rajagala: 'lk_rajagala',
-  lk_anuradhapura: 'lk_anuradhapura',
-  lk_ruwanwelisaya: 'lk_anuradhapura',
-  lk_jetavana: 'lk_anuradhapura',
-  lk_tiriyaya: 'lk_tiriyaya',
-  lk_sri_pada: 'lk_sri_pada',
-  lk_ambagamuwa: 'lk_sri_pada',
-  lk_situlpahuwa: 'lk_situlpahuwa_dekundara',
-  lk_dimbulagala: 'lk_dimbulagala',
-  lk_beligala: 'lk_beligala',
-};
 
 export function SiteInspector({
   site,
@@ -412,23 +399,6 @@ export function SiteInspector({
                 Google Maps <ArrowUpRight size={11} />
               </a>
             </div>
-          )}
-          {BIRTHPLACE_ATLAS_SITE_MAP[site.id] && (
-            <a
-              href={`https://buddha-birthplace-atlas.web.app/?site=${encodeURIComponent(BIRTHPLACE_ATLAS_SITE_MAP[site.id])}&lang=${lang}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="related-link-row"
-            >
-              <span>
-                {pickText(
-                  lang,
-                  'බුදු උපන් බිම සාක්ෂි සිතියමේ විමසුම බලන්න',
-                  'Inspect in Buddha Birthplace Evidence Atlas',
-                )}
-              </span>
-              <ArrowUpRight size={14} />
-            </a>
           )}
           {site.mahavamsa_id && (
             <a

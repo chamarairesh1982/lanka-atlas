@@ -2,9 +2,7 @@ name = "lanka-atlas-mcp"
 main = "mcp-worker.mjs"
 compatibility_date = "2026-12-28"
 
-[[routes]]
-pattern = "mcp.lankaatlas.org"
-custom_domain = true
+workers_dev = false
 
 [observability]
 enabled = true
