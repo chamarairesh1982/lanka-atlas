@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import { Maximize2 } from 'lucide-react';
 import type {
   AtlasSite,
@@ -159,12 +158,14 @@ export function MapView({
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const appliedTheme = useRef(theme);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
   const [currentZoom, setCurrentZoom] = useState(DEFAULT_ZOOM);
   const t = UI_STRINGS[lang];
 
   const isZoomedIn = currentZoom > DEFAULT_ZOOM + 0.6;
+  const precinctExpanded = currentZoom >= PRECINCT_EXPAND_ZOOM;
 
   // Initialize MapLibre once
   useEffect(() => {
@@ -186,7 +187,7 @@ export function MapView({
       });
       map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
-      map.on('load', () => setMapReady(true));
+      map.once('styledata', () => setMapReady(true));
       map.on('zoomend', () => {
         setCurrentZoom(map.getZoom());
       });
@@ -208,11 +209,12 @@ export function MapView({
   // Update basemap when theme toggles
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || appliedTheme.current === theme) return;
+    appliedTheme.current = theme;
     setMapReady(false);
-    map.setStyle(createBasemapStyle(theme));
     const onStyle = () => setMapReady(true);
     map.once('styledata', onStyle);
+    map.setStyle(createBasemapStyle(theme));
     return () => {
       map.off('styledata', onStyle);
     };
@@ -477,7 +479,7 @@ export function MapView({
       selectedSite && ANURADHAPURA_PRECINCT_IDS.has(selectedSite.id),
     );
     const shouldClusterPrecinct =
-      currentZoom < PRECINCT_EXPAND_ZOOM &&
+      !precinctExpanded &&
       precinctSites.length > 1 &&
       !selectedIsInPrecinct &&
       !activeRoute;
@@ -569,7 +571,7 @@ export function MapView({
     activeStopIndex,
     showDistricts,
     highlightSiteIds,
-    currentZoom,
+    precinctExpanded,
     lang,
     t,
     onSelectSite,

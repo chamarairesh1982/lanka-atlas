@@ -57,10 +57,11 @@ import type {
   ViewMode,
 } from './types';
 import { ERA_LABELS, TIER_META, UI_STRINGS, pickSiteName, pickText } from './strings';
-import { MapView } from './MapView';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { SiteInspector } from './SiteInspector';
 import { RouteBar } from './RouteBar';
 
+const MapView = lazy(() => import('./MapView').then((m) => ({ default: m.MapView })));
 const SvgAtlasView = lazy(() => import('./SvgAtlasView').then((m) => ({ default: m.SvgAtlasView })));
 const DistrictPanel = lazy(() => import('./DistrictPanel').then((m) => ({ default: m.DistrictPanel })));
 const AranyaDrawer = lazy(() => import('./AranyaDrawer').then((m) => ({ default: m.AranyaDrawer })));
@@ -461,6 +462,10 @@ export function App() {
     setViewMode('svg');
   }, []);
 
+  const handleMapDistrict = useCallback((id: string) => {
+    setDistrictId((prev) => (prev === id ? 'all' : id));
+  }, []);
+
   const showSearchResults = searchFocused && query.trim().length > 0;
 
   return (
@@ -472,28 +477,30 @@ export function App() {
       {/* Full-Bleed Primary Atlas Surface */}
       <main id="atlas-main" className="canvas-layer">
         {viewMode === 'map' && (
-          <MapView
-            sites={filteredSites}
-            districtsGeo={districtsGeo}
-            historicalRegions={timelineData?.regions ?? null}
-            hydraulicCanals={hydraulicCanals}
-            highlightSiteIds={highlightSiteIds}
-            focusCoord={focusCoord}
-            selectedSite={selectedSite}
-            selectedDistrictId={districtId}
-            activeRoute={activeRoute}
-            activeStopIndex={routeStopIdx}
-            showDistricts={showDistricts}
-            showRegions={showRegions}
-            showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
-            isPickingCoord={isPickingCoord}
-            lang={lang}
-            theme={theme}
-            onSelectSite={handleSelectSite}
-            onSelectDistrict={(dId) => setDistrictId((prev) => (prev === dId ? 'all' : dId))}
-            onPickCoord={handlePickCoord}
-            onFallbackToSvg={handleFallbackToSvg}
-          />
+          <Suspense fallback={null}>
+            <MapView
+              sites={filteredSites}
+              districtsGeo={districtsGeo}
+              historicalRegions={timelineData?.regions ?? null}
+              hydraulicCanals={hydraulicCanals}
+              highlightSiteIds={highlightSiteIds}
+              focusCoord={focusCoord}
+              selectedSite={selectedSite}
+              selectedDistrictId={districtId}
+              activeRoute={activeRoute}
+              activeStopIndex={routeStopIdx}
+              showDistricts={showDistricts}
+              showRegions={showRegions}
+              showCanals={showCanals || activeRoute?.id === 'route_hydraulic_civilization'}
+              isPickingCoord={isPickingCoord}
+              lang={lang}
+              theme={theme}
+              onSelectSite={handleSelectSite}
+              onSelectDistrict={handleMapDistrict}
+              onPickCoord={handlePickCoord}
+              onFallbackToSvg={handleFallbackToSvg}
+            />
+          </Suspense>
         )}
 
         {viewMode === 'svg' && (
