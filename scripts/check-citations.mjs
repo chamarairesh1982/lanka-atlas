@@ -39,7 +39,7 @@ for (const a of lab) {
 const urls = Array.from(urlRefs.keys());
 console.log(`Checking ${urls.length} unique primary citation URLs...`);
 
-const UA = 'LankaAtlasLinkAuditor/6.0 (https://lanka-atlas.web.app/; open heritage research)';
+const UA = 'LankaAtlasLinkAuditor/6.0 (https://lankaatlas.org/; open heritage research)';
 
 async function checkOne(url) {
   const ctrl = new AbortController();

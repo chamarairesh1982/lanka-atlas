@@ -8,7 +8,7 @@
   <text x="90" y="366" font-family="Georgia, serif" font-size="26" fill="#4e453b">&amp; Living Sangha Atlas of Sri Lanka</text>
   <line x1="90" y1="420" x2="720" y2="420" stroke="#ddd3bf" stroke-width="1.5"/>
   <text x="90" y="468" font-family="monospace" font-size="18" fill="#1f6b63">◆ 100 Sites · 18 Inscriptions · 9 Routes · 3 Canals · Audio · Open Data</text>
-  <text x="90" y="518" font-family="monospace" font-size="18" fill="#786d5f">https://lanka-atlas.web.app</text>
+  <text x="90" y="518" font-family="monospace" font-size="18" fill="#786d5f">https://lankaatlas.org</text>
   <g transform="translate(960, 315)">
     <circle cx="0" cy="0" r="145" fill="#f1eadb" stroke="#c4b59a" stroke-width="2"/>
     <circle cx="0" cy="0" r="115" fill="none" stroke="#ddd3bf" stroke-dasharray="4 6" stroke-width="1.5"/>

@@ -85,7 +85,7 @@ const TOOLS = [
 function callTool(name, args = {}) {
   if (name === 'atlas_overview') {
     return {
-      live_url: 'https://lanka-atlas.web.app/',
+      live_url: 'https://lankaatlas.org/',
       repository: 'https://github.com/chamarairesh1982/lanka-atlas',
       verified: manifest.verified,
       counts: manifest.counts,
@@ -107,7 +107,7 @@ function callTool(name, args = {}) {
   if (name === 'get_site_dossier') {
     const site = SITE_BY_ID.get(args.site_id);
     return site
-      ? { found: true, site, district: DISTRICT_BY_ID.get(site.district_id) ?? null, share_url: `https://lanka-atlas.web.app/?site=${encodeURIComponent(site.id)}` }
+      ? { found: true, site, district: DISTRICT_BY_ID.get(site.district_id) ?? null, share_url: `https://lankaatlas.org/?site=${encodeURIComponent(site.id)}` }
       : { found: false };
   }
   if (name === 'trace_route') {

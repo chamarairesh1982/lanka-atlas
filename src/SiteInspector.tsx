@@ -111,7 +111,7 @@ export function SiteInspector({
   };
 
   const handleCopyEmbed = async () => {
-    const embedUrl = `https://lanka-atlas.web.app/?embed=1&site=${encodeURIComponent(site.id)}&lang=${lang}`;
+    const embedUrl = `https://lankaatlas.org/?embed=1&site=${encodeURIComponent(site.id)}&lang=${lang}`;
     const snippet = `<iframe src="${embedUrl}" title="${site.name_en} — Lanka Atlas" width="100%" height="560" style="border:1px solid #d5cab6;border-radius:8px;" loading="lazy"></iframe>`;
     try {
       await navigator.clipboard.writeText(snippet);
@@ -356,7 +356,7 @@ export function SiteInspector({
                 return (
                   <a
                     key={cid}
-                    href={`https://dhamma-atlas-tipitaka.web.app/?node=${encodeURIComponent(cid)}&lang=${lang}`}
+                    href={`https://tipitaka.lankaatlas.org/?node=${encodeURIComponent(cid)}&lang=${lang}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-concept"

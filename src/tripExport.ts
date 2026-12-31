@@ -16,7 +16,7 @@ export function buildGpx(sites: AtlasSite[], tripTitle = 'Lanka Atlas Field Trip
       (s, i) =>
         `  <wpt lat="${s.lat.toFixed(6)}" lon="${s.lng.toFixed(6)}">\n    <name>${xmlEsc(
           `${i + 1}. ${s.name_en}`,
-        )}</name>\n    <desc>${xmlEsc(s.summary_en)}</desc>\n    <link href="https://lanka-atlas.web.app/?site=${encodeURIComponent(
+        )}</name>\n    <desc>${xmlEsc(s.summary_en)}</desc>\n    <link href="https://lankaatlas.org/?site=${encodeURIComponent(
           s.id,
         )}"/>\n  </wpt>`,
     )
@@ -33,7 +33,7 @@ export function buildGpx(sites: AtlasSite[], tripTitle = 'Lanka Atlas Field Trip
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<gpx version="1.1" creator="Lanka Atlas (https://lanka-atlas.web.app)" xmlns="http://www.topografix.com/GPX/1/1">',
+    '<gpx version="1.1" creator="Lanka Atlas (https://lankaatlas.org)" xmlns="http://www.topografix.com/GPX/1/1">',
     `  <metadata><name>${xmlEsc(tripTitle)}</name><time>${now}</time></metadata>`,
     wpts,
     `  <rte>\n    <name>${xmlEsc(tripTitle)}</name>\n${rtepts}\n  </rte>`,
@@ -47,7 +47,7 @@ export function buildKml(sites: AtlasSite[], tripTitle = 'Lanka Atlas Field Trip
     .map(
       (s, i) =>
         `    <Placemark>\n      <name>${xmlEsc(`${i + 1}. ${s.name_en}`)}</name>\n      <description>${xmlEsc(
-          `${s.name_si} — ${s.summary_en} (https://lanka-atlas.web.app/?site=${s.id})`,
+          `${s.name_si} — ${s.summary_en} (https://lankaatlas.org/?site=${s.id})`,
         )}</description>\n      <Point><coordinates>${s.lng.toFixed(6)},${s.lat.toFixed(
           6,
         )},0</coordinates></Point>\n    </Placemark>`,

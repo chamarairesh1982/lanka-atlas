@@ -53,7 +53,7 @@ export function TripDrawer({
   const totalKm = useMemo(() => legDistances.reduce((a, b) => a + b, 0), [legDistances]);
 
   const handleCopyTripLink = async () => {
-    const url = `https://lanka-atlas.web.app/?trip=${encodeURIComponent(tripIds.join(','))}${
+    const url = `https://lankaatlas.org/?trip=${encodeURIComponent(tripIds.join(','))}${
       lang !== 'si' ? `&lang=${lang}` : ''
     }`;
     try {

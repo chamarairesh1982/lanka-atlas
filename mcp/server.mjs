@@ -158,7 +158,7 @@ function handleToolCall(name, args = {}) {
   switch (name) {
     case 'atlas_overview':
       return {
-        live_url: 'https://lanka-atlas.web.app/',
+        live_url: 'https://lankaatlas.org/',
         repository: 'https://github.com/chamarairesh1982/lanka-atlas',
         verified: manifest.verified,
         counts: manifest.counts,
@@ -222,7 +222,7 @@ function handleToolCall(name, args = {}) {
         found: true,
         site,
         district: DISTRICT_BY_ID.get(site.district_id) ?? null,
-        share_url: `https://lanka-atlas.web.app/?site=${encodeURIComponent(site.id)}`,
+        share_url: `https://lankaatlas.org/?site=${encodeURIComponent(site.id)}`,
       };
     }
 
@@ -250,7 +250,7 @@ function handleToolCall(name, args = {}) {
       return {
         found: true,
         route,
-        share_url: `https://lanka-atlas.web.app/?route=${encodeURIComponent(route.id)}`,
+        share_url: `https://lankaatlas.org/?route=${encodeURIComponent(route.id)}`,
       };
     }
 

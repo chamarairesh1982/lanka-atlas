@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lanka-atlas.web.app/sitemap.xml
+Sitemap: https://lankaatlas.org/sitemap.xml

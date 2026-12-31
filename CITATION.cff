@@ -7,7 +7,7 @@ authors:
     family-names: Iresh
     alias: chamarairesh1982
 repository-code: "https://github.com/chamarairesh1982/lanka-atlas"
-url: "https://lanka-atlas.web.app/"
+url: "https://lankaatlas.org/"
 abstract: "A standalone trilingual (Sinhala, Tamil, English), citation-first historical geography, epigraphy, prehistoric, hydraulic, and multi-heritage atlas of Sri Lanka featuring 100 verified primary-cited sites, 18 dated epigraphy and manuscript specimens, 9 thematic journeys (62 stops), 3 ancient hydraulic feeder cascades, 62 licensed Wikimedia Commons monument plates, 25 ODbL district choropleth polygons, 617 Arañña Senāsana records, open-data GeoJSON/CSV/BibTeX exports, and a read-only MCP server."
 keywords:
   - sri-lanka

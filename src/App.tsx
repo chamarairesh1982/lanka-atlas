@@ -558,7 +558,7 @@ export function App() {
       {/* Compact Embed Attribution Badge (when ?embed=1) */}
       {isEmbed && (
         <a
-          href={`https://lanka-atlas.web.app/${selectedSite ? `?site=${encodeURIComponent(selectedSite.id)}&lang=${lang}` : `?lang=${lang}`}`}
+          href={`https://lankaatlas.org/${selectedSite ? `?site=${encodeURIComponent(selectedSite.id)}&lang=${lang}` : `?lang=${lang}`}`}
           target="_blank"
           rel="noopener noreferrer"
           className="embed-watermark"
