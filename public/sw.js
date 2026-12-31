@@ -56,6 +56,8 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(req).then((cached) => {
+      // Vite fingerprints these files. Changed content always gets a new URL.
+      if (cached && /\/assets\/[^/]+-[\w-]{8}\.(js|css)$/.test(url.pathname)) return cached;
       const networkFetch = fetch(req)
         .then((res) => {
           if (res.ok) {
