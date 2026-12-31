@@ -23,6 +23,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/checkout@v4
+        with:
+          repository: LankaAtlas/lankaatlas-core
+          ref: 49f8900b17126c4d3c07efad56a3648823aa7eca
+          path: .boundary
+          persist-credentials: false
+      - run: node .boundary/scripts/privacy.mjs
 
       - name: Install dependencies
         run: npm ci
@@ -35,6 +42,7 @@ jobs:
 
       - name: Typecheck & production Vite build
         run: npm run build
+      - run: node .boundary/scripts/privacy.mjs dist
 
       - name: Auto-deploy to Firebase Hosting (when secret configured)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.HAS_FIREBASE_SA == 'true'
