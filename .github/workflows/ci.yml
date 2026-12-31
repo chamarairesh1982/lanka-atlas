@@ -35,7 +35,7 @@ jobs:
         run: npm ci
 
       - name: Verify atlas integrity & regenerate open-data exports
-        run: npm run verify-atlas
+        run: npm run verify-atlas && git diff --exit-code -- data/manifest.json public/downloads
 
       - name: Run data & MCP test suite
         run: npm test

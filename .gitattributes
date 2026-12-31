@@ -1,0 +1,3 @@
+data/*.json text eol=lf
+public/downloads/* text eol=lf
+public/data/*.json text eol=lf

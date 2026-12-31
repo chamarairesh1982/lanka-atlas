@@ -36,7 +36,7 @@ const VALID_CATEGORIES = new Set([
 ]);
 
 function sha256File(filePath) {
-  const buf = fs.readFileSync(filePath);
+  const buf = fs.readFileSync(filePath, 'utf8').replaceAll('\r\n', '\n');
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
