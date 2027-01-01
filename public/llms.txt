@@ -1,0 +1,17 @@
+# Lanka Atlas — Sri Lankan Historical Geography & Epigraphy (maps.lankaatlas.org)
+
+Part of the LankaAtlas open digital humanities infrastructure (https://lankaatlas.org/).
+
+## Coverage
+- 100 verified Sri Lankan historical, archaeological, epigraphic, prehistoric, hydraulic, and multi-heritage sites
+- 18 verified Brāhmī & medieval inscription specimens
+- 3 ancient hydraulic cascades, 9 journeys, and 25 district polygons
+- Trilingual support: Sinhala (si), Tamil (ta), and English (en)
+
+## Machine-Readable Access
+- Read-only MCP endpoint: https://mcp.lankaatlas.org/lanka/mcp
+- Inscriptions MCP endpoint: https://mcp.lankaatlas.org/inscriptions/mcp
+- Federated MCP discovery: https://mcp.lankaatlas.org/.well-known/mcp.json
+- GeoJSON download: https://maps.lankaatlas.org/downloads/lanka-atlas-sites.geojson
+- CSV download: https://maps.lankaatlas.org/downloads/lanka-atlas-sites.csv
+- BibTeX bibliography: https://maps.lankaatlas.org/downloads/lanka-atlas-bibliography.bib
